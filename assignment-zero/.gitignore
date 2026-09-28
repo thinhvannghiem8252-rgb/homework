@@ -1,0 +1,6 @@
+# .env / credentials — never commit
+.env
+.env.*
+*.key
+.DS_Store
+Thumbs.db
