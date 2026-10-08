@@ -1,0 +1,204 @@
+{
+  "checks": [
+    {
+      "name": "Python syntax",
+      "status": "PASS",
+      "details": "AST parse succeeded."
+    },
+    {
+      "name": "External dependencies",
+      "status": "PASS",
+      "details": "Only Python standard-library imports detected."
+    },
+    {
+      "name": "Process/system imports",
+      "status": "PASS",
+      "details": "No subprocess/ctypes/cffi/multiprocessing imports detected."
+    },
+    {
+      "name": "GomokuAI class",
+      "status": "PASS",
+      "details": "Required GomokuAI class found."
+    },
+    {
+      "name": "Protocol methods",
+      "status": "PASS",
+      "details": "__init__ and get_move found."
+    },
+    {
+      "name": "N/K hard-coding heuristic",
+      "status": "PASS",
+      "details": "No obvious fixed N/K pattern detected."
+    },
+    {
+      "name": "Network token scan",
+      "status": "PASS",
+      "details": "No obvious network-service tokens found."
+    },
+    {
+      "name": "External-engine token scan",
+      "status": "PASS",
+      "details": "No obvious external engine tokens found."
+    },
+    {
+      "name": "__init__ signature",
+      "status": "PASS",
+      "details": "Observed parameters: ['self', 'player_id', 'board_size', 'win_length']"
+    },
+    {
+      "name": "get_move signature",
+      "status": "PASS",
+      "details": "Observed parameters: ['self', 'board', 'last_opponent_move', 'time_limit']"
+    },
+    {
+      "name": "Protocol runtime across N/K",
+      "status": "PASS",
+      "details": "All 16 constructor/get_move cases returned legal moves within the supplied time limit."
+    },
+    {
+      "name": "Runtime timing sample",
+      "status": "INFO",
+      "details": "mean=0.0808 s, p95=0.1609 s, max=0.1611 s"
+    }
+  ],
+  "feature_checks": [
+    {
+      "name": "Iterative Deepening",
+      "status": "PASS",
+      "details": "Implementation evidence detected."
+    },
+    {
+      "name": "Alpha-Beta pruning",
+      "status": "PASS",
+      "details": "Implementation evidence detected."
+    },
+    {
+      "name": "Move Ordering",
+      "status": "PASS",
+      "details": "Implementation evidence detected."
+    },
+    {
+      "name": "K-adaptive evaluation",
+      "status": "PASS",
+      "details": "Implementation evidence detected."
+    },
+    {
+      "name": "Transposition Table",
+      "status": "PASS",
+      "details": "Implementation evidence detected."
+    },
+    {
+      "name": "Tactical search / quiescence",
+      "status": "PASS",
+      "details": "Implementation evidence detected."
+    },
+    {
+      "name": "PVS / aspiration window",
+      "status": "PASS",
+      "details": "Implementation evidence detected."
+    },
+    {
+      "name": "MCTS / UCT",
+      "status": "INFO",
+      "details": "Not detected; this is an optional bonus direction."
+    }
+  ],
+  "tactical": [
+    {
+      "name": "Immediate win / block",
+      "status": "PASS",
+      "details": "Passed 6 win cases and 6 forced-block cases."
+    }
+  ],
+  "project_checks": [
+    {
+      "name": "Project file: gomoku_ai.py",
+      "status": "PASS",
+      "details": "present"
+    },
+    {
+      "name": "Project file: main.py",
+      "status": "PASS",
+      "details": "present"
+    },
+    {
+      "name": "Project file: report.md",
+      "status": "PASS",
+      "details": "present"
+    },
+    {
+      "name": "Optional support files",
+      "status": "INFO",
+      "details": "main_cli.py, gomoku_game.py, gui.py, random_ai.py, requirements.txt"
+    },
+    {
+      "name": "Heuristic detection: 人人模式",
+      "status": "PASS",
+      "details": "Mode-related source token detected."
+    },
+    {
+      "name": "Heuristic detection: 人机模式",
+      "status": "PASS",
+      "details": "Mode-related source token detected."
+    },
+    {
+      "name": "Heuristic detection: 机机模式",
+      "status": "PASS",
+      "details": "Mode-related source token detected."
+    },
+    {
+      "name": "Report: overall design",
+      "status": "PASS",
+      "details": "Relevant evidence found."
+    },
+    {
+      "name": "Report: AI algorithm",
+      "status": "PASS",
+      "details": "Relevant evidence found."
+    },
+    {
+      "name": "Report: random AI experiment",
+      "status": "PASS",
+      "details": "Relevant evidence found."
+    },
+    {
+      "name": "Report: self-play experiment",
+      "status": "PASS",
+      "details": "Relevant evidence found."
+    },
+    {
+      "name": "Report: multiple N/K configs",
+      "status": "PASS",
+      "details": "Relevant evidence found."
+    },
+    {
+      "name": "Report: discussion/reflection",
+      "status": "PASS",
+      "details": "Relevant evidence found."
+    }
+  ],
+  "games": [],
+  "metadata": {
+    "ai_path": "C:\\Users\\yang\\Desktop\\assignment1\\gomoku_ai.py",
+    "preset": "quick",
+    "games_per_side_per_config": 3,
+    "time_limit": 0.25,
+    "seed": 12345,
+    "configs": [
+      [
+        7,
+        4
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        15,
+        5
+      ]
+    ],
+    "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]"
+  },
+  "overall_status": "PASS"
+}
