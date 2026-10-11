@@ -1,0 +1,3955 @@
+{
+  "meta": {
+    "generated_at": "2026-09-29 09:43:55",
+    "target": "C:\\Users\\yang\\Desktop\\assignment 1\\gomoku_ai.py",
+    "games_per_side": 20,
+    "vs_random_time": 5.0,
+    "self_play_desc": "9x5 与 7x4 各 6 局",
+    "ablation_desc": "9x5 每步 0.50s，每对局组每方 1 局",
+    "total_seconds": 1331.8809806,
+    "seed": 20261011,
+    "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]"
+  },
+  "vs_random": {
+    "15x15,K=5": {
+      "target_as_black": {
+        "games": 20,
+        "wins": 20,
+        "losses": 0,
+        "draws": 0,
+        "load_errors": 0,
+        "target_faults": 0,
+        "opponent_faults": 0,
+        "win_rate": 1.0,
+        "score_rate": 1.0,
+        "avg_game_length": 10.6,
+        "avg_move_time": 2.0912673359999476
+      },
+      "target_as_white": {
+        "games": 20,
+        "wins": 20,
+        "losses": 0,
+        "draws": 0,
+        "load_errors": 0,
+        "target_faults": 0,
+        "opponent_faults": 0,
+        "win_rate": 1.0,
+        "score_rate": 1.0,
+        "avg_game_length": 11.2,
+        "avg_move_time": 2.621666800976166
+      },
+      "combined": {
+        "games": 40,
+        "wins": 40,
+        "losses": 0,
+        "draws": 0,
+        "load_errors": 0,
+        "target_faults": 0,
+        "opponent_faults": 0,
+        "win_rate": 1.0,
+        "score_rate": 1.0,
+        "avg_game_length": 10.9,
+        "avg_move_time": 2.356467068488057
+      },
+      "config": "15x15,K=5",
+      "avg_move_time": 2.356467068488057,
+      "p95_move_time": 2.667361699999977,
+      "avg_depth": 2.7704761904761903,
+      "avg_nodes": 4569.085476190477,
+      "avg_game_length": 10.9,
+      "max_move_time": 3.2215635000002294,
+      "games_raw": [
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.133908083333457,
+            "p95_time": 3.200875300000007,
+            "max_time": 3.200875300000007,
+            "avg_depth": 2.3333333333333335,
+            "avg_nodes": 3478.8333333333335
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0003710999997565523,
+            "p95_time": 0.00043709999954444356,
+            "max_time": 0.00043709999954444356,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.1338650000000903,
+            "p95_time": 3.200595500000418,
+            "max_time": 3.200595500000418,
+            "avg_depth": 2.3333333333333335,
+            "avg_nodes": 3117.1666666666665
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0003574400001525646,
+            "p95_time": 0.000430400000368536,
+            "max_time": 0.000430400000368536,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.1339943333334,
+            "p95_time": 3.2012838999999076,
+            "max_time": 3.2012838999999076,
+            "avg_depth": 2.3333333333333335,
+            "avg_nodes": 2924.1666666666665
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.00037205999997240723,
+            "p95_time": 0.0004392000000734697,
+            "max_time": 0.0004392000000734697,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.133911333333496,
+            "p95_time": 3.200792999999976,
+            "max_time": 3.200792999999976,
+            "avg_depth": 2.1666666666666665,
+            "avg_nodes": 2693
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0003397799999220297,
+            "p95_time": 0.00042209999992337544,
+            "max_time": 0.00042209999992337544,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 9,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 1.920621679999749,
+            "p95_time": 3.200821299999916,
+            "max_time": 3.200821299999916,
+            "avg_depth": 2.4,
+            "avg_nodes": 2725.8
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00038230000018302235,
+            "p95_time": 0.0004535999996733153,
+            "max_time": 0.0004535999996733153,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.1340110166667423,
+            "p95_time": 3.2010752000005596,
+            "max_time": 3.2010752000005596,
+            "avg_depth": 2.1666666666666665,
+            "avg_nodes": 2728.1666666666665
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.00037059999976918334,
+            "p95_time": 0.0004544000003079418,
+            "max_time": 0.0004544000003079418,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.1340826333328855,
+            "p95_time": 3.2012574999998833,
+            "max_time": 3.2012574999998833,
+            "avg_depth": 2.1666666666666665,
+            "avg_nodes": 2664.8333333333335
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.000393419999818434,
+            "p95_time": 0.0006342999995467835,
+            "max_time": 0.0006342999995467835,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.133935549999933,
+            "p95_time": 3.2009619999998904,
+            "max_time": 3.2009619999998904,
+            "avg_depth": 2.3333333333333335,
+            "avg_nodes": 2803.5
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0004189799999949173,
+            "p95_time": 0.0005964000001768,
+            "max_time": 0.0005964000001768,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.133854933333017,
+            "p95_time": 3.2008797999997114,
+            "max_time": 3.2008797999997114,
+            "avg_depth": 2.1666666666666665,
+            "avg_nodes": 2617.3333333333335
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0003788600000916631,
+            "p95_time": 0.00044350000007398194,
+            "max_time": 0.00044350000007398194,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.133947799999987,
+            "p95_time": 3.201543700000002,
+            "max_time": 3.201543700000002,
+            "avg_depth": 2.1666666666666665,
+            "avg_nodes": 2594
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0003613200000472716,
+            "p95_time": 0.00041060000057768775,
+            "max_time": 0.00041060000057768775,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.134150583333394,
+            "p95_time": 3.201231299999563,
+            "max_time": 3.201231299999563,
+            "avg_depth": 2.3333333333333335,
+            "avg_nodes": 2767.3333333333335
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0003955399999540532,
+            "p95_time": 0.00047080000058485894,
+            "max_time": 0.00047080000058485894,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 9,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 1.920575160000044,
+            "p95_time": 3.2007025000002614,
+            "max_time": 3.2007025000002614,
+            "avg_depth": 2.4,
+            "avg_nodes": 2992.4
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0004072999997788429,
+            "p95_time": 0.00044660000003204914,
+            "max_time": 0.00044660000003204914,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.1341402833331813,
+            "p95_time": 3.201495700000123,
+            "max_time": 3.201495700000123,
+            "avg_depth": 2.3333333333333335,
+            "avg_nodes": 2856.8333333333335
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.00046109999984764725,
+            "p95_time": 0.0006113999997978681,
+            "max_time": 0.0006113999997978681,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.134175083333048,
+            "p95_time": 3.2019092000000455,
+            "max_time": 3.2019092000000455,
+            "avg_depth": 2.1666666666666665,
+            "avg_nodes": 2834.6666666666665
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0003956799997467897,
+            "p95_time": 0.0005408999995779595,
+            "max_time": 0.0005408999995779595,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 9,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 1.9205672599997343,
+            "p95_time": 3.200915399999758,
+            "max_time": 3.200915399999758,
+            "avg_depth": 2.4,
+            "avg_nodes": 3409.6
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0003983250001056149,
+            "p95_time": 0.0004761000000144122,
+            "max_time": 0.0004761000000144122,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.1338330999997197,
+            "p95_time": 3.200637899999492,
+            "max_time": 3.200637899999492,
+            "avg_depth": 2.3333333333333335,
+            "avg_nodes": 2914.8333333333335
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.00045428000012179834,
+            "p95_time": 0.0005498999998962972,
+            "max_time": 0.0005498999998962972,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.133967850000014,
+            "p95_time": 3.2009595999998055,
+            "max_time": 3.2009595999998055,
+            "avg_depth": 2.1666666666666665,
+            "avg_nodes": 2761.6666666666665
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0004233200001181103,
+            "p95_time": 0.0005728000005547074,
+            "max_time": 0.0005728000005547074,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.133657000000009,
+            "p95_time": 3.2005842999997185,
+            "max_time": 3.2005842999997185,
+            "avg_depth": 2.6666666666666665,
+            "avg_nodes": 4921.333333333333
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0002353199999561184,
+            "p95_time": 0.000294200000098499,
+            "max_time": 0.000294200000098499,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 9,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 1.9203039200001513,
+            "p95_time": 3.2003828999995676,
+            "max_time": 3.2003828999995676,
+            "avg_depth": 2.4,
+            "avg_nodes": 4745
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00024257500012936362,
+            "p95_time": 0.0003262999998696614,
+            "max_time": 0.0003262999998696614,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.133844116666902,
+            "p95_time": 3.201263900000413,
+            "max_time": 3.201263900000413,
+            "avg_depth": 2.6666666666666665,
+            "avg_nodes": 4417.833333333333
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.00024272000009659678,
+            "p95_time": 0.00033540000003995374,
+            "max_time": 0.00033540000003995374,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 12,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.667068049999822,
+            "p95_time": 3.2008061999995334,
+            "max_time": 3.2008061999995334,
+            "avg_depth": 3.1666666666666665,
+            "avg_nodes": 5994.5
+          },
+          "b_stats": {
+            "moves": 6,
+            "avg_time": 0.00024126666645922037,
+            "p95_time": 0.00030700000024808105,
+            "max_time": 0.00030700000024808105,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.564958619999925,
+            "p95_time": 3.2215635000002294,
+            "max_time": 3.2215635000002294,
+            "avg_depth": 3.2,
+            "avg_nodes": 6517
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.004112780000104977,
+            "p95_time": 0.019627399999990303,
+            "max_time": 0.019627399999990303,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 12,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.667338483333424,
+            "p95_time": 3.2014576999999917,
+            "max_time": 3.2014576999999917,
+            "avg_depth": 3.1666666666666665,
+            "avg_nodes": 5828
+          },
+          "b_stats": {
+            "moves": 6,
+            "avg_time": 0.00027885000008609495,
+            "p95_time": 0.00046329999986483017,
+            "max_time": 0.00046329999986483017,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 12,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.6671916666667435,
+            "p95_time": 3.2007597000001624,
+            "max_time": 3.2007597000001624,
+            "avg_depth": 3,
+            "avg_nodes": 5625.5
+          },
+          "b_stats": {
+            "moves": 6,
+            "avg_time": 0.00033499999987422296,
+            "p95_time": 0.000500099999953818,
+            "max_time": 0.000500099999953818,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.5604793799999244,
+            "p95_time": 3.2007252000003064,
+            "max_time": 3.2007252000003064,
+            "avg_depth": 3.4,
+            "avg_nodes": 6674.2
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0003167999999277527,
+            "p95_time": 0.0005009999995309045,
+            "max_time": 0.0005009999995309045,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.560443159999886,
+            "p95_time": 3.2008230000001276,
+            "max_time": 3.2008230000001276,
+            "avg_depth": 3.2,
+            "avg_nodes": 6344.8
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0002522799999496783,
+            "p95_time": 0.00033999999959632987,
+            "max_time": 0.00033999999959632987,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 14,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 7,
+            "avg_time": 2.7433826857144856,
+            "p95_time": 3.2008701000004294,
+            "max_time": 3.2008701000004294,
+            "avg_depth": 3.142857142857143,
+            "avg_nodes": 5814
+          },
+          "b_stats": {
+            "moves": 7,
+            "avg_time": 0.0003189000000410098,
+            "p95_time": 0.0004350000008344068,
+            "max_time": 0.0004350000008344068,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 12,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.667201833333062,
+            "p95_time": 3.200772799999868,
+            "max_time": 3.200772799999868,
+            "avg_depth": 3.1666666666666665,
+            "avg_nodes": 5781.5
+          },
+          "b_stats": {
+            "moves": 6,
+            "avg_time": 0.0003323166665722965,
+            "p95_time": 0.0005400999998528278,
+            "max_time": 0.0005400999998528278,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 12,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.6670907333333767,
+            "p95_time": 3.2007102000006853,
+            "max_time": 3.2007102000006853,
+            "avg_depth": 3.3333333333333335,
+            "avg_nodes": 6200
+          },
+          "b_stats": {
+            "moves": 6,
+            "avg_time": 0.00026584999992943875,
+            "p95_time": 0.00034890000006271293,
+            "max_time": 0.00034890000006271293,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 12,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.667086399999789,
+            "p95_time": 3.2006659999997282,
+            "max_time": 3.2006659999997282,
+            "avg_depth": 3.5,
+            "avg_nodes": 6564.666666666667
+          },
+          "b_stats": {
+            "moves": 6,
+            "avg_time": 0.00024053333330205837,
+            "p95_time": 0.00032889999965846073,
+            "max_time": 0.00032889999965846073,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.5603897599999983,
+            "p95_time": 3.2004838000002565,
+            "max_time": 3.2004838000002565,
+            "avg_depth": 3.4,
+            "avg_nodes": 6529.2
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.00030160000023897736,
+            "p95_time": 0.0003697000001920969,
+            "max_time": 0.0003697000001920969,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.5604103799998486,
+            "p95_time": 3.200610500000039,
+            "max_time": 3.200610500000039,
+            "avg_depth": 3.4,
+            "avg_nodes": 6779
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0003040599996893434,
+            "p95_time": 0.00034949999917444075,
+            "max_time": 0.00034949999917444075,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.5602799200001756,
+            "p95_time": 3.200299900000573,
+            "max_time": 3.200299900000573,
+            "avg_depth": 3,
+            "avg_nodes": 5583.4
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0002394199998889235,
+            "p95_time": 0.0002809999996316037,
+            "max_time": 0.0002809999996316037,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.5604668399999353,
+            "p95_time": 3.2009359000003315,
+            "max_time": 3.2009359000003315,
+            "avg_depth": 3.2,
+            "avg_nodes": 5891.8
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.00024727999989409,
+            "p95_time": 0.00032109999938256806,
+            "max_time": 0.00032109999938256806,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 12,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.667071349999939,
+            "p95_time": 3.200553800000307,
+            "max_time": 3.200553800000307,
+            "avg_depth": 3.3333333333333335,
+            "avg_nodes": 6083.5
+          },
+          "b_stats": {
+            "moves": 6,
+            "avg_time": 0.0002856333330782945,
+            "p95_time": 0.0004295999997339095,
+            "max_time": 0.0004295999997339095,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.560458160000053,
+            "p95_time": 3.2005770000005214,
+            "max_time": 3.2005770000005214,
+            "avg_depth": 3.2,
+            "avg_nodes": 5429.6
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0002605600004244479,
+            "p95_time": 0.00029740000081801554,
+            "max_time": 0.00029740000081801554,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.5607382999996844,
+            "p95_time": 3.202166699999907,
+            "max_time": 3.202166699999907,
+            "avg_depth": 3.4,
+            "avg_nodes": 6956.4
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.00032206000032601877,
+            "p95_time": 0.000447100000201317,
+            "max_time": 0.000447100000201317,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 14,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 7,
+            "avg_time": 2.7435338571431203,
+            "p95_time": 3.20143840000037,
+            "max_time": 3.20143840000037,
+            "avg_depth": 3.142857142857143,
+            "avg_nodes": 5498.285714285715
+          },
+          "b_stats": {
+            "moves": 7,
+            "avg_time": 0.00035155714288391337,
+            "p95_time": 0.0006622999999308377,
+            "max_time": 0.0006622999999308377,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 12,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 2.667361699999977,
+            "p95_time": 3.2017533999996886,
+            "max_time": 3.2017533999996886,
+            "avg_depth": 2.8333333333333335,
+            "avg_nodes": 4148.166666666667
+          },
+          "b_stats": {
+            "moves": 6,
+            "avg_time": 0.0003356333334825952,
+            "p95_time": 0.0004368999998405343,
+            "max_time": 0.0004368999998405343,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.560384740000154,
+            "p95_time": 3.200603099999171,
+            "max_time": 3.200603099999171,
+            "avg_depth": 3.2,
+            "avg_nodes": 5551.6
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0003243800003474462,
+            "p95_time": 0.0005175000005692709,
+            "max_time": 0.0005175000005692709,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        }
+      ]
+    },
+    "9x9,K=4": {
+      "target_as_black": {
+        "games": 20,
+        "wins": 20,
+        "losses": 0,
+        "draws": 0,
+        "load_errors": 0,
+        "target_faults": 0,
+        "opponent_faults": 0,
+        "win_rate": 1.0,
+        "score_rate": 1.0,
+        "avg_game_length": 7,
+        "avg_move_time": 1.600977711249982
+      },
+      "target_as_white": {
+        "games": 20,
+        "wins": 20,
+        "losses": 0,
+        "draws": 0,
+        "load_errors": 0,
+        "target_faults": 0,
+        "opponent_faults": 0,
+        "win_rate": 1.0,
+        "score_rate": 1.0,
+        "avg_game_length": 8.3,
+        "avg_move_time": 2.424532629499981
+      },
+      "combined": {
+        "games": 40,
+        "wins": 40,
+        "losses": 0,
+        "draws": 0,
+        "load_errors": 0,
+        "target_faults": 0,
+        "opponent_faults": 0,
+        "win_rate": 1.0,
+        "score_rate": 1.0,
+        "avg_game_length": 7.65,
+        "avg_move_time": 2.0127551703749815
+      },
+      "config": "9x9,K=4",
+      "avg_move_time": 2.0127551703749815,
+      "p95_move_time": 2.5604378199996063,
+      "avg_depth": 2.68875,
+      "avg_nodes": 5143.6525,
+      "avg_game_length": 7.65,
+      "max_move_time": 3.208377699999801,
+      "games_raw": [
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6004663500002607,
+            "p95_time": 3.2008260000002338,
+            "max_time": 3.2008260000002338,
+            "avg_depth": 2,
+            "avg_nodes": 4700.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0008943333335385736,
+            "p95_time": 0.0022916999996596132,
+            "max_time": 0.0022916999996596132,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6003574499998194,
+            "p95_time": 3.2005239000000074,
+            "max_time": 3.2005239000000074,
+            "avg_depth": 2,
+            "avg_nodes": 3758.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.000270966666903405,
+            "p95_time": 0.00034050000067509245,
+            "max_time": 0.00034050000067509245,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6003939500001252,
+            "p95_time": 3.200492700000723,
+            "max_time": 3.200492700000723,
+            "avg_depth": 2,
+            "avg_nodes": 4506.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00027163333349259727,
+            "p95_time": 0.00034360000063315965,
+            "max_time": 0.00034360000063315965,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.600374949999832,
+            "p95_time": 3.2005404999999882,
+            "max_time": 3.2005404999999882,
+            "avg_depth": 2,
+            "avg_nodes": 4564
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00023646666704735253,
+            "p95_time": 0.0002478000005794456,
+            "max_time": 0.0002478000005794456,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6004408999999669,
+            "p95_time": 3.200702299999648,
+            "max_time": 3.200702299999648,
+            "avg_depth": 2,
+            "avg_nodes": 4705.25
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00028456666647495393,
+            "p95_time": 0.00040239999998448184,
+            "max_time": 0.00040239999998448184,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6002897500000017,
+            "p95_time": 3.200357000000622,
+            "max_time": 3.200357000000622,
+            "avg_depth": 2,
+            "avg_nodes": 4804.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00023266666691294327,
+            "p95_time": 0.00032250000003841706,
+            "max_time": 0.00032250000003841706,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6003339999999753,
+            "p95_time": 3.2004493000004004,
+            "max_time": 3.2004493000004004,
+            "avg_depth": 2,
+            "avg_nodes": 3871
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0002766666666502715,
+            "p95_time": 0.000378400000045076,
+            "max_time": 0.000378400000045076,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6002540999998018,
+            "p95_time": 3.2002623999997013,
+            "max_time": 3.2002623999997013,
+            "avg_depth": 2,
+            "avg_nodes": 4836.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00022726666672194065,
+            "p95_time": 0.0002745000001596054,
+            "max_time": 0.0002745000001596054,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.600279349999937,
+            "p95_time": 3.200414599999931,
+            "max_time": 3.200414599999931,
+            "avg_depth": 2,
+            "avg_nodes": 4833.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00022639999982250933,
+            "p95_time": 0.00027940000018134015,
+            "max_time": 0.00027940000018134015,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6072157749997587,
+            "p95_time": 3.208377699999801,
+            "max_time": 3.208377699999801,
+            "avg_depth": 2,
+            "avg_nodes": 3430.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.008623866666615262,
+            "p95_time": 0.025311100000180886,
+            "max_time": 0.025311100000180886,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6047058749998087,
+            "p95_time": 3.2045609999995577,
+            "max_time": 3.2045609999995577,
+            "avg_depth": 2,
+            "avg_nodes": 2911.5
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.004310399999970589,
+            "p95_time": 0.011913899999854038,
+            "max_time": 0.011913899999854038,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6004708999998911,
+            "p95_time": 3.2006040999995093,
+            "max_time": 3.2006040999995093,
+            "avg_depth": 2,
+            "avg_nodes": 3449
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00030213333351033117,
+            "p95_time": 0.0003279000002294197,
+            "max_time": 0.0003279000002294197,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6004837499999667,
+            "p95_time": 3.200421099999403,
+            "max_time": 3.200421099999403,
+            "avg_depth": 2,
+            "avg_nodes": 3492.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00042783333356055664,
+            "p95_time": 0.0005279000006339629,
+            "max_time": 0.0005279000006339629,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.600649674999886,
+            "p95_time": 3.2009539999999106,
+            "max_time": 3.2009539999999106,
+            "avg_depth": 2.75,
+            "avg_nodes": 3810.25
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0004026666671658556,
+            "p95_time": 0.0006190000003698515,
+            "max_time": 0.0006190000003698515,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6003736499999377,
+            "p95_time": 3.2004668999998103,
+            "max_time": 3.2004668999998103,
+            "avg_depth": 2,
+            "avg_nodes": 3707
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.000281633333239976,
+            "p95_time": 0.00034589999995660037,
+            "max_time": 0.00034589999995660037,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6004722500001662,
+            "p95_time": 3.2006630000005316,
+            "max_time": 3.2006630000005316,
+            "avg_depth": 2,
+            "avg_nodes": 3479.5
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0004276333335534825,
+            "p95_time": 0.0006521000004795496,
+            "max_time": 0.0006521000004795496,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6005152750001344,
+            "p95_time": 3.2005881000004592,
+            "max_time": 3.2005881000004592,
+            "avg_depth": 2,
+            "avg_nodes": 3748.5
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0003211666665568676,
+            "p95_time": 0.0004472999999052263,
+            "max_time": 0.0004472999999052263,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6004617750002126,
+            "p95_time": 3.2005902999999307,
+            "max_time": 3.2005902999999307,
+            "avg_depth": 2,
+            "avg_nodes": 3446.5
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00036206666663929354,
+            "p95_time": 0.00039709999964543385,
+            "max_time": 0.00039709999964543385,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6004457000001366,
+            "p95_time": 3.2004842999995162,
+            "max_time": 3.2004842999995162,
+            "avg_depth": 2,
+            "avg_nodes": 3546
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0003985666665660877,
+            "p95_time": 0.0005246000000624917,
+            "max_time": 0.0005246000000624917,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.600568800000019,
+            "p95_time": 3.200655999999981,
+            "max_time": 3.200655999999981,
+            "avg_depth": 2,
+            "avg_nodes": 3666
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00034326666658065125,
+            "p95_time": 0.00047169999925245065,
+            "max_time": 0.00047169999925245065,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.400463075000289,
+            "p95_time": 3.2005683000006684,
+            "max_time": 3.2005683000006684,
+            "avg_depth": 3,
+            "avg_nodes": 6232
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0003666750001229957,
+            "p95_time": 0.0004672999993999838,
+            "max_time": 0.0004672999993999838,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.560458960000324,
+            "p95_time": 3.2008747000008952,
+            "max_time": 3.2008747000008952,
+            "avg_depth": 3.4,
+            "avg_nodes": 5546.6
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.00032288000002154147,
+            "p95_time": 0.0003813999992416939,
+            "max_time": 0.0003813999992416939,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.400703599999815,
+            "p95_time": 3.2008741999998165,
+            "max_time": 3.2008741999998165,
+            "avg_depth": 3.25,
+            "avg_nodes": 5481
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00034374999995634425,
+            "p95_time": 0.0004363999996712664,
+            "max_time": 0.0004363999996712664,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4006464750000305,
+            "p95_time": 3.200972399999955,
+            "max_time": 3.200972399999955,
+            "avg_depth": 3,
+            "avg_nodes": 5353.75
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00033369999982824083,
+            "p95_time": 0.000403099999857659,
+            "max_time": 0.000403099999857659,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4004691000000093,
+            "p95_time": 3.2006240000000616,
+            "max_time": 3.2006240000000616,
+            "avg_depth": 3.25,
+            "avg_nodes": 7178
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00029927500008852803,
+            "p95_time": 0.0004455999996935134,
+            "max_time": 0.0004455999996935134,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4003574500002287,
+            "p95_time": 3.2003982000005635,
+            "max_time": 3.2003982000005635,
+            "avg_depth": 5,
+            "avg_nodes": 7485.5
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.000257850000025428,
+            "p95_time": 0.000283800000033807,
+            "max_time": 0.000283800000033807,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.5604378199996063,
+            "p95_time": 3.200651499999367,
+            "max_time": 3.200651499999367,
+            "avg_depth": 4,
+            "avg_nodes": 7092.6
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.0003546600000845501,
+            "p95_time": 0.00048040000001492444,
+            "max_time": 0.00048040000001492444,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.400496025000166,
+            "p95_time": 3.2008304000000862,
+            "max_time": 3.2008304000000862,
+            "avg_depth": 3.25,
+            "avg_nodes": 6730.75
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00026982500003214227,
+            "p95_time": 0.0003119000002698158,
+            "max_time": 0.0003119000002698158,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.560573359999944,
+            "p95_time": 3.2011560999999347,
+            "max_time": 3.2011560999999347,
+            "avg_depth": 3.4,
+            "avg_nodes": 6752.4
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.00028678000016952866,
+            "p95_time": 0.0004447999999683816,
+            "max_time": 0.0004447999999683816,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4005757499999163,
+            "p95_time": 3.2007174000000305,
+            "max_time": 3.2007174000000305,
+            "avg_depth": 3.25,
+            "avg_nodes": 6271
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00028480000037234277,
+            "p95_time": 0.0003190000006725313,
+            "max_time": 0.0003190000006725313,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4004050500000176,
+            "p95_time": 3.2004189999997834,
+            "max_time": 3.2004189999997834,
+            "avg_depth": 3,
+            "avg_nodes": 5661
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0003816750001988112,
+            "p95_time": 0.0006004000006214483,
+            "max_time": 0.0006004000006214483,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4006056249997982,
+            "p95_time": 3.2009230999992724,
+            "max_time": 3.2009230999992724,
+            "avg_depth": 3.25,
+            "avg_nodes": 6108
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0004081000001860957,
+            "p95_time": 0.00047420000009879004,
+            "max_time": 0.00047420000009879004,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.400708499999837,
+            "p95_time": 3.20140739999988,
+            "max_time": 3.20140739999988,
+            "avg_depth": 3.25,
+            "avg_nodes": 7107.25
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0003572249997887411,
+            "p95_time": 0.0005161999997653766,
+            "max_time": 0.0005161999997653766,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.400409824999997,
+            "p95_time": 3.200792800000272,
+            "max_time": 3.200792800000272,
+            "avg_depth": 3.5,
+            "avg_nodes": 7253.5
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00024135000012392993,
+            "p95_time": 0.00029569999969680794,
+            "max_time": 0.00029569999969680794,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.400396649999948,
+            "p95_time": 3.2004698999999164,
+            "max_time": 3.2004698999999164,
+            "avg_depth": 3.25,
+            "avg_nodes": 6431
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00032865000002857414,
+            "p95_time": 0.0005045999996582395,
+            "max_time": 0.0005045999996582395,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.400548324999818,
+            "p95_time": 3.200821599999472,
+            "max_time": 3.200821599999472,
+            "avg_depth": 3,
+            "avg_nodes": 5433.25
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0003189749995726743,
+            "p95_time": 0.000465299999632407,
+            "max_time": 0.000465299999632407,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.40055432500003,
+            "p95_time": 3.2005872999998246,
+            "max_time": 3.2005872999998246,
+            "avg_depth": 3.25,
+            "avg_nodes": 6330.5
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00037882499987063056,
+            "p95_time": 0.0005212999994910206,
+            "max_time": 0.0005212999994910206,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4005325749997155,
+            "p95_time": 3.200665499999559,
+            "max_time": 3.200665499999559,
+            "avg_depth": 3,
+            "avg_nodes": 5581
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00035530000013750396,
+            "p95_time": 0.00041430000055697747,
+            "max_time": 0.00041430000055697747,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4007257500002197,
+            "p95_time": 3.2010348000003432,
+            "max_time": 3.2010348000003432,
+            "avg_depth": 3.25,
+            "avg_nodes": 6018.25
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0003154500002437999,
+            "p95_time": 0.00035149999985151226,
+            "max_time": 0.00035149999985151226,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4005843499999173,
+            "p95_time": 3.2008395000002565,
+            "max_time": 3.2008395000002565,
+            "avg_depth": 3.25,
+            "avg_nodes": 6429.25
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0003712249999807682,
+            "p95_time": 0.000530100000105449,
+            "max_time": 0.000530100000105449,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        }
+      ]
+    },
+    "7x7,K=4": {
+      "target_as_black": {
+        "games": 20,
+        "wins": 20,
+        "losses": 0,
+        "draws": 0,
+        "load_errors": 0,
+        "target_faults": 0,
+        "opponent_faults": 0,
+        "win_rate": 1.0,
+        "score_rate": 1.0,
+        "avg_game_length": 7.1,
+        "avg_move_time": 1.6163528107500065
+      },
+      "target_as_white": {
+        "games": 20,
+        "wins": 20,
+        "losses": 0,
+        "draws": 0,
+        "load_errors": 0,
+        "target_faults": 0,
+        "opponent_faults": 0,
+        "win_rate": 1.0,
+        "score_rate": 1.0,
+        "avg_game_length": 8.2,
+        "avg_move_time": 2.4168764504999785
+      },
+      "combined": {
+        "games": 40,
+        "wins": 40,
+        "losses": 0,
+        "draws": 0,
+        "load_errors": 0,
+        "target_faults": 0,
+        "opponent_faults": 0,
+        "win_rate": 1.0,
+        "score_rate": 1.0,
+        "avg_game_length": 7.65,
+        "avg_move_time": 2.0166146306249924
+      },
+      "config": "7x7,K=4",
+      "avg_move_time": 2.0166146306249924,
+      "p95_move_time": 2.4073656000000483,
+      "avg_depth": 3.0675,
+      "avg_nodes": 7146.92,
+      "avg_game_length": 7.65,
+      "max_move_time": 3.215852999999697,
+      "games_raw": [
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6005053999999745,
+            "p95_time": 3.2005676999997377,
+            "max_time": 3.2005676999997377,
+            "avg_depth": 2,
+            "avg_nodes": 3632
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0003534000000702993,
+            "p95_time": 0.0004978000006303773,
+            "max_time": 0.0004978000006303773,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6004492250001476,
+            "p95_time": 3.200741599999674,
+            "max_time": 3.200741599999674,
+            "avg_depth": 2.25,
+            "avg_nodes": 4706.25
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0002541666666123395,
+            "p95_time": 0.00027099999988422496,
+            "max_time": 0.00027099999988422496,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6003827499998806,
+            "p95_time": 3.20039209999959,
+            "max_time": 3.20039209999959,
+            "avg_depth": 2.25,
+            "avg_nodes": 4723.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.000277766666537597,
+            "p95_time": 0.00038349999977072,
+            "max_time": 0.00038349999977072,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6003272500001913,
+            "p95_time": 3.2003772999996727,
+            "max_time": 3.2003772999996727,
+            "avg_depth": 2,
+            "avg_nodes": 5008.5
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00022930000007666726,
+            "p95_time": 0.000252800000453135,
+            "max_time": 0.000252800000453135,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6003986250000253,
+            "p95_time": 3.200533700000051,
+            "max_time": 3.200533700000051,
+            "avg_depth": 2,
+            "avg_nodes": 4489
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0002873666665739923,
+            "p95_time": 0.0003801000002567889,
+            "max_time": 0.0003801000002567889,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6003982750000887,
+            "p95_time": 3.200489099999686,
+            "max_time": 3.200489099999686,
+            "avg_depth": 3.25,
+            "avg_nodes": 5069.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0003106333330530712,
+            "p95_time": 0.0004888999992544996,
+            "max_time": 0.0004888999992544996,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6003520500000832,
+            "p95_time": 3.2004501999999775,
+            "max_time": 3.2004501999999775,
+            "avg_depth": 2.25,
+            "avg_nodes": 5007.5
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00035879999995813705,
+            "p95_time": 0.0004794000005858834,
+            "max_time": 0.0004794000005858834,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.600256624999929,
+            "p95_time": 3.2003131000001304,
+            "max_time": 3.2003131000001304,
+            "avg_depth": 2.5,
+            "avg_nodes": 5875.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0002042333335339208,
+            "p95_time": 0.00024850000045262277,
+            "max_time": 0.00024850000045262277,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6003143749994706,
+            "p95_time": 3.200463499999387,
+            "max_time": 3.200463499999387,
+            "avg_depth": 2.5,
+            "avg_nodes": 5570
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0002867333332687849,
+            "p95_time": 0.0003986000001532375,
+            "max_time": 0.0003986000001532375,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.60031102500011,
+            "p95_time": 3.200403300000289,
+            "max_time": 3.200403300000289,
+            "avg_depth": 2.5,
+            "avg_nodes": 5545.5
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00021206666648746855,
+            "p95_time": 0.00026979999984177994,
+            "max_time": 0.00026979999984177994,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6003759249999803,
+            "p95_time": 3.2005270999998174,
+            "max_time": 3.2005270999998174,
+            "avg_depth": 2.5,
+            "avg_nodes": 5786
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00022713333358600116,
+            "p95_time": 0.00029630000062752515,
+            "max_time": 0.00029630000062752515,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6002646499998718,
+            "p95_time": 3.200307299999622,
+            "max_time": 3.200307299999622,
+            "avg_depth": 2.25,
+            "avg_nodes": 5167.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00021786666699578441,
+            "p95_time": 0.0002818000002662302,
+            "max_time": 0.0002818000002662302,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6002685000000838,
+            "p95_time": 3.200309599999855,
+            "max_time": 3.200309599999855,
+            "avg_depth": 2.5,
+            "avg_nodes": 5713.5
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0002357333332838607,
+            "p95_time": 0.00026280000020051375,
+            "max_time": 0.00026280000020051375,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.600292225000203,
+            "p95_time": 3.2003730000005817,
+            "max_time": 3.2003730000005817,
+            "avg_depth": 2.5,
+            "avg_nodes": 5739.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.000229366666644637,
+            "p95_time": 0.00025889999960782006,
+            "max_time": 0.00025889999960782006,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6002525499998228,
+            "p95_time": 3.2003147999994326,
+            "max_time": 3.2003147999994326,
+            "avg_depth": 2.5,
+            "avg_nodes": 5834
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00022573333353648195,
+            "p95_time": 0.0002978000002258341,
+            "max_time": 0.0002978000002258341,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6003852249998545,
+            "p95_time": 3.200554899999588,
+            "max_time": 3.200554899999588,
+            "avg_depth": 2,
+            "avg_nodes": 5268.25
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00022489999961787058,
+            "p95_time": 0.0002625999995871098,
+            "max_time": 0.0002625999995871098,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 9,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 1.920320140000331,
+            "p95_time": 3.200453700000253,
+            "max_time": 3.200453700000253,
+            "avg_depth": 3,
+            "avg_nodes": 6755.4
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00023365000038211292,
+            "p95_time": 0.000295600000754348,
+            "max_time": 0.000295600000754348,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6004157000002124,
+            "p95_time": 3.200426200000038,
+            "max_time": 3.200426200000038,
+            "avg_depth": 2.5,
+            "avg_nodes": 5295
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00024696666635766934,
+            "p95_time": 0.0003552999996827566,
+            "max_time": 0.0003552999996827566,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6003465499998129,
+            "p95_time": 3.2004340999992564,
+            "max_time": 3.2004340999992564,
+            "avg_depth": 2.5,
+            "avg_nodes": 5622.25
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.0002297000000908156,
+            "p95_time": 0.00024029999985941686,
+            "max_time": 0.00024029999985941686,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 7,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 1.6004391500000565,
+            "p95_time": 3.2008905000002414,
+            "max_time": 3.2008905000002414,
+            "avg_depth": 2.25,
+            "avg_nodes": 5299.75
+          },
+          "b_stats": {
+            "moves": 3,
+            "avg_time": 0.00025119999979021185,
+            "p95_time": 0.00038469999981316505,
+            "max_time": 0.00038469999981316505,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.400421499999993,
+            "p95_time": 3.2004305000000386,
+            "max_time": 3.2004305000000386,
+            "avg_depth": 4.25,
+            "avg_nodes": 9085.5
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0002888500000608474,
+            "p95_time": 0.0004476000003705849,
+            "max_time": 0.0004476000003705849,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4003606999999647,
+            "p95_time": 3.2004613999997673,
+            "max_time": 3.2004613999997673,
+            "avg_depth": 3.5,
+            "avg_nodes": 9119.75
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00038867500006745104,
+            "p95_time": 0.0007596999994348153,
+            "max_time": 0.0007596999994348153,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4004182749997653,
+            "p95_time": 3.200539200000094,
+            "max_time": 3.200539200000094,
+            "avg_depth": 3.75,
+            "avg_nodes": 8909.5
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00025374999972882506,
+            "p95_time": 0.0003955999991376302,
+            "max_time": 0.0003955999991376302,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4002248499998586,
+            "p95_time": 3.2002081999999064,
+            "max_time": 3.2002081999999064,
+            "avg_depth": 3.5,
+            "avg_nodes": 9337.5
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00020992500026295602,
+            "p95_time": 0.0002238000006400398,
+            "max_time": 0.0002238000006400398,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.400293599999941,
+            "p95_time": 3.200312899999517,
+            "max_time": 3.200312899999517,
+            "avg_depth": 3.75,
+            "avg_nodes": 9555.75
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00029849999987163756,
+            "p95_time": 0.0005306999992171768,
+            "max_time": 0.0005306999992171768,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4003081500000008,
+            "p95_time": 3.200484700000743,
+            "max_time": 3.200484700000743,
+            "avg_depth": 3.5,
+            "avg_nodes": 9031.5
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0004232500002672168,
+            "p95_time": 0.0009845000004133908,
+            "max_time": 0.0009845000004133908,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4003608500001974,
+            "p95_time": 3.2003231999997297,
+            "max_time": 3.2003231999997297,
+            "avg_depth": 3.75,
+            "avg_nodes": 9003.75
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00029345000007197086,
+            "p95_time": 0.00043619999996735714,
+            "max_time": 0.00043619999996735714,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4003781750000144,
+            "p95_time": 3.200439500000357,
+            "max_time": 3.200439500000357,
+            "avg_depth": 3.5,
+            "avg_nodes": 7228.75
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0002780500001335895,
+            "p95_time": 0.00035040000057051657,
+            "max_time": 0.00035040000057051657,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4004635500000404,
+            "p95_time": 3.200835699999516,
+            "max_time": 3.200835699999516,
+            "avg_depth": 4.5,
+            "avg_nodes": 10152.25
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00033964999988711497,
+            "p95_time": 0.0004345999996075989,
+            "max_time": 0.0004345999996075989,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4003114750000805,
+            "p95_time": 3.200436200000695,
+            "max_time": 3.200436200000695,
+            "avg_depth": 3.75,
+            "avg_nodes": 9322.75
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00022607500000049185,
+            "p95_time": 0.0002984000002470566,
+            "max_time": 0.0002984000002470566,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.5604497399999673,
+            "p95_time": 3.2005490000001373,
+            "max_time": 3.2005490000001373,
+            "avg_depth": 3.8,
+            "avg_nodes": 9303.8
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.00022666000004392117,
+            "p95_time": 0.000268300000243471,
+            "max_time": 0.000268300000243471,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 10,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 2.560299920000034,
+            "p95_time": 3.20032479999918,
+            "max_time": 3.20032479999918,
+            "avg_depth": 4.4,
+            "avg_nodes": 10318.6
+          },
+          "b_stats": {
+            "moves": 5,
+            "avg_time": 0.00025010000008478527,
+            "p95_time": 0.00039770000057615107,
+            "max_time": 0.00039770000057615107,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4004566999999497,
+            "p95_time": 3.2005153999998583,
+            "max_time": 3.2005153999998583,
+            "avg_depth": 3.75,
+            "avg_nodes": 9672.25
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0003074750002269866,
+            "p95_time": 0.0004901000002064393,
+            "max_time": 0.0004901000002064393,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4073656000000483,
+            "p95_time": 3.215852999999697,
+            "max_time": 3.215852999999697,
+            "avg_depth": 3.25,
+            "avg_nodes": 8479
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.09867212499989364,
+            "p95_time": 0.39400539999951434,
+            "max_time": 0.39400539999951434,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4032625499999085,
+            "p95_time": 3.2118336999992607,
+            "max_time": 3.2118336999992607,
+            "avg_depth": 3.5,
+            "avg_nodes": 7614.25
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.006770325000161392,
+            "p95_time": 0.02611720000004425,
+            "max_time": 0.02611720000004425,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.400305650000064,
+            "p95_time": 3.200396500000352,
+            "max_time": 3.200396500000352,
+            "avg_depth": 3.5,
+            "avg_nodes": 7687
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0002901749999182357,
+            "p95_time": 0.00037909999991825316,
+            "max_time": 0.00037909999991825316,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.400342774999899,
+            "p95_time": 3.200329499999498,
+            "max_time": 3.200329499999498,
+            "avg_depth": 3.75,
+            "avg_nodes": 9861.25
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.000247599999738668,
+            "p95_time": 0.00028500000007625204,
+            "max_time": 0.00028500000007625204,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.400455700000066,
+            "p95_time": 3.2004102999999304,
+            "max_time": 3.2004102999999304,
+            "avg_depth": 3.5,
+            "avg_nodes": 8814.5
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.00026917499985756876,
+            "p95_time": 0.00033089999942603754,
+            "max_time": 0.00033089999942603754,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4004848500001117,
+            "p95_time": 3.200468600000022,
+            "max_time": 3.200468600000022,
+            "avg_depth": 3.75,
+            "avg_nodes": 8191.25
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0003760999998121406,
+            "p95_time": 0.0004470999992918223,
+            "max_time": 0.0004470999992918223,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 8,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "random_ai",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 4,
+            "avg_time": 2.4005643999996664,
+            "p95_time": 3.2005755999998655,
+            "max_time": 3.2005755999998655,
+            "avg_depth": 3.75,
+            "avg_nodes": 9078.25
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.0002652749999469961,
+            "p95_time": 0.00030359999982465524,
+            "max_time": 0.00030359999982465524,
+            "avg_depth": 0.0,
+            "avg_nodes": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "self_play": {
+    "9x9,K=5@1.00s": {
+      "config": "9x9,K=5",
+      "time_limit": 1.0,
+      "games": 6,
+      "player1_wins": 6,
+      "player2_wins": 0,
+      "draws": 0,
+      "protocol_errors": 0,
+      "avg_length": 25,
+      "games_raw": [
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 25,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 13,
+            "avg_time": 0.49289584615388987,
+            "p95_time": 0.6407865999999558,
+            "max_time": 0.6414504000003944,
+            "avg_depth": 2.3846153846153846,
+            "avg_nodes": 1259.4615384615386
+          },
+          "b_stats": {
+            "moves": 12,
+            "avg_time": 0.5341247916664997,
+            "p95_time": 0.6408524999997098,
+            "max_time": 0.6410787999993772,
+            "avg_depth": 3.9166666666666665,
+            "avg_nodes": 1479.9166666666667
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 25,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 13,
+            "avg_time": 0.49279190769238296,
+            "p95_time": 0.6407070999994176,
+            "max_time": 0.6407380000000558,
+            "avg_depth": 2.3076923076923075,
+            "avg_nodes": 1296.1538461538462
+          },
+          "b_stats": {
+            "moves": 12,
+            "avg_time": 0.5340140250000331,
+            "p95_time": 0.6406399999996211,
+            "max_time": 0.6407952999998088,
+            "avg_depth": 4,
+            "avg_nodes": 1462
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 25,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 13,
+            "avg_time": 0.49274337692300973,
+            "p95_time": 0.6406211000003168,
+            "max_time": 0.6407847000000402,
+            "avg_depth": 2.3076923076923075,
+            "avg_nodes": 1262.4615384615386
+          },
+          "b_stats": {
+            "moves": 12,
+            "avg_time": 0.5339914833333145,
+            "p95_time": 0.6405479999993986,
+            "max_time": 0.6406612999999197,
+            "avg_depth": 3.9166666666666665,
+            "avg_nodes": 1464.0833333333333
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 25,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 13,
+            "avg_time": 0.4928785999999701,
+            "p95_time": 0.6408907999993971,
+            "max_time": 0.6410730999996304,
+            "avg_depth": 2.3076923076923075,
+            "avg_nodes": 1246.5384615384614
+          },
+          "b_stats": {
+            "moves": 12,
+            "avg_time": 0.5341616833335744,
+            "p95_time": 0.6407867000007172,
+            "max_time": 0.6415134000008038,
+            "avg_depth": 4,
+            "avg_nodes": 1440.5
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 25,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 13,
+            "avg_time": 0.4927607461540202,
+            "p95_time": 0.6406085000007806,
+            "max_time": 0.6407430999997814,
+            "avg_depth": 2.3076923076923075,
+            "avg_nodes": 1262.7692307692307
+          },
+          "b_stats": {
+            "moves": 12,
+            "avg_time": 0.5341398833333338,
+            "p95_time": 0.6406861999994362,
+            "max_time": 0.6409045000000333,
+            "avg_depth": 3.9166666666666665,
+            "avg_nodes": 1459.0833333333333
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 25,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 13,
+            "avg_time": 0.4928421461535646,
+            "p95_time": 0.6406661999999415,
+            "max_time": 0.6408849999997983,
+            "avg_depth": 2.3076923076923075,
+            "avg_nodes": 1275.076923076923
+          },
+          "b_stats": {
+            "moves": 12,
+            "avg_time": 0.5340976666668666,
+            "p95_time": 0.6406149000004007,
+            "max_time": 0.6410691999999472,
+            "avg_depth": 4,
+            "avg_nodes": 1444.0833333333333
+          }
+        }
+      ]
+    },
+    "7x7,K=4@0.50s": {
+      "config": "7x7,K=4",
+      "time_limit": 0.5,
+      "games": 6,
+      "player1_wins": 6,
+      "player2_wins": 0,
+      "draws": 0,
+      "protocol_errors": 0,
+      "avg_length": 9,
+      "games_raw": [
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 9,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 0.1923709400000007,
+            "p95_time": 0.3205889999999272,
+            "max_time": 0.3205889999999272,
+            "avg_depth": 1.8,
+            "avg_nodes": 738.8
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.24076659999968797,
+            "p95_time": 0.3205086999996638,
+            "max_time": 0.3205086999996638,
+            "avg_depth": 6,
+            "avg_nodes": 998.75
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 9,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 0.19245022000013706,
+            "p95_time": 0.32074680000005173,
+            "max_time": 0.32074680000005173,
+            "avg_depth": 1.8,
+            "avg_nodes": 743.4
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.2407922499999131,
+            "p95_time": 0.32042140000066865,
+            "max_time": 0.32042140000066865,
+            "avg_depth": 6,
+            "avg_nodes": 981.25
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 9,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 0.19236127999993186,
+            "p95_time": 0.32046489999993355,
+            "max_time": 0.32046489999993355,
+            "avg_depth": 1.8,
+            "avg_nodes": 749
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.24077119999992647,
+            "p95_time": 0.3204100000002654,
+            "max_time": 0.3204100000002654,
+            "avg_depth": 6.25,
+            "avg_nodes": 1050.25
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 9,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 0.19235077999983333,
+            "p95_time": 0.32056959999954415,
+            "max_time": 0.32056959999954415,
+            "avg_depth": 1.8,
+            "avg_nodes": 696.8
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.24073647500017614,
+            "p95_time": 0.3203691999997318,
+            "max_time": 0.3203691999997318,
+            "avg_depth": 6,
+            "avg_nodes": 964
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 9,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 0.19471075999990717,
+            "p95_time": 0.3313709000003655,
+            "max_time": 0.3313709000003655,
+            "avg_depth": 1.8,
+            "avg_nodes": 759
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.24095714999998563,
+            "p95_time": 0.32055529999979626,
+            "max_time": 0.32055529999979626,
+            "avg_depth": 6.25,
+            "avg_nodes": 1034
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 9,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 0.19244711999981517,
+            "p95_time": 0.32075199999962933,
+            "max_time": 0.32075199999962933,
+            "avg_depth": 1.8,
+            "avg_nodes": 586.6
+          },
+          "b_stats": {
+            "moves": 4,
+            "avg_time": 0.24101390000032552,
+            "p95_time": 0.32061930000054417,
+            "max_time": 0.32061930000054417,
+            "avg_depth": 6,
+            "avg_nodes": 803.75
+          }
+        }
+      ]
+    }
+  },
+  "ablation": {
+    "depth1_vs_default": {
+      "config": "9x9,K=5",
+      "time_limit": 0.5,
+      "games": 2,
+      "variant_wins": 0,
+      "default_wins": 2,
+      "draws": 0,
+      "protocol_errors": 0,
+      "avg_length": 11.5,
+      "games_raw": [
+        {
+          "result": "b_win",
+          "winner": 2,
+          "a_player": 1,
+          "moves": 12,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 6,
+            "avg_time": 0.0003667833331443641,
+            "p95_time": 0.0004735000002256129,
+            "max_time": 0.0004735000002256129,
+            "avg_depth": 0,
+            "avg_nodes": 0
+          },
+          "b_stats": {
+            "moves": 6,
+            "avg_time": 0.26702065000002523,
+            "p95_time": 0.32060980000005657,
+            "max_time": 0.32060980000005657,
+            "avg_depth": 2.5,
+            "avg_nodes": 864.5
+          }
+        },
+        {
+          "result": "b_win",
+          "winner": 1,
+          "a_player": 2,
+          "moves": 11,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 5,
+            "avg_time": 0.000375039999744331,
+            "p95_time": 0.0004794999995283433,
+            "max_time": 0.0004794999995283433,
+            "avg_depth": 0,
+            "avg_nodes": 0
+          },
+          "b_stats": {
+            "moves": 6,
+            "avg_time": 0.21365916666673002,
+            "p95_time": 0.3205293000000893,
+            "max_time": 0.3205293000000893,
+            "avg_depth": 2,
+            "avg_nodes": 710
+          }
+        }
+      ]
+    },
+    "no_quiescence_vs_default": {
+      "config": "9x9,K=5",
+      "time_limit": 0.5,
+      "games": 2,
+      "variant_wins": 2,
+      "default_wins": 0,
+      "draws": 0,
+      "protocol_errors": 0,
+      "avg_length": 28.5,
+      "games_raw": [
+        {
+          "result": "a_win",
+          "winner": 1,
+          "a_player": 1,
+          "moves": 27,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 14,
+            "avg_time": 0.27483504999989755,
+            "p95_time": 0.32088849999945523,
+            "max_time": 0.32098190000033355,
+            "avg_depth": 2,
+            "avg_nodes": 696.2142857142857
+          },
+          "b_stats": {
+            "moves": 13,
+            "avg_time": 0.29605285384611935,
+            "p95_time": 0.3206112999996549,
+            "max_time": 0.32078999999976077,
+            "avg_depth": 3.6153846153846154,
+            "avg_nodes": 824.1538461538462
+          }
+        },
+        {
+          "result": "a_win",
+          "winner": 2,
+          "a_player": 2,
+          "moves": 30,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 15,
+            "avg_time": 0.2565483333335578,
+            "p95_time": 0.32072340000013355,
+            "max_time": 0.32109440000022005,
+            "avg_depth": 2.2,
+            "avg_nodes": 657.2666666666667
+          },
+          "b_stats": {
+            "moves": 15,
+            "avg_time": 0.21437981999994615,
+            "p95_time": 0.3207750000001397,
+            "max_time": 0.3269972999996753,
+            "avg_depth": 2.466666666666667,
+            "avg_nodes": 539.4
+          }
+        }
+      ]
+    },
+    "no_tt_vs_default": {
+      "config": "9x9,K=5",
+      "time_limit": 0.5,
+      "games": 2,
+      "variant_wins": 0,
+      "default_wins": 1,
+      "draws": 1,
+      "protocol_errors": 0,
+      "avg_length": 55.5,
+      "games_raw": [
+        {
+          "result": "b_win",
+          "winner": 2,
+          "a_player": 1,
+          "moves": 30,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 15,
+            "avg_time": 0.21414148666681285,
+            "p95_time": 0.3208185000003141,
+            "max_time": 0.32104250000065804,
+            "avg_depth": 2.6,
+            "avg_nodes": 550.1333333333333
+          },
+          "b_stats": {
+            "moves": 15,
+            "avg_time": 0.23513067999992926,
+            "p95_time": 0.3205753000002005,
+            "max_time": 0.32075869999971474,
+            "avg_depth": 1.8666666666666667,
+            "avg_nodes": 637
+          }
+        },
+        {
+          "result": "draw",
+          "winner": null,
+          "a_player": 2,
+          "moves": 81,
+          "reason": "",
+          "name_a": "BitBoard-AB-ID-PVS-TT",
+          "name_b": "BitBoard-AB-ID-PVS-TT",
+          "protocol_error": false,
+          "offender": null,
+          "a_stats": {
+            "moves": 40,
+            "avg_time": 0.2555381524999575,
+            "p95_time": 0.32071670000004815,
+            "max_time": 0.3207898999999088,
+            "avg_depth": 3.275,
+            "avg_nodes": 742.875
+          },
+          "b_stats": {
+            "moves": 41,
+            "avg_time": 0.25998559268291277,
+            "p95_time": 0.3209820000001855,
+            "max_time": 0.3217432000001281,
+            "avg_depth": 3.1951219512195124,
+            "avg_nodes": 740.780487804878
+          }
+        }
+      ]
+    }
+  }
+}
