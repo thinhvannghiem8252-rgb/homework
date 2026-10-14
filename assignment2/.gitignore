@@ -1,0 +1,21 @@
+# MNIST raw datasets & zip (Assignment specification: Do not submit raw data to Git)
+assignment2-data/
+assignment2-data.zip
+*.gz
+*.ubyte
+
+# macOS system metadata
+__MACOSX/
+.DS_Store
+
+# Python cache & runtime logs
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+
+# IDE & temporary files
+.vscode/
+.idea/
+.venv/
+env/
