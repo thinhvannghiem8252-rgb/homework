@@ -1,0 +1,4 @@
+# Core agents use the Python standard library only.
+# Plotting and experiment summaries (versions used for the submitted report):
+numpy==2.4.3
+matplotlib==3.10.1

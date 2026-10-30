@@ -7,10 +7,11 @@
 | Assignment 0: 用 AI 学 AI | [assignment-zero](assignment-zero) | 与 AI 协作的个人工作流报告（tag: `assignment-zero`） |
 | Assignment 1: 五子棋游戏与博弈 AI | [assignment1](assignment-1) | 五子棋博弈 AI 与实验报告（tag: `assignment-one`） |
 | Assignment 2: 手写数字识别：朴素贝叶斯与小型贝叶斯网络 | [assignment2](assignment2) | 朴素贝叶斯与小型贝叶斯网络手写数字分类及实验报告（tag: `assignment-two`） |
+| Assignment 3: 血糖调控智能体：模型学习与 Q-Learning | [assignment3](assignment3) | 经验模型与价值迭代、表格 Q-Learning、算法变体实验及综合报告（tag: `assignment-three`） |
 
 ## 说明
 
 - 每份作业一个子目录，目录内 `report.md` 为报告正文。
-- 主用工具：DeepSeek Harness（`dsh` CLI + Web GUI）。
-- 最终提交已打 tag：`assignment-zero`，`assignment-one`，`assignment-two`。
+- 主用工具：DeepSeek Harness（`dsh` CLI + Web GUI）；Assignment 3 使用 OpenAI Codex 辅助，具体说明见该作业报告。
+- 最终提交已打 tag：`assignment-zero`，`assignment-one`，`assignment-two`，`assignment-three`。
 - 提交人：杨炳欣 / 2023521006
