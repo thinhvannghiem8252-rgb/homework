@@ -12,6 +12,6 @@
 ## 说明
 
 - 每份作业一个子目录，目录内 `report.md` 为报告正文。
-- 主用工具：DeepSeek Harness（`dsh` CLI + Web GUI）；Assignment 3 使用 OpenAI Codex 辅助，具体说明见该作业报告。
+- 主用工具：DeepSeek Harness（`dsh` CLI + Web GUI）。
 - 最终提交已打 tag：`assignment-zero`，`assignment-one`，`assignment-two`，`assignment-three`。
 - 提交人：杨炳欣 / 2023521006
