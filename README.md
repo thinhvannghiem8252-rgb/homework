@@ -8,6 +8,7 @@
 | Assignment 1: 五子棋游戏与博弈 AI | [assignment1](assignment-1) | 五子棋博弈 AI 与实验报告（tag: `assignment-one`） |
 | Assignment 2: 手写数字识别：朴素贝叶斯与小型贝叶斯网络 | [assignment2](assignment2) | 朴素贝叶斯与小型贝叶斯网络手写数字分类及实验报告（tag: `assignment-two`） |
 | Assignment 3: 血糖调控智能体：模型学习与 Q-Learning | [assignment3](assignment3) | 经验模型与价值迭代、表格 Q-Learning、算法变体实验及综合报告（tag: `assignment-three`） |
+| Assignment 4: 医学数据的分类与回归 | [assignment4](assignment4) | Cleveland 心脏病数据分类、回归、消融实验及报告 |
 
 ## 说明
 

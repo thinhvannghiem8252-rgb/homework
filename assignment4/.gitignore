@@ -1,0 +1,9 @@
+assignment4-data/
+__pycache__/
+*.pyc
+.DS_Store
+heart_cleveland.csv
+splits.json
+baselines.py
+baseline.json
+mine.json
