@@ -1,0 +1,13 @@
+# Exclude dataset, checkpoints, and training logs per Assignment 5 §6
+dermamnist_28.npz
+*.npz
+runs/
+*.pt
+*.pth
+log.csv
+*.zip
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.agy_qc.log
