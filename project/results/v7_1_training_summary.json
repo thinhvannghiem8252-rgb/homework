@@ -1,0 +1,55 @@
+{
+  "n_train": 42,
+  "n_eval": 8,
+  "skipped_long": 2,
+  "max_length": 3072,
+  "beta": 0.1,
+  "pre_eval_metrics": {
+    "eval_loss": 0.6931,
+    "eval_reward_margin": 0.0,
+    "eval_reward_accuracy": 0.0
+  },
+  "eval_metrics": {
+    "eval_loss": 0.5152,
+    "eval_reward_margin": 1.0405,
+    "eval_reward_accuracy": 0.875
+  },
+  "log_history": [
+    {
+      "step": 1,
+      "loss": 0.7171,
+      "margin": -0.0428,
+      "acc": 0.25
+    },
+    {
+      "step": 2,
+      "loss": 0.5965,
+      "margin": 0.2127,
+      "acc": 0.875
+    },
+    {
+      "step": 3,
+      "loss": 0.5062,
+      "margin": 0.5237,
+      "acc": 0.75
+    },
+    {
+      "step": 4,
+      "loss": 0.4283,
+      "margin": 0.8221,
+      "acc": 0.75
+    },
+    {
+      "step": 5,
+      "loss": 0.6402,
+      "margin": 0.3915,
+      "acc": 0.625
+    },
+    {
+      "step": 6,
+      "loss": 0.0664,
+      "margin": 2.8385,
+      "acc": 1.0
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "n_raw_candidates": 1158,
+  "n_final_clean": 779,
+  "pre_filter_dropped": {
+    "dropped_l3_50_prot": 347,
+    "dropped_l3_50_nuc": 21,
+    "dropped_l3b_30_prot": 230,
+    "dropped_l3b_30_nuc": 27
+  },
+  "final_vs_l3_50_prot_ge30": 0,
+  "final_vs_l3_50_nuc_ge80": 0,
+  "final_vs_l3b_30_prot_ge30": 0,
+  "final_vs_l3b_30_nuc_ge80": 0,
+  "class_counts": {
+    "IS110": 480,
+    "IS1111": 118,
+    "NEGATIVE": 181
+  },
+  "source_counts": {
+    "v5_real_boundary_loci": 108,
+    "l2_hard_negatives": 100,
+    "l2_rlvr_clean": 61,
+    "targets_ncbi_extra_is1111": 31,
+    "l2_rlvr_clean_extra": 322,
+    "l2_hard_neg_extra": 51,
+    "scale1k_is1111_relaxed": 18,
+    "scale1k_4gate_dualloop": 2,
+    "scale1k_4gate_consensus": 56,
+    "scale1k_dual_pfam_pseudogene": 30
+  },
+  "zero_leakage_passed": true
+}

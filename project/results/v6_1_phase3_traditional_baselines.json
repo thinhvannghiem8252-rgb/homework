@@ -1,0 +1,90 @@
+{
+  "blastp_engine": "MMseqs2 Smith-Waterman (-s 7.5 --alignment-mode 3, E<=1e-5, BLASTP-equivalent)",
+  "blastp_db_raw": 1156,
+  "blastp_db_dropped_overlap_ge30": 153,
+  "blastp_db_clean": 1003,
+  "layer3_50": {
+    "blastp_zeroleak": {
+      "n_total": 50,
+      "macro_f1_3class": 0.8857,
+      "macro_f1_ci95": [
+        0.7829,
+        0.9677
+      ],
+      "per_class_f1": {
+        "IS110": 0.8,
+        "IS1111": 0.8571,
+        "NEGATIVE": 1.0
+      },
+      "hard_neg_fpr": 0.0,
+      "hard_neg_fp_count": 0,
+      "is200_tnpb_blocked": "6/6",
+      "is200_tnpb_intercept_rate": 1.0,
+      "mean_iou": null,
+      "boundary_note": "N/A (protein-only baseline cannot localize ncRNA boundaries)",
+      "hit_rate_on_positives": 1.0
+    },
+    "hmmer_only_pfam": {
+      "n_total": 50,
+      "macro_f1_3class": 0.8214,
+      "macro_f1_ci95": [
+        0.7059,
+        0.9191
+      ],
+      "per_class_f1": {
+        "IS110": 0.7143,
+        "IS1111": 0.75,
+        "NEGATIVE": 1.0
+      },
+      "hard_neg_fpr": 0.0,
+      "hard_neg_fp_count": 0,
+      "is200_tnpb_blocked": "6/6",
+      "is200_tnpb_intercept_rate": 1.0,
+      "mean_iou": null,
+      "boundary_note": "N/A (protein-only baseline cannot localize ncRNA boundaries)",
+      "hmmer_no_subtype_collapse_macro_f1": 0.5556
+    }
+  },
+  "layer3b_30": {
+    "blastp_zeroleak": {
+      "n_total": 30,
+      "macro_f1_3class": 0.9666,
+      "macro_f1_ci95": [
+        0.8857,
+        1.0
+      ],
+      "per_class_f1": {
+        "IS110": 0.9524,
+        "IS1111": 0.9474,
+        "NEGATIVE": 1.0
+      },
+      "hard_neg_fpr": 0.0,
+      "hard_neg_fp_count": 0,
+      "is200_tnpb_blocked": "3/3",
+      "is200_tnpb_intercept_rate": 1.0,
+      "mean_iou": null,
+      "boundary_note": "N/A (protein-only baseline cannot localize ncRNA boundaries)",
+      "hit_rate_on_positives": 1.0
+    },
+    "hmmer_only_pfam": {
+      "n_total": 30,
+      "macro_f1_3class": 0.8295,
+      "macro_f1_ci95": [
+        0.6864,
+        0.9568
+      ],
+      "per_class_f1": {
+        "IS110": 0.7059,
+        "IS1111": 0.7826,
+        "NEGATIVE": 1.0
+      },
+      "hard_neg_fpr": 0.0,
+      "hard_neg_fp_count": 0,
+      "is200_tnpb_blocked": "3/3",
+      "is200_tnpb_intercept_rate": 1.0,
+      "mean_iou": null,
+      "boundary_note": "N/A (protein-only baseline cannot localize ncRNA boundaries)",
+      "hmmer_no_subtype_collapse_macro_f1": 0.5556
+    }
+  }
+}

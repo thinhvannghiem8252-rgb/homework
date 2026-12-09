@@ -1,0 +1,71 @@
+{
+  "version": "v7.2_p2_2_val60_strict_oos_full_pareto",
+  "eval_split_status": "Strict OOS (Zero-Peeking, 0/0/0 MMseqs2 vs v7.2 distill pool)",
+  "oos_meta": {
+    "excluded_cnn2d_train_ids": 210,
+    "val60_oos_n": 41,
+    "pool300_oos_n": 151
+  },
+  "systems": {
+    "v7_1_nollm": {
+      "n": 41,
+      "macro_f1_3class": 0.7015,
+      "macro_f1_ci95": [
+        0.5566,
+        0.8278
+      ],
+      "per_class_f1": {
+        "NEGATIVE": 0.75,
+        "IS110": 0.4545,
+        "IS1111": 0.9
+      },
+      "hard_neg_fpr": 0.0,
+      "polarity_acc": 0.5385,
+      "valid_json_rate": 1.0,
+      "verifier_pass_rate": 0.9268,
+      "conditional_numeric_hallucination_rate": 0.0,
+      "mean_latency_sec": 0.0,
+      "note_boundary": "val_60 lacks single-base RNA ground-truth coordinates; IoU is N/A."
+    },
+    "v7_2_local_7b": {
+      "n": 41,
+      "macro_f1_3class": 0.919,
+      "macro_f1_ci95": [
+        0.8033,
+        1.0
+      ],
+      "per_class_f1": {
+        "NEGATIVE": 0.9677,
+        "IS110": 0.9143,
+        "IS1111": 0.875
+      },
+      "hard_neg_fpr": 0.0,
+      "polarity_acc": 0.8846,
+      "valid_json_rate": 1.0,
+      "verifier_pass_rate": 0.9512,
+      "conditional_numeric_hallucination_rate": 0.0,
+      "mean_latency_sec": 31.172,
+      "note_boundary": "val_60 lacks single-base RNA ground-truth coordinates; IoU is N/A."
+    },
+    "v7_1_full_cf_bon3": {
+      "n": 41,
+      "macro_f1_3class": 0.74,
+      "macro_f1_ci95": [
+        0.5861,
+        0.8629
+      ],
+      "per_class_f1": {
+        "NEGATIVE": 0.9091,
+        "IS110": 0.6154,
+        "IS1111": 0.6957
+      },
+      "hard_neg_fpr": 0.0,
+      "polarity_acc": 0.6154,
+      "valid_json_rate": 1.0,
+      "verifier_pass_rate": 1.0,
+      "conditional_numeric_hallucination_rate": 0.0,
+      "mean_latency_sec": 0.0,
+      "note_boundary": "val_60 lacks single-base RNA ground-truth coordinates; IoU is N/A."
+    }
+  }
+}

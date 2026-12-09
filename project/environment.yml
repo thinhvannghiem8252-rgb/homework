@@ -1,0 +1,43 @@
+name: is-rna-scout-a40
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.10
+  - curl>=8.0
+  - jq>=1.7
+  - mafft>=7.520
+  - minimap2>=2.28
+  - infernal>=1.1.5
+  - viennarna>=2.6
+  - mmseqs2>=15.6
+  - foldseek>=9.427df8a
+  - samtools>=1.19
+  - ncbi-datasets-cli
+  - pip
+  - pip:
+      # 锁定与驱动 550.90.07 (CUDA 12.4) 兼容的 PyTorch cu124 版本：
+      - --extra-index-url https://download.pytorch.org/whl/cu124
+      - torch==2.6.0+cu124
+      - transformers>=4.48.0
+      - peft>=0.14.0
+      - trl==1.14.2
+      - bitsandbytes>=0.45.0
+      - accelerate>=1.2.0
+      - datasets>=3.2.0
+      - openai>=1.55.0
+      - requests>=2.32.0
+      - python-dotenv>=1.0.0
+      - biopython>=1.84
+      - pyhmmer>=0.10.12
+      - pyrodigal>=3.5.0
+      # 主折叠引擎已锁定为 Conda 版的 ViennaRNA (RNAfold)；mxfold2 设为可选，仅在 C++/CUDA 扩展环境兼容时手动安装：
+      # - mxfold2
+      - scipy>=1.15.0
+      - scikit-learn>=1.5.0
+      - numpy>=1.26.0
+      - pandas>=2.2.0
+      - matplotlib>=3.9.0
+      - seaborn>=0.13.0
+      - pytest>=8.0.0

@@ -1,0 +1,447 @@
+{
+  "local_af3_available": true,
+  "foldseek_db": "data/foldseek_db/pdb",
+  "candidates": {
+    "L2_00261": {
+      "locus_id": "L2_00261",
+      "subtype": "IS1111",
+      "novelty_bucket": "30%-50%",
+      "max_pident": 44.0,
+      "aa_len": 340,
+      "msa_depth": 256,
+      "af3": {
+        "job_name": "p3_l2_00261",
+        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_00261/p3_l2_00261_model.cif",
+        "elapsed_sec": 95.6,
+        "ptm": 0.86,
+        "ranking_score": 0.86,
+        "mean_plddt": 92.24,
+        "median_plddt": 94.35,
+        "frac_plddt_ge70": 0.9882,
+        "mean_pae": 5.09
+      },
+      "foldseek_top3": [
+        {
+          "query": "p3_l2_00261_model",
+          "target": "8wt9-assembly1_D",
+          "fident": 0.181,
+          "alnlen": 347,
+          "evalue": 1.797e-13,
+          "bits": 469,
+          "prob": 1.0,
+          "alntmscore": 0.7209,
+          "qtmscore": 0.6509,
+          "ttmscore": 0.7082,
+          "qcov": 0.979,
+          "tcov": 0.984
+        },
+        {
+          "query": "p3_l2_00261_model",
+          "target": "8wt6-assembly1_D",
+          "fident": 0.185,
+          "alnlen": 350,
+          "evalue": 2.417e-13,
+          "bits": 445,
+          "prob": 1.0,
+          "alntmscore": 0.6966,
+          "qtmscore": 0.6445,
+          "ttmscore": 0.6867,
+          "qcov": 0.979,
+          "tcov": 0.987
+        },
+        {
+          "query": "p3_l2_00261_model",
+          "target": "8wt7-assembly1_C",
+          "fident": 0.182,
+          "alnlen": 351,
+          "evalue": 5.333e-13,
+          "bits": 476,
+          "prob": 1.0,
+          "alntmscore": 0.7589,
+          "qtmscore": 0.6807,
+          "ttmscore": 0.7491,
+          "qcov": 0.979,
+          "tcov": 0.987
+        }
+      ]
+    },
+    "L2_00712": {
+      "locus_id": "L2_00712",
+      "subtype": "IS1111",
+      "novelty_bucket": "30%-50%",
+      "max_pident": 44.0,
+      "aa_len": 340,
+      "msa_depth": 256,
+      "af3": {
+        "job_name": "p3_l2_00712",
+        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_00712/p3_l2_00712_model.cif",
+        "elapsed_sec": 88.9,
+        "ptm": 0.86,
+        "ranking_score": 0.86,
+        "mean_plddt": 92.24,
+        "median_plddt": 94.35,
+        "frac_plddt_ge70": 0.9882,
+        "mean_pae": 5.09
+      },
+      "foldseek_top3": [
+        {
+          "query": "p3_l2_00712_model",
+          "target": "8wt9-assembly1_D",
+          "fident": 0.181,
+          "alnlen": 347,
+          "evalue": 1.797e-13,
+          "bits": 469,
+          "prob": 1.0,
+          "alntmscore": 0.7209,
+          "qtmscore": 0.6509,
+          "ttmscore": 0.7082,
+          "qcov": 0.979,
+          "tcov": 0.984
+        },
+        {
+          "query": "p3_l2_00712_model",
+          "target": "8wt6-assembly1_D",
+          "fident": 0.185,
+          "alnlen": 350,
+          "evalue": 2.417e-13,
+          "bits": 445,
+          "prob": 1.0,
+          "alntmscore": 0.6966,
+          "qtmscore": 0.6445,
+          "ttmscore": 0.6867,
+          "qcov": 0.979,
+          "tcov": 0.987
+        },
+        {
+          "query": "p3_l2_00712_model",
+          "target": "8wt7-assembly1_C",
+          "fident": 0.182,
+          "alnlen": 351,
+          "evalue": 5.333e-13,
+          "bits": 476,
+          "prob": 1.0,
+          "alntmscore": 0.7589,
+          "qtmscore": 0.6807,
+          "ttmscore": 0.7491,
+          "qcov": 0.979,
+          "tcov": 0.987
+        }
+      ]
+    },
+    "L2_00991": {
+      "locus_id": "L2_00991",
+      "subtype": "IS110",
+      "novelty_bucket": "30%-50%",
+      "max_pident": 37.1,
+      "aa_len": 345,
+      "msa_depth": 256,
+      "af3": {
+        "job_name": "p3_l2_00991",
+        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_00991/p3_l2_00991_model.cif",
+        "elapsed_sec": 86.7,
+        "ptm": 0.81,
+        "ranking_score": 0.84,
+        "mean_plddt": 87.82,
+        "median_plddt": 93.4,
+        "frac_plddt_ge70": 0.9043,
+        "mean_pae": 7.27
+      },
+      "foldseek_top3": [
+        {
+          "query": "p3_l2_00991_model",
+          "target": "8wt7-assembly1_C",
+          "fident": 0.291,
+          "alnlen": 326,
+          "evalue": 2.269e-22,
+          "bits": 921,
+          "prob": 1.0,
+          "alntmscore": 0.9099,
+          "qtmscore": 0.8025,
+          "ttmscore": 0.9014,
+          "qcov": 0.945,
+          "tcov": 0.993
+        },
+        {
+          "query": "p3_l2_00991_model",
+          "target": "8wt9-assembly1_D",
+          "fident": 0.291,
+          "alnlen": 326,
+          "evalue": 2.51e-22,
+          "bits": 914,
+          "prob": 1.0,
+          "alntmscore": 0.9026,
+          "qtmscore": 0.8068,
+          "ttmscore": 0.8916,
+          "qcov": 0.945,
+          "tcov": 0.99
+        },
+        {
+          "query": "p3_l2_00991_model",
+          "target": "8wt6-assembly1_D",
+          "fident": 0.306,
+          "alnlen": 326,
+          "evalue": 2.973e-21,
+          "bits": 858,
+          "prob": 1.0,
+          "alntmscore": 0.9003,
+          "qtmscore": 0.819,
+          "ttmscore": 0.8869,
+          "qcov": 0.939,
+          "tcov": 0.987
+        }
+      ]
+    },
+    "L2_01406": {
+      "locus_id": "L2_01406",
+      "subtype": "IS110",
+      "novelty_bucket": "30%-50%",
+      "max_pident": 37.8,
+      "aa_len": 255,
+      "msa_depth": 256,
+      "af3": {
+        "job_name": "p3_l2_01406",
+        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_01406/p3_l2_01406_model.cif",
+        "elapsed_sec": 59.1,
+        "ptm": 0.77,
+        "ranking_score": 0.8,
+        "mean_plddt": 88.43,
+        "median_plddt": 93.4,
+        "frac_plddt_ge70": 0.8627,
+        "mean_pae": 6.91
+      },
+      "foldseek_top3": [
+        {
+          "query": "p3_l2_01406_model",
+          "target": "8wt7-assembly1_C",
+          "fident": 0.291,
+          "alnlen": 247,
+          "evalue": 1.192e-16,
+          "bits": 667,
+          "prob": 1.0,
+          "alntmscore": 0.9304,
+          "qtmscore": 0.8463,
+          "ttmscore": 0.7123,
+          "qcov": 0.961,
+          "tcov": 0.761
+        },
+        {
+          "query": "p3_l2_01406_model",
+          "target": "8wt9-assembly1_D",
+          "fident": 0.29,
+          "alnlen": 251,
+          "evalue": 3.218e-16,
+          "bits": 646,
+          "prob": 1.0,
+          "alntmscore": 0.9253,
+          "qtmscore": 0.8489,
+          "ttmscore": 0.7036,
+          "qcov": 0.976,
+          "tcov": 0.755
+        },
+        {
+          "query": "p3_l2_01406_model",
+          "target": "8wt6-assembly1_D",
+          "fident": 0.292,
+          "alnlen": 256,
+          "evalue": 2.809e-14,
+          "bits": 562,
+          "prob": 1.0,
+          "alntmscore": 0.909,
+          "qtmscore": 0.8582,
+          "ttmscore": 0.6975,
+          "qcov": 0.996,
+          "tcov": 0.76
+        }
+      ]
+    },
+    "L2_00984": {
+      "locus_id": "L2_00984",
+      "subtype": "IS110",
+      "novelty_bucket": "30%-50%",
+      "max_pident": 39.4,
+      "aa_len": 346,
+      "msa_depth": 256,
+      "af3": {
+        "job_name": "p3_l2_00984",
+        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_00984/p3_l2_00984_model.cif",
+        "elapsed_sec": 86.7,
+        "ptm": 0.79,
+        "ranking_score": 0.82,
+        "mean_plddt": 87.21,
+        "median_plddt": 92.28,
+        "frac_plddt_ge70": 0.8931,
+        "mean_pae": 7.85
+      },
+      "foldseek_top3": [
+        {
+          "query": "p3_l2_00984_model",
+          "target": "8wt9-assembly1_D",
+          "fident": 0.294,
+          "alnlen": 326,
+          "evalue": 5.085e-22,
+          "bits": 947,
+          "prob": 1.0,
+          "alntmscore": 0.9212,
+          "qtmscore": 0.8169,
+          "ttmscore": 0.9071,
+          "qcov": 0.939,
+          "tcov": 0.987
+        },
+        {
+          "query": "p3_l2_00984_model",
+          "target": "8wt7-assembly1_C",
+          "fident": 0.291,
+          "alnlen": 326,
+          "evalue": 3.65e-21,
+          "bits": 911,
+          "prob": 1.0,
+          "alntmscore": 0.9192,
+          "qtmscore": 0.8054,
+          "ttmscore": 0.9077,
+          "qcov": 0.939,
+          "tcov": 0.99
+        },
+        {
+          "query": "p3_l2_00984_model",
+          "target": "8wt6-assembly1_D",
+          "fident": 0.294,
+          "alnlen": 326,
+          "evalue": 5.686e-21,
+          "bits": 883,
+          "prob": 1.0,
+          "alntmscore": 0.9114,
+          "qtmscore": 0.827,
+          "ttmscore": 0.8978,
+          "qcov": 0.936,
+          "tcov": 0.987
+        }
+      ]
+    },
+    "L2_00185": {
+      "locus_id": "L2_00185",
+      "subtype": "IS110",
+      "novelty_bucket": "30%-50%",
+      "max_pident": 40.0,
+      "aa_len": 342,
+      "msa_depth": 256,
+      "af3": {
+        "job_name": "p3_l2_00185",
+        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_00185/p3_l2_00185_model.cif",
+        "elapsed_sec": 86.6,
+        "ptm": 0.82,
+        "ranking_score": 0.85,
+        "mean_plddt": 87.48,
+        "median_plddt": 92.85,
+        "frac_plddt_ge70": 0.8889,
+        "mean_pae": 7.45
+      },
+      "foldseek_top3": [
+        {
+          "query": "p3_l2_00185_model",
+          "target": "8wt9-assembly1_D",
+          "fident": 0.291,
+          "alnlen": 323,
+          "evalue": 7.032e-21,
+          "bits": 913,
+          "prob": 1.0,
+          "alntmscore": 0.9298,
+          "qtmscore": 0.8362,
+          "ttmscore": 0.9184,
+          "qcov": 0.944,
+          "tcov": 0.99
+        },
+        {
+          "query": "p3_l2_00185_model",
+          "target": "8wt7-assembly1_C",
+          "fident": 0.291,
+          "alnlen": 323,
+          "evalue": 1.332e-20,
+          "bits": 895,
+          "prob": 1.0,
+          "alntmscore": 0.9256,
+          "qtmscore": 0.8224,
+          "ttmscore": 0.9169,
+          "qcov": 0.944,
+          "tcov": 0.993
+        },
+        {
+          "query": "p3_l2_00185_model",
+          "target": "8wt6-assembly1_D",
+          "fident": 0.304,
+          "alnlen": 322,
+          "evalue": 3.741e-20,
+          "bits": 870,
+          "prob": 1.0,
+          "alntmscore": 0.9238,
+          "qtmscore": 0.8466,
+          "ttmscore": 0.91,
+          "qcov": 0.939,
+          "tcov": 0.987
+        }
+      ]
+    },
+    "L2_00366": {
+      "locus_id": "L2_00366",
+      "subtype": "IS110",
+      "novelty_bucket": "30%-50%",
+      "max_pident": 42.9,
+      "aa_len": 336,
+      "msa_depth": 256,
+      "af3": {
+        "job_name": "p3_l2_00366",
+        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_00366/p3_l2_00366_model.cif",
+        "elapsed_sec": 86.8,
+        "ptm": 0.78,
+        "ranking_score": 0.79,
+        "mean_plddt": 89.71,
+        "median_plddt": 92.97,
+        "frac_plddt_ge70": 0.9494,
+        "mean_pae": 6.62
+      },
+      "foldseek_top3": [
+        {
+          "query": "p3_l2_00366_model",
+          "target": "8wt9-assembly1_D",
+          "fident": 0.328,
+          "alnlen": 329,
+          "evalue": 5.682e-24,
+          "bits": 1024,
+          "prob": 1.0,
+          "alntmscore": 0.9347,
+          "qtmscore": 0.8542,
+          "ttmscore": 0.9231,
+          "qcov": 0.976,
+          "tcov": 0.99
+        },
+        {
+          "query": "p3_l2_00366_model",
+          "target": "8wt6-assembly1_D",
+          "fident": 0.336,
+          "alnlen": 327,
+          "evalue": 1.088e-23,
+          "bits": 1008,
+          "prob": 1.0,
+          "alntmscore": 0.9307,
+          "qtmscore": 0.8668,
+          "ttmscore": 0.9166,
+          "qcov": 0.97,
+          "tcov": 0.987
+        },
+        {
+          "query": "p3_l2_00366_model",
+          "target": "8wt7-assembly1_C",
+          "fident": 0.325,
+          "alnlen": 329,
+          "evalue": 1.202e-23,
+          "bits": 1020,
+          "prob": 1.0,
+          "alntmscore": 0.9417,
+          "qtmscore": 0.8496,
+          "ttmscore": 0.9329,
+          "qcov": 0.976,
+          "tcov": 0.993
+        }
+      ]
+    }
+  }
+}
