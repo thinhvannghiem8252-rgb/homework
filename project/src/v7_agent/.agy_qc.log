@@ -1,3 +1,0 @@
-[ruff-check]
-C:\Users\yang\Desktop\artificial intelligence project\src\v7_agent\compact_react_v7_4.py:182:20: BLE001 Do not catch blind exception: `Exception`
-Found 1 error.

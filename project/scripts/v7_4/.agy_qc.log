@@ -1,7 +1,0 @@
-[ruff-check]
-C:\Users\yang\Desktop\artificial intelligence project\scripts\v7_4\eval_v7_4_full.py:19:25: F401 [*] `collections.Counter` imported but unused
-C:\Users\yang\Desktop\artificial intelligence project\scripts\v7_4\eval_v7_4_full.py:33:1: I001 [*] Import block is un-sorted or un-formatted
-C:\Users\yang\Desktop\artificial intelligence project\scripts\v7_4\eval_v7_4_full.py:182:21: S110 `try`-`except`-`pass` detected, consider logging the exception
-C:\Users\yang\Desktop\artificial intelligence project\scripts\v7_4\eval_v7_4_full.py:182:28: BLE001 Do not catch blind exception: `Exception`
-Found 4 errors.
-[*] 2 fixable with `--fix`.
