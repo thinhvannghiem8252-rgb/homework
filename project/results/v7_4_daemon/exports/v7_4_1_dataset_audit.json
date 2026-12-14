@@ -1,0 +1,42 @@
+{
+  "version": "v7.4.1_compact_zero_truncation",
+  "sft_total": 946,
+  "sft_single_cf_by_class": {
+    "IS110": 109,
+    "IS1111": 64,
+    "NEGATIVE": 120
+  },
+  "sft_multiturn_trajs": 243,
+  "sft_multiturn_steps": 653,
+  "sft_by_turn_total": {
+    "multiturn_react:turn2": 243,
+    "multiturn_react:turn4": 165,
+    "multiturn_react:turn6": 142,
+    "multiturn_react:turn8": 103,
+    "single_turn_cf:turn0": 293
+  },
+  "sft_by_turn_over_3040": {
+    "multiturn_react:turn6": 3,
+    "multiturn_react:turn8": 2
+  },
+  "sft_overall_over_3040": 5,
+  "sft_tok_p50": 1527,
+  "sft_tok_p95": 2351,
+  "sft_tok_max": 3615,
+  "dpo_valid_before_balance": {
+    "IS110": 133,
+    "IS1111": 42,
+    "NEGATIVE": 10
+  },
+  "dpo_dropped_over_3060": 0,
+  "dpo_balanced_total": 94,
+  "dpo_balanced_by_class": {
+    "IS110": 42,
+    "NEGATIVE": 10,
+    "IS1111": 42
+  },
+  "dpo_balanced_by_track": {
+    "multiturn_react": 52,
+    "single_turn_cf": 42
+  }
+}

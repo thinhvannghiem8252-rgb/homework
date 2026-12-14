@@ -1,0 +1,11 @@
+[ruff-check]
+C:\Users\yang\Desktop\artificial intelligence project\src\v6_scaling\run_phase3_af3_validation.py:13:1: I001 [*] Import block is un-sorted or un-formatted
+C:\Users\yang\Desktop\artificial intelligence project\src\v6_scaling\run_phase3_af3_validation.py:16:8: F401 [*] `math` imported but unused
+C:\Users\yang\Desktop\artificial intelligence project\src\v6_scaling\run_phase3_af3_validation.py:30:34: F401 [*] `Bio.PDB.PDBIO` imported but unused
+C:\Users\yang\Desktop\artificial intelligence project\src\v6_scaling\run_phase3_af3_validation.py:30:41: F401 [*] `Bio.PDB.Select` imported but unused
+C:\Users\yang\Desktop\artificial intelligence project\src\v6_scaling\run_phase3_af3_validation.py:101:27: RUF059 Unpacked variable `qe_s` is never used
+C:\Users\yang\Desktop\artificial intelligence project\src\v6_scaling\run_phase3_af3_validation.py:181:20: PLW1510 `subprocess.run` without explicit `check` argument
+C:\Users\yang\Desktop\artificial intelligence project\src\v6_scaling\run_phase3_af3_validation.py:194:5: F841 Local variable `atom_plddts` is assigned to but never used
+C:\Users\yang\Desktop\artificial intelligence project\src\v6_scaling\run_phase3_af3_validation.py:195:5: F841 Local variable `atom_res` is assigned to but never used
+C:\Users\yang\Desktop\artificial intelligence project\src\v6_scaling\run_phase3_af3_validation.py:325:12: PLW1510 `subprocess.run` without explicit `check` argument
+C:\Users\yang\Desktop\artificial intelligence project\src\v6_scaling\run_phase3_af3_validation.py:368:12: BLE001 Do not catch blind exception: `Exception`

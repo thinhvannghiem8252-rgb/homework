@@ -1,0 +1,16 @@
+{
+  "stage": "phase3_stage2_local7b_strict_unseen",
+  "n_evaluated": 342,
+  "class_distribution": {
+    "IS110": 189,
+    "IS1111": 135,
+    "NEGATIVE": 11
+  },
+  "verifier_pass_rate": 0.7807,
+  "valid_json_rate": 0.9678,
+  "conditional_numeric_hallucination_rate": 0.0,
+  "mean_latency_sec": 38.625,
+  "nollm_vs_local7b_subtype_agreement": 0.7661,
+  "nollm_vs_local7b_both_pos_count": 307,
+  "nollm_vs_local7b_both_pos_mean_iou": 0.7576
+}

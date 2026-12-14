@@ -1,0 +1,22 @@
+{
+  "sft_count": 946,
+  "sft_single_cf_count": 293,
+  "sft_single_cf_by_class": {
+    "IS110": 109,
+    "IS1111": 64,
+    "NEGATIVE": 120
+  },
+  "sft_multiturn_trajs": 243,
+  "sft_multiturn_step_count": 653,
+  "dpo_count": 90,
+  "dpo_by_class": {
+    "IS110": 40,
+    "IS1111": 40,
+    "NEGATIVE": 10
+  },
+  "dpo_by_track": {
+    "single_turn_cf": 38,
+    "multiturn_react": 52
+  },
+  "dpo_same_prefix_guaranteed": true
+}

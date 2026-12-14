@@ -1,0 +1,88 @@
+{
+  "stage": "phase3_stage1_nollm",
+  "n_genomes_total_scanned": 187,
+  "n_candidates_total": 794,
+  "all_794": {
+    "n_loci": 794,
+    "n_genomes_represented": 172,
+    "n_genomes_with_positive": 111,
+    "class_distribution": {
+      "IS110": 287,
+      "IS1111": 223,
+      "NEGATIVE": 284
+    },
+    "n_positive_total": 510,
+    "n_positive_verifier_passed": 421,
+    "verifier_pass_rate_all": 0.8879,
+    "verifier_pass_rate_positive": 0.8255,
+    "multi_orf_count": 27,
+    "multi_orf_ratio": 0.034,
+    "escalation_flagged_count": 616,
+    "domain_distribution_all": {
+      "SINGLE_PF02371": 219,
+      "DUAL_DOMAIN(PF01548+PF02371)": 389,
+      "SINGLE_PF01548": 185,
+      "NONE": 1
+    },
+    "domain_distribution_positive": {
+      "SINGLE_PF02371": 63,
+      "DUAL_DOMAIN(PF01548+PF02371)": 389,
+      "SINGLE_PF01548": 58
+    }
+  },
+  "strict_unseen_342": {
+    "n_loci": 342,
+    "n_genomes_represented": 84,
+    "n_genomes_with_positive": 83,
+    "class_distribution": {
+      "IS110": 151,
+      "IS1111": 174,
+      "NEGATIVE": 17
+    },
+    "n_positive_total": 325,
+    "n_positive_verifier_passed": 265,
+    "verifier_pass_rate_all": 0.8246,
+    "verifier_pass_rate_positive": 0.8154,
+    "multi_orf_count": 19,
+    "multi_orf_ratio": 0.0556,
+    "escalation_flagged_count": 247,
+    "domain_distribution_all": {
+      "DUAL_DOMAIN(PF01548+PF02371)": 309,
+      "SINGLE_PF01548": 19,
+      "SINGLE_PF02371": 14
+    },
+    "domain_distribution_positive": {
+      "DUAL_DOMAIN(PF01548+PF02371)": 309,
+      "SINGLE_PF01548": 8,
+      "SINGLE_PF02371": 8
+    }
+  },
+  "seen_in_train_or_calib_452": {
+    "n_loci": 452,
+    "n_genomes_represented": 166,
+    "n_genomes_with_positive": 67,
+    "class_distribution": {
+      "IS110": 136,
+      "IS1111": 49,
+      "NEGATIVE": 267
+    },
+    "n_positive_total": 185,
+    "n_positive_verifier_passed": 156,
+    "verifier_pass_rate_all": 0.9358,
+    "verifier_pass_rate_positive": 0.8432,
+    "multi_orf_count": 8,
+    "multi_orf_ratio": 0.0177,
+    "escalation_flagged_count": 369,
+    "domain_distribution_all": {
+      "SINGLE_PF02371": 205,
+      "SINGLE_PF01548": 166,
+      "DUAL_DOMAIN(PF01548+PF02371)": 80,
+      "NONE": 1
+    },
+    "domain_distribution_positive": {
+      "SINGLE_PF02371": 55,
+      "DUAL_DOMAIN(PF01548+PF02371)": 80,
+      "SINGLE_PF01548": 50
+    }
+  }
+}

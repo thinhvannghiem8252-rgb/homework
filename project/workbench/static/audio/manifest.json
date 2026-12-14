@@ -1,0 +1,168 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "cases": {
+    "case_0": {
+      "s1": {
+        "file": "/static/audio/case_0_s1.mp3",
+        "text": "第一幕，同源性仅百分之37，零注释锚定双域转座酶。",
+        "duration": 4.97
+      },
+      "s2": {
+        "file": "/static/audio/case_0_s2.mp3",
+        "text": "第二幕，贝叶斯融合未命中记忆缓存，激活慢轨四轮工具闭环。",
+        "duration": 5.38
+      },
+      "s3": {
+        "file": "/static/audio/case_0_s3.mp3",
+        "text": "第三幕，四轮自主推理：反事实核查支持IS110左翼，Beam 精搜与实时折叠确认自由能-65.1与7个茎区，锁定190碱基边界。",
+        "duration": 11.57
+      },
+      "s4": {
+        "file": "/static/audio/case_0_s4.mp3",
+        "text": "第四幕，五重符号护栏零幻觉复算，绘制配对弧线并标注6个候选内环。",
+        "duration": 6.02
+      },
+      "s5": {
+        "file": "/static/audio/case_0_s5.mp3",
+        "text": "第五幕三维确证，AF3 单体 pLDDT 达87.8，匹配8WT7模板，TM 0.91。",
+        "duration": 7.73
+      }
+    },
+    "case_1": {
+      "s1": {
+        "file": "/static/audio/case_1_s1.mp3",
+        "text": "第一幕，同源性仅百分之44，零注释锚定双域转座酶。",
+        "duration": 5.02
+      },
+      "s2": {
+        "file": "/static/audio/case_1_s2.mp3",
+        "text": "第二幕，贝叶斯融合未命中记忆缓存，激活慢轨四轮工具闭环。",
+        "duration": 5.38
+      },
+      "s3": {
+        "file": "/static/audio/case_1_s3.mp3",
+        "text": "第三幕，四轮自主推理：反事实比对确认右翼假发夹0.25显著更低，Beam 精搜与实时折叠自由能-85.8，锁定294碱基 IS1111 引导 RNA。",
+        "duration": 12.6
+      },
+      "s4": {
+        "file": "/static/audio/case_1_s4.mp3",
+        "text": "第四幕，五重符号护栏零幻觉复算，绘制配对弧线并标注9个候选内环。",
+        "duration": 6.12
+      },
+      "s5": {
+        "file": "/static/audio/case_1_s5.mp3",
+        "text": "第五幕三维确证，AF3 单体 pLDDT 达92.2，匹配8WT9模板，TM 0.72。",
+        "duration": 7.8
+      }
+    },
+    "case_2": {
+      "s1": {
+        "file": "/static/audio/case_2_s1.mp3",
+        "text": "第一幕，同源性仅百分之38，零注释锚定双域转座酶。",
+        "duration": 4.92
+      },
+      "s2": {
+        "file": "/static/audio/case_2_s2.mp3",
+        "text": "第二幕，贝叶斯融合未命中记忆缓存，激活慢轨四轮工具闭环。",
+        "duration": 5.38
+      },
+      "s3": {
+        "file": "/static/audio/case_2_s3.mp3",
+        "text": "第三幕，四轮自主推理：反事实核查支持IS110左翼，Beam 精搜与实时折叠确认自由能-87.8与11个茎区，锁定260碱基边界。",
+        "duration": 11.5
+      },
+      "s4": {
+        "file": "/static/audio/case_2_s4.mp3",
+        "text": "第四幕，五重符号护栏零幻觉复算，绘制配对弧线并标注9个候选内环。",
+        "duration": 6.12
+      },
+      "s5": {
+        "file": "/static/audio/case_2_s5.mp3",
+        "text": "第五幕三维确证，AF3 单体 pLDDT 达88.4，匹配8WT7模板，TM 0.93。",
+        "duration": 7.73
+      }
+    },
+    "case_3": {
+      "s1": {
+        "file": "/static/audio/case_3_s1.mp3",
+        "text": "第一幕，零外源注释定位双域转座酶，构建侧翼候选袋。",
+        "duration": 5.14
+      },
+      "s2": {
+        "file": "/static/audio/case_3_s2.mp3",
+        "text": "第二幕，捕获极性冲突：蛋白误判偏向IS1111，触发离线慢轨纠偏。",
+        "duration": 6.65
+      },
+      "s3": {
+        "file": "/static/audio/case_3_s3.mp3",
+        "text": "第三幕，四轮自主纠偏：反事实核查捕获左翼假发夹仅0.05，推翻蛋白误判；经 Beam 精搜与实时折叠，最终锁定214碱基 IS110 桥接 RNA。",
+        "duration": 12.38
+      },
+      "s4": {
+        "file": "/static/audio/case_3_s4.mp3",
+        "text": "第四幕，五重符号护栏零幻觉复算，绘制配对弧线并标注5个候选内环。",
+        "duration": 6.07
+      },
+      "s5": {
+        "file": "/static/audio/case_3_s5.mp3",
+        "text": "第五幕三维确证，对照8WT7模板标注转座酶、双环 RNA 与 DNA 构象。",
+        "duration": 6.67
+      }
+    },
+    "case_4": {
+      "s1": {
+        "file": "/static/audio/case_4_s1.mp3",
+        "text": "第一幕，零外源注释定位双域转座酶，构建侧翼候选袋。",
+        "duration": 5.14
+      },
+      "s2": {
+        "file": "/static/audio/case_4_s2.mp3",
+        "text": "第二幕，贝叶斯与情景记忆路由，零 API 激活本地四轮推理。",
+        "duration": 5.14
+      },
+      "s3": {
+        "file": "/static/audio/case_4_s3.mp3",
+        "text": "第三幕，四轮自主推理：反事实比对确认右翼假发夹0.10显著更低，Beam 精搜与实时折叠自由能-69.3，锁定208碱基 IS1111 引导 RNA。",
+        "duration": 12.38
+      },
+      "s4": {
+        "file": "/static/audio/case_4_s4.mp3",
+        "text": "第四幕，确定性护栏触发自修复，零幻觉复算并标注4个重编程内环。",
+        "duration": 6.1
+      },
+      "s5": {
+        "file": "/static/audio/case_4_s5.mp3",
+        "text": "第五幕三维确证，对照8WT9模板标注转座酶、双环 RNA 与 DNA 构象。",
+        "duration": 6.7
+      }
+    },
+    "case_5": {
+      "s1": {
+        "file": "/static/audio/case_5_s1.mp3",
+        "text": "第一幕，同源性仅百分之44，零注释锚定双域转座酶。",
+        "duration": 5.02
+      },
+      "s2": {
+        "file": "/static/audio/case_5_s2.mp3",
+        "text": "第二幕，贝叶斯融合指向IS1111，进入本地单轮反事实精判。",
+        "duration": 5.74
+      },
+      "s3": {
+        "file": "/static/audio/case_5_s3.mp3",
+        "text": "第三幕，本地 7B 单轮反事实精判：综合三假设正反物理证据，零外部 API 直接锁定IS1111右翼274碱基最优边界。",
+        "duration": 10.58
+      },
+      "s4": {
+        "file": "/static/audio/case_5_s4.mp3",
+        "text": "第四幕，五重符号护栏零幻觉复算，绘制配对弧线并标注8个候选内环。",
+        "duration": 6.14
+      },
+      "s5": {
+        "file": "/static/audio/case_5_s5.mp3",
+        "text": "第五幕三维确证，AF3 单体 pLDDT 达92.2，匹配8WT9模板，TM 0.72。",
+        "duration": 7.8
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[ruff-check]
+C:\Users\yang\Desktop\artificial intelligence project\scripts\run_v7_4_staged_daemon.py:45:1: I001 [*] Import block is un-sorted or un-formatted
+C:\Users\yang\Desktop\artificial intelligence project\scripts\run_v7_4_staged_daemon.py:128:17: I001 [*] Import block is un-sorted or un-formatted
+C:\Users\yang\Desktop\artificial intelligence project\scripts\run_v7_4_staged_daemon.py:143:9: I001 [*] Import block is un-sorted or un-formatted
+C:\Users\yang\Desktop\artificial intelligence project\scripts\run_v7_4_staged_daemon.py:475:5: I001 [*] Import block is un-sorted or un-formatted
+C:\Users\yang\Desktop\artificial intelligence project\scripts\run_v7_4_staged_daemon.py:1115:9: PLC0206 Extracting value from dictionary without calling `.items()`
+C:\Users\yang\Desktop\artificial intelligence project\scripts\run_v7_4_staged_daemon.py:1238:20: BLE001 Do not catch blind exception: `Exception`
+Found 6 errors.
+[*] 4 fixable with `--fix`.

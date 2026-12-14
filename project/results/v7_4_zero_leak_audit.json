@@ -1,0 +1,42 @@
+{
+  "version": "v7.4_quadruple_zero_leak_0000",
+  "raw_candidates_n": 2402,
+  "added_from_scale1k": {
+    "IS1111": 237,
+    "IS110": 1063,
+    "NEGATIVE_pseudogene": 324
+  },
+  "dropped_counts": {
+    "dropped_vs_l3_50_prot_ge30": 1275,
+    "dropped_vs_l3_50_nuc_ge80": 108,
+    "dropped_vs_l3b_30_prot_ge30": 721,
+    "dropped_vs_l3b_30_nuc_ge80": 82,
+    "dropped_vs_val60_oos41_prot_ge30": 262,
+    "dropped_vs_val60_oos41_nuc_ge80": 163,
+    "dropped_vs_phase3_unseen342_prot_ge50": 729,
+    "dropped_vs_phase3_unseen342_nuc_ge80": 505
+  },
+  "clean_0000_pool_n": 431,
+  "clean_0000_by_class": {
+    "IS1111": 69,
+    "NEGATIVE": 139,
+    "IS110": 223
+  },
+  "multiturn_react_subset_n": 311,
+  "multiturn_react_by_class": {
+    "IS1111": 69,
+    "NEGATIVE": 98,
+    "IS110": 144
+  },
+  "post_zero_leak_assertions": {
+    "final_vs_l3_50_prot_ge30": 0,
+    "final_vs_l3_50_nuc_ge80": 0,
+    "final_vs_l3b_30_prot_ge30": 0,
+    "final_vs_l3b_30_nuc_ge80": 0,
+    "final_vs_val60_oos41_prot_ge30": 0,
+    "final_vs_val60_oos41_nuc_ge80": 0,
+    "final_vs_phase3_unseen342_prot_ge50": 0,
+    "final_vs_phase3_unseen342_nuc_ge80": 0
+  },
+  "all_zero_leak_passed": true
+}

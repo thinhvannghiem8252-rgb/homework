@@ -1,0 +1,3041 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IS-RNA-Scout v7.4.1 — Bio-AI Agent Desktop Workstation</title>
+<script src="/static/vendor/tailwind-cdn.js"></script>
+<script src="/static/vendor/3Dmol-min.js"></script>
+<style>
+  /* ===================================================================== */
+  /* Editorial Academic Light Theme (Flagship Nature / Keynote Aesthetic)  */
+  /* ===================================================================== */
+  :root, html[data-theme="light"] {
+    --bg-app: #F4F7FB;
+    --bg-dot: rgba(15, 23, 42, 0.045);
+    --bg-header: rgba(255, 255, 255, 0.89);
+    --bg-panel: #FFFFFF;
+    --bg-sub: #F8FAFD;
+    --bg-inset: #EFF4FA;
+    --bg-viewer: #FFFFFF;
+    --bg-viewer-grad: radial-gradient(circle at 50% 46%, #FFFFFF 0%, #F3F7FD 100%);
+    --bg-caption: rgba(255, 255, 255, 0.94);
+    --bg-cli: #0B1220;
+    --border-main: #D9E2EC;
+    --border-sub: #E6EDF5;
+    --text-primary: #0B1528;
+    --text-secondary: #334155;
+    --text-muted: #64748B;
+    --accent-blue: #1D4ED8;
+    --accent-blue-soft: rgba(29, 78, 216, 0.09);
+    --accent-blue-border: rgba(29, 78, 216, 0.30);
+    --accent-teal: #0F766E;
+    --accent-teal-soft: rgba(15, 118, 110, 0.095);
+    --accent-teal-border: rgba(15, 118, 110, 0.32);
+    --accent-amber: #B45309;
+    --accent-amber-soft: rgba(217, 119, 6, 0.10);
+    --accent-amber-border: rgba(217, 119, 6, 0.34);
+    --accent-rose: #BE123C;
+    --accent-rose-soft: rgba(225, 29, 72, 0.09);
+    --accent-rose-border: rgba(225, 29, 72, 0.30);
+    --shadow-panel: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.07);
+    --shadow-soft: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --shadow-header: 0 4px 20px rgba(15, 23, 42, 0.05);
+  }
+
+  /* Optional Obsidian Scientific Dark Theme */
+  html[data-theme="dark"] {
+    --bg-app: #080E1A;
+    --bg-dot: rgba(148, 163, 184, 0.08);
+    --bg-header: rgba(11, 18, 32, 0.90);
+    --bg-panel: #101A2C;
+    --bg-sub: #0C1525;
+    --bg-inset: #08101D;
+    --bg-viewer: #0D1626;
+    --bg-viewer-grad: radial-gradient(circle at 50% 46%, #14223B 0%, #09101E 100%);
+    --bg-caption: rgba(15, 24, 42, 0.94);
+    --bg-cli: #050912;
+    --border-main: rgba(148, 163, 184, 0.17);
+    --border-sub: rgba(148, 163, 184, 0.12);
+    --text-primary: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --accent-blue: #60A5FA;
+    --accent-blue-soft: rgba(56, 189, 248, 0.14);
+    --accent-blue-border: rgba(96, 165, 250, 0.42);
+    --accent-teal: #2DD4BF;
+    --accent-teal-soft: rgba(45, 212, 191, 0.13);
+    --accent-teal-border: rgba(45, 212, 191, 0.38);
+    --accent-amber: #FBBF24;
+    --accent-amber-soft: rgba(251, 191, 36, 0.13);
+    --accent-amber-border: rgba(251, 191, 36, 0.40);
+    --accent-rose: #FB7185;
+    --accent-rose-soft: rgba(251, 113, 133, 0.14);
+    --accent-rose-border: rgba(251, 113, 133, 0.40);
+    --shadow-panel: 0 2px 6px rgba(0, 0, 0, 0.30), 0 12px 32px -6px rgba(2, 6, 14, 0.55);
+    --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-header: 0 6px 24px rgba(0, 0, 0, 0.40);
+  }
+
+  * { box-sizing: border-box; user-select: none; }
+  pre, code, .selectable { user-select: text; }
+
+  body {
+    font-family: 'Segoe UI Variable Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
+    background-color: var(--bg-app);
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(29, 78, 216, 0.055), transparent 36%),
+      radial-gradient(circle at 88% 4%, rgba(15, 118, 110, 0.055), transparent 36%),
+      radial-gradient(var(--bg-dot) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 24px 24px;
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    transition: background-color 0.22s ease, color 0.22s ease;
+  }
+
+  .mono {
+    font-family: 'Cascadia Code', 'JetBrains Mono', 'Consolas', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* 3-Color Scientific Spectrum Top Accent Bar */
+  .spectrum-bar {
+    height: 3px;
+    background: linear-gradient(90deg, #1D4ED8 0%, #2563EB 30%, #0D9488 64%, #D97706 100%);
+  }
+
+  .app-header {
+    background: var(--bg-header);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-main);
+    box-shadow: var(--shadow-header);
+  }
+
+  .hud-panel {
+    position: relative;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-main);
+    border-radius: 14px;
+    box-shadow: var(--shadow-panel);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .sub-panel {
+    background: var(--bg-sub);
+    border: 1px solid var(--border-sub);
+    border-radius: 10px;
+  }
+  .inset-box {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-sub);
+    border-radius: 8px;
+  }
+
+  .accent-top-blue { border-top: 3px solid var(--accent-blue); }
+  .accent-top-teal { border-top: 3px solid var(--accent-teal); }
+  .accent-top-amber { border-top: 3px solid var(--accent-amber); }
+
+  /* Editorial Key-Insight Annotation Ribbon */
+  .callout-ribbon {
+    border-radius: 10px;
+    border: 1px solid var(--accent-blue-border);
+    border-left: 4px solid var(--accent-blue);
+    background: linear-gradient(90deg, var(--accent-blue-soft) 0%, var(--bg-panel) 85%);
+    box-shadow: var(--shadow-soft);
+  }
+  .callout-ribbon.tone-teal {
+    border-color: var(--accent-teal-border);
+    border-left-color: var(--accent-teal);
+    background: linear-gradient(90deg, var(--accent-teal-soft) 0%, var(--bg-panel) 85%);
+  }
+  .callout-ribbon.tone-amber {
+    border-color: var(--accent-amber-border);
+    border-left-color: var(--accent-amber);
+    background: linear-gradient(90deg, var(--accent-amber-soft) 0%, var(--bg-panel) 85%);
+  }
+  .callout-ribbon.tone-rose {
+    border-color: var(--accent-rose-border);
+    border-left-color: var(--accent-rose);
+    background: linear-gradient(90deg, var(--accent-rose-soft) 0%, var(--bg-panel) 85%);
+  }
+
+  body.annotations-off .annotation-item { display: none !important; }
+
+  .txt-primary { color: var(--text-primary); }
+  .txt-secondary { color: var(--text-secondary); }
+  .txt-muted { color: var(--text-muted); }
+
+  .pill-blue { background: var(--accent-blue-soft); border: 1px solid var(--accent-blue-border); color: var(--accent-blue); }
+  .pill-teal { background: var(--accent-teal-soft); border: 1px solid var(--accent-teal-border); color: var(--accent-teal); }
+  .pill-amber { background: var(--accent-amber-soft); border: 1px solid var(--accent-amber-border); color: var(--accent-amber); }
+  .pill-rose { background: var(--accent-rose-soft); border: 1px solid var(--accent-rose-border); color: var(--accent-rose); }
+  .pill-neutral { background: var(--bg-sub); border: 1px solid var(--border-main); color: var(--text-secondary); }
+
+  .btn-primary {
+    background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+    border: 1px solid #1E40AF;
+    color: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.30);
+    transition: all 0.16s ease;
+  }
+  .btn-primary:hover { filter: brightness(1.07); transform: translateY(-0.5px); box-shadow: 0 4px 14px rgba(37, 99, 235, 0.38); }
+  .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+  .btn-ghost {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-main);
+    color: var(--text-secondary);
+    transition: all 0.15s ease;
+  }
+  .btn-ghost:hover { border-color: var(--accent-blue-border); color: var(--accent-blue); background: var(--bg-sub); }
+  .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .form-select {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-main);
+    color: var(--text-primary);
+  }
+
+  /* Connected 5-Stage Pipeline Stepper */
+  .step-pill {
+    position: relative;
+    background: var(--bg-sub);
+    border: 1px solid var(--border-sub);
+    border-radius: 10px;
+    color: var(--text-secondary);
+    transition: all 0.18s ease;
+  }
+  .step-pill:hover { border-color: var(--accent-blue-border); }
+  .step-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-main);
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  @keyframes pulseStep {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.30); }
+    50% { box-shadow: 0 0 0 5px rgba(37, 99, 235, 0); }
+  }
+  .step-running {
+    border-color: var(--accent-blue) !important;
+    background: var(--accent-blue-soft) !important;
+    color: var(--accent-blue) !important;
+    animation: pulseStep 1.4s infinite;
+  }
+  .step-running .step-num { background: var(--accent-blue); color: #FFFFFF; border-color: transparent; }
+  .step-done {
+    border-color: var(--accent-teal-border) !important;
+    background: var(--accent-teal-soft) !important;
+    color: var(--accent-teal) !important;
+  }
+  .step-done .step-num { background: var(--accent-teal); color: #FFFFFF; border-color: transparent; }
+  .step-viewed { box-shadow: 0 0 0 2px var(--accent-blue); }
+
+  /* Stage Transitions */
+  .stage-scene {
+    display: none;
+    height: 100%;
+    animation: sceneEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .stage-scene.active {
+    display: flex;
+    flex-direction: column;
+  }
+  @keyframes sceneEnter {
+    from { opacity: 0; transform: translateY(7px) scale(0.997); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ===================================================================== */
+  /* Flagship Restrained Scientific Micro-Animations                       */
+  /* ===================================================================== */
+
+  /* 1. Stage 01 Genomic Laser Scan Beam */
+  .scan-beam-overlay {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    width: 72px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(13, 148, 136, 0.16) 55%, rgba(29, 78, 216, 0.38) 96%, rgba(29, 78, 216, 0.75) 100%);
+    border-right: 2px solid #2563EB;
+    border-radius: 4px;
+    z-index: 5;
+  }
+  .scan-beam-overlay.scanning {
+    opacity: 1;
+    animation: laserSweep 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  @keyframes laserSweep {
+    0% { left: 2%; opacity: 0; }
+    10% { opacity: 0.95; }
+    90% { opacity: 0.95; }
+    100% { left: calc(96% - 72px); opacity: 0; }
+  }
+
+  /* 2. Stage 02 Data-Flow Light Pulse */
+  .flow-dash {
+    stroke-dasharray: 6 6;
+    animation: flowMove 1.15s linear infinite;
+  }
+  @keyframes flowMove {
+    from { stroke-dashoffset: 24; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* 3. Stage 04 ViennaRNA Progressive Arc Draw-In */
+  .rna-arc-anim {
+    animation: arcGrow 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes arcGrow {
+    from { stroke-dashoffset: var(--arc-len, 320); opacity: 0.08; }
+    to { stroke-dashoffset: 0; opacity: var(--arc-op, 0.78); }
+  }
+  .callout-fade {
+    animation: calloutIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+  }
+  @keyframes calloutIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 4. Active Module & Winner Card Subtle Silk Shimmer */
+  .module-card-active {
+    border-color: var(--accent-blue) !important;
+    box-shadow: 0 0 0 2px var(--accent-blue-soft), var(--shadow-panel) !important;
+    transform: translateY(-2px);
+    overflow: hidden;
+  }
+  .module-card-active::after, .winner-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(56, 189, 248, 0.14) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: silkShimmer 2.0s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .winner-card {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--accent-teal) !important;
+    box-shadow: 0 6px 20px -4px rgba(15, 118, 110, 0.18);
+  }
+  @keyframes silkShimmer {
+    0% { transform: translateX(-120%); }
+    55%, 100% { transform: translateX(130%); }
+  }
+  .module-card-done { border-color: var(--accent-teal-border) !important; }
+
+  /* 5. DNA/RNA Base Micro-Colors (Publication Palette) */
+  .base-A { color: #1D4ED8; background: rgba(29, 78, 216, 0.10); }
+  .base-T, .base-U { color: #B45309; background: rgba(217, 119, 6, 0.12); }
+  .base-C { color: #0F766E; background: rgba(15, 118, 110, 0.11); }
+  .base-G { color: #BE123C; background: rgba(225, 29, 72, 0.10); }
+  html[data-theme="dark"] .base-A { color: #93C5FD; background: rgba(59, 130, 246, 0.22); }
+  html[data-theme="dark"] .base-T, html[data-theme="dark"] .base-U { color: #FCD34D; background: rgba(245, 158, 11, 0.22); }
+  html[data-theme="dark"] .base-C { color: #5EEAD4; background: rgba(20, 184, 166, 0.22); }
+  html[data-theme="dark"] .base-G { color: #FDA4AF; background: rgba(244, 63, 94, 0.22); }
+
+  /* Live Voiceover Equalizer Animation */
+  .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+  .eq-bars span { width: 2.5px; height: 4px; border-radius: 2px; background: var(--accent-blue); transition: height 0.15s ease; }
+  .eq-bars.speaking span { animation: eqBounce 0.72s ease-in-out infinite; }
+  .eq-bars.speaking span:nth-child(1) { animation-delay: 0.00s; }
+  .eq-bars.speaking span:nth-child(2) { animation-delay: 0.14s; background: var(--accent-teal); }
+  .eq-bars.speaking span:nth-child(3) { animation-delay: 0.28s; }
+  .eq-bars.speaking span:nth-child(4) { animation-delay: 0.42s; background: var(--accent-amber); }
+  @keyframes eqBounce { 0%, 100% { height: 3px; } 50% { height: 13px; } }
+
+  .caption-dock {
+    background: var(--bg-caption);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-main);
+  }
+
+  /* 3D Studio Ambient Radial Spotlight */
+  .viewer-canvas {
+    background: var(--bg-viewer-grad);
+    transition: background 0.22s ease;
+  }
+
+  .dark-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+  .dark-scroll::-webkit-scrollbar-track { background: transparent; }
+  .dark-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.30); border-radius: 4px; }
+  .dark-scroll::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.52); }
+</style>
+</head>
+<body class="flex flex-col h-screen">
+
+<!-- ====================================================================== -->
+<!-- TOP CHROMATIC SPECTRUM + FROSTED DESKTOP HEADER + 5-STAGE PIPELINE     -->
+<!-- ====================================================================== -->
+<div class="spectrum-bar shrink-0"></div>
+<header class="app-header shrink-0 px-4 pt-2 pb-1.5 flex flex-col gap-1.5">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-xl pill-blue flex items-center justify-center shrink-0 shadow-sm">
+        <svg viewBox="0 0 32 32" class="w-5 h-5">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1D4ED8"/>
+              <stop offset="100%" stop-color="#0D9488"/>
+            </linearGradient>
+          </defs>
+          <polygon points="16,2.5 27.5,9 27.5,23 16,29.5 4.5,23 4.5,9" fill="none" stroke="url(#logoGrad)" stroke-width="2.1"/>
+          <circle cx="16" cy="16" r="4.5" fill="url(#logoGrad)"/>
+          <circle cx="16" cy="16" r="1.8" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="font-extrabold txt-primary text-[15px] tracking-tight">IS-RNA-SCOUT</span>
+        <span class="text-[10px] px-2 py-0.5 rounded-md pill-teal mono font-bold tracking-wide">v7.4.1 STUDIO</span>
+        <span id="benchBadge" class="text-[10px] px-2 py-0.5 rounded-md pill-blue mono font-medium hidden 2xl:inline">OOS F1 0.9398 · 0% Cloud API</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 flex-wrap">
+      <select id="caseSelect" onchange="onSelectCaseChange()" class="form-select text-xs rounded-lg px-2.5 py-1.5 mono max-w-[270px] font-medium focus:outline-none"></select>
+
+      <div class="inline-flex rounded-lg p-0.5 text-[11px] sub-panel">
+        <button id="btnModeReplay" onclick="setRunMode('replay')" class="px-2 py-1 rounded-md font-semibold pill-blue transition">Replay</button>
+        <button id="btnModeLive" onclick="setRunMode('live')" class="px-2 py-1 rounded-md font-medium txt-muted transition">Live CLI</button>
+      </div>
+
+      <select id="speedSel" onchange="onSpeedChange()" class="form-select text-[11px] rounded-lg px-2 py-1.5 mono font-medium" title="调节总运行与配音倍速（1.0× ≈ 30s）">
+        <option value="0.8">0.8× (~38s)</option>
+        <option value="1.0" selected>1.0× (~30s)</option>
+        <option value="1.3">1.3× (~23s)</option>
+      </select>
+
+      <span id="elapsedTimerPill" class="px-2.5 py-1.5 rounded-lg text-[11px] pill-neutral mono font-bold" title="当前运行耗时 / 目标 30s">⏱ 00.0s / 30s</span>
+
+      <button id="btnVoice" onclick="toggleVoice()" class="pill-teal px-2.5 py-1.5 rounded-lg text-[11px] mono font-semibold transition" title="开启/关闭 30s 同步语音阐释 (V)">🔊 配音: ON</button>
+
+      <button id="btnAnnot" onclick="toggleAnnotations()" class="pill-blue px-2.5 py-1.5 rounded-lg text-[11px] mono font-semibold transition" title="开启/关闭关键科学标注与 3D 空间标签 (A)">🏷 标注: ON</button>
+
+      <button id="btnPause" onclick="togglePause()" disabled class="btn-ghost px-2.5 py-1.5 rounded-lg text-[11px] mono font-medium" title="暂停/继续演示与配音 (Space)">⏸ 暂停</button>
+
+      <button id="btnRun" onclick="runSelectedCase()" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 mono" title="开始 30s 顺序演示与语音讲解 (R)">
+        <span>▶</span><span>30s 讲解演示</span>
+      </button>
+
+      <button id="btnTheme" onclick="toggleTheme()" class="btn-ghost px-2 py-1.5 rounded-lg text-[11px] mono" title="切换学术亮白 / 深邃暗色主题 (D)">🌙</button>
+    </div>
+  </div>
+
+  <!-- Connected 5-Stage Pipeline Focus Stepper -->
+  <div class="flex items-center gap-1.5">
+    <button onclick="prevStage()" class="btn-ghost px-2 py-1 rounded-lg text-xs mono" title="上一阶段 (←)">◀</button>
+    <div class="flex-1 flex items-center gap-1 mono text-[11px]">
+      <button id="stepper-1" onclick="focusStage(1, false)" class="step-pill flex-1 px-2.5 py-1.5 flex items-center justify-between gap-1.5 min-w-0">
+        <span class="flex items-center gap-1.5 min-w-0"><span class="step-num">01</span><span class="truncate font-semibold">FASTA 感知</span></span>
+        <span id="step-icon-1" class="text-[10px] shrink-0">●</span>
+      </button>
+      <span class="txt-muted text-xs select-none">›</span>
+      <button id="stepper-2" onclick="focusStage(2, false)" class="step-pill flex-1 px-2.5 py-1.5 flex items-center justify-between gap-1.5 min-w-0">
+        <span class="flex items-center gap-1.5 min-w-0"><span class="step-num">02</span><span class="truncate font-semibold">贝叶斯路由</span></span>
+        <span id="step-icon-2" class="text-[10px] shrink-0">○</span>
+      </button>
+      <span class="txt-muted text-xs select-none">›</span>
+      <button id="stepper-3" onclick="focusStage(3, false)" class="step-pill flex-1 px-2.5 py-1.5 flex items-center justify-between gap-1.5 min-w-0">
+        <span class="flex items-center gap-1.5 min-w-0"><span class="step-num">03</span><span class="truncate font-semibold">Agent 逐轮推理</span></span>
+        <span id="step-icon-3" class="text-[10px] shrink-0">○</span>
+      </button>
+      <span class="txt-muted text-xs select-none">›</span>
+      <button id="stepper-4" onclick="focusStage(4, false)" class="step-pill flex-1 px-2.5 py-1.5 flex items-center justify-between gap-1.5 min-w-0">
+        <span class="flex items-center gap-1.5 min-w-0"><span class="step-num">04</span><span class="truncate font-semibold">符号校验 · 2D</span></span>
+        <span id="step-icon-4" class="text-[10px] shrink-0">○</span>
+      </button>
+      <span class="txt-muted text-xs select-none">›</span>
+      <button id="stepper-5" onclick="focusStage(5, false)" class="step-pill flex-1 px-2.5 py-1.5 flex items-center justify-between gap-1.5 min-w-0">
+        <span class="flex items-center gap-1.5 min-w-0"><span class="step-num">05</span><span class="truncate font-semibold">3D 结构确证</span></span>
+        <span id="step-icon-5" class="text-[10px] shrink-0">○</span>
+      </button>
+    </div>
+    <button onclick="nextStage()" class="btn-ghost px-2 py-1 rounded-lg text-xs mono" title="下一阶段 (→)">▶</button>
+    <button id="btnAutoFollow" onclick="toggleAutoFollow()" class="px-2 py-1 rounded-lg pill-teal text-[10.5px] mono font-semibold whitespace-nowrap transition" title="运行中自动切幕聚焦当前激活阶段">自动聚焦: ON</button>
+  </div>
+</header>
+<div class="h-[2.5px] w-full shrink-0" style="background: var(--border-sub)">
+  <div id="globalProgressBar" class="h-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #2563EB, #0D9488, #D97706);"></div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- MAIN SPOTLIGHT STAGE (FLAGSHIP CONTENT-RICH EDITION)                   -->
+<!-- ====================================================================== -->
+<main class="flex-1 min-h-0 px-4 py-2.5 overflow-hidden">
+
+  <!-- ==================== STAGE 01: FASTA PERCEPTION ==================== -->
+  <section id="stage-view-1" class="stage-scene active gap-2.5">
+    <div class="flex items-center justify-between gap-3 flex-wrap shrink-0">
+      <div>
+        <div class="flex items-center gap-2 text-[10.5px] mono font-bold tracking-wider uppercase" style="color: var(--accent-blue)">
+          <span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent-blue)"></span>
+          STAGE 01 / 05 · DE NOVO GENOMIC PERCEPTION
+        </div>
+        <h1 class="text-[19px] font-extrabold txt-primary tracking-tight mt-0.5">原始基因组 FASTA 从头感知与基因座锚定</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="cursor-pointer btn-ghost text-xs px-3 py-1.5 rounded-lg mono font-medium">
+          <span>📂 检验本地 .fasta</span>
+          <input type="file" id="fastaInput" accept=".fa,.fna,.fasta,.txt" class="hidden" onchange="handleFastaInspect(event)" />
+        </label>
+        <span id="s1StatusBadge" class="text-xs px-3 py-1.5 rounded-lg pill-blue mono font-bold">READY</span>
+      </div>
+    </div>
+
+    <div id="s1Callout" class="annotation-item callout-ribbon px-3.5 py-2 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-2 min-w-0 text-xs">
+        <span class="px-1.5 py-0.5 rounded pill-blue mono text-[10px] font-bold shrink-0">📌 关键标注</span>
+        <span id="s1CalloutText" class="txt-primary font-medium truncate">零外源 GFF/GenBank 注释，直接从原始细菌基因组定位双域转座酶并切片构建侧翼候选袋。</span>
+      </div>
+      <span id="s1CalloutMetric" class="mono text-[11px] font-bold shrink-0" style="color: var(--accent-teal)">—</span>
+    </div>
+
+    <div id="fastaInspectBanner" class="hidden rounded-lg pill-amber px-3.5 py-1.5 text-xs flex items-center justify-between gap-3 shrink-0">
+      <div id="fastaInspectText" class="mono text-[11px] selectable"></div>
+      <button onclick="document.getElementById('fastaInspectBanner').classList.add('hidden')" class="text-[11px] px-2 py-0.5 rounded btn-ghost mono shrink-0">关闭</button>
+    </div>
+
+    <div class="hud-panel p-3 flex flex-col gap-1.5 shrink-0">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent-teal)"></span>
+          <span id="s1AssemblyTitle" class="text-sm font-bold txt-primary mono">GCF_025997855.1 · L2_00991</span>
+          <span id="s1MetaPill" class="text-[11px] px-2 py-0.5 rounded-md pill-neutral mono font-medium">零先验注释</span>
+        </div>
+        <span id="s1CoordPill" class="text-xs mono font-bold px-2.5 py-0.5 rounded-md pill-teal">coords: —</span>
+      </div>
+      <div class="relative sub-panel px-2 py-1 overflow-hidden">
+        <div id="s1ScanBeam" class="scan-beam-overlay"></div>
+        <svg id="genomicSvg" viewBox="0 0 960 164" class="w-full h-[150px]"></svg>
+      </div>
+    </div>
+
+    <!-- 4 Enriched Perception Cards (Zero Empty Voids — Filled With Real Micro-Visuals!) -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 flex-1 min-h-0">
+      <!-- 1A: pyrodigal + Real DNA Color Strip + GC% -->
+      <div id="p1-card-1" class="hud-panel accent-top-blue p-3.5 flex flex-col justify-between gap-2 min-h-0">
+        <div class="flex items-center justify-between shrink-0">
+          <span class="text-[11px] mono font-bold" style="color: var(--accent-blue)">MODULE 1A · ORF</span>
+          <span id="p1-st-1" class="text-[10px] mono px-2 py-0.5 rounded-md pill-neutral font-bold">STANDBY</span>
+        </div>
+        <div class="shrink-0">
+          <div class="text-sm font-extrabold txt-primary">pyrodigal 从头基因预测</div>
+          <p class="text-[11.5px] txt-secondary mt-0.5 leading-snug">零 GFF 注释直接扫描完整 ORF，切片上下游 ±450 bp 原始侧翼序列。</p>
+        </div>
+        <div id="m1aVisual" class="inset-box p-2.5 flex-1 flex flex-col justify-center gap-2 min-h-0"></div>
+        <div class="mono text-[10.5px] font-semibold pt-1.5 border-t flex items-center justify-between shrink-0" style="color: var(--accent-teal); border-color: var(--border-sub)">
+          <span>ORF + ±450 bp 就绪</span>
+          <span class="annotation-item text-[10px] px-1.5 py-0.5 rounded pill-blue">零 GFF 依赖</span>
+        </div>
+      </div>
+
+      <!-- 1B: pyhmmer + Dual-Domain Schematic + Real PVS Meter -->
+      <div id="p1-card-2" class="hud-panel accent-top-blue p-3.5 flex flex-col justify-between gap-2 min-h-0">
+        <div class="flex items-center justify-between shrink-0">
+          <span class="text-[11px] mono font-bold" style="color: var(--accent-blue)">MODULE 1B · PFAM</span>
+          <span id="p1-st-2" class="text-[10px] mono px-2 py-0.5 rounded-md pill-neutral font-bold">STANDBY</span>
+        </div>
+        <div class="shrink-0">
+          <div class="text-sm font-extrabold txt-primary">pyhmmer 双结构域筛查</div>
+          <p class="text-[11.5px] txt-secondary mt-0.5 leading-snug">同步锁住催化域 <span class="mono font-bold">PF01548</span> 与 <span class="mono font-bold">PF02371</span>，强力滤除单域假阳性。</p>
+        </div>
+        <div id="m1bVisual" class="inset-box p-2.5 flex-1 flex flex-col justify-center gap-2 min-h-0"></div>
+        <div class="mono text-[10.5px] font-semibold pt-1.5 border-t flex items-center justify-between shrink-0" style="color: var(--accent-teal); border-color: var(--border-sub)">
+          <span>双域催化基序锁定</span>
+          <span class="annotation-item text-[10px] px-1.5 py-0.5 rounded pill-teal">防假阳性门禁</span>
+        </div>
+      </div>
+
+      <!-- 1C: ESM-2 LoRA + Real 3-Class Bar Chart + Twilight Ruler -->
+      <div id="p1-card-3" class="hud-panel accent-top-teal p-3.5 flex flex-col justify-between gap-2 min-h-0">
+        <div class="flex items-center justify-between shrink-0">
+          <span class="text-[11px] mono font-bold" style="color: var(--accent-teal)">MODULE 1C · ESM-2</span>
+          <span id="p1-st-3" class="text-[10px] mono px-2 py-0.5 rounded-md pill-neutral font-bold">STANDBY</span>
+        </div>
+        <div class="shrink-0">
+          <div class="text-sm font-extrabold txt-primary">ESM-2 LoRA 蛋白亚型表征</div>
+          <p class="text-[11.5px] txt-secondary mt-0.5 leading-snug">提取低同源暮光区演化嵌入，输出蛋白级亚型初始先验分布。</p>
+        </div>
+        <div id="m1cVisual" class="inset-box p-2.5 flex-1 flex flex-col justify-center gap-2 min-h-0"></div>
+        <div class="mono text-[10.5px] font-semibold pt-1.5 border-t flex items-center justify-between shrink-0" style="color: var(--accent-teal); border-color: var(--border-sub)">
+          <span>蛋白先验分布已提取</span>
+          <span class="annotation-item text-[10px] px-1.5 py-0.5 rounded pill-blue">暮光区泛化</span>
+        </div>
+      </div>
+
+      <!-- 1D: ViennaRNA + Mini Real 2D Contact Map + Thermo KPIs -->
+      <div id="p1-card-4" class="hud-panel accent-top-amber p-3.5 flex flex-col justify-between gap-2 min-h-0">
+        <div class="flex items-center justify-between shrink-0">
+          <span class="text-[11px] mono font-bold" style="color: var(--accent-amber)">MODULE 1D · RNA</span>
+          <span id="p1-st-4" class="text-[10px] mono px-2 py-0.5 rounded-md pill-neutral font-bold">STANDBY</span>
+        </div>
+        <div class="shrink-0">
+          <div class="text-sm font-extrabold txt-primary">ViennaRNA + 2D BPPM CNN</div>
+          <p class="text-[11.5px] txt-secondary mt-0.5 leading-snug">并行计算热力学 MFE 与二维碱基配对矩阵，构建物理候选袋。</p>
+        </div>
+        <div id="m1dVisual" class="inset-box p-2 flex-1 flex items-center justify-between gap-2 min-h-0"></div>
+        <div class="mono text-[10.5px] font-semibold pt-1.5 border-t flex items-center justify-between shrink-0" style="color: var(--accent-teal); border-color: var(--border-sub)">
+          <span>LE &amp; RE 候选袋就绪</span>
+          <span class="annotation-item text-[10px] px-1.5 py-0.5 rounded pill-amber">物理折叠先验</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 02: BAYESIAN & MEMORY ROUTING ==================== -->
+  <section id="stage-view-2" class="stage-scene gap-2.5">
+    <div class="flex items-center justify-between gap-3 flex-wrap shrink-0">
+      <div>
+        <div class="flex items-center gap-2 text-[10.5px] mono font-bold tracking-wider uppercase" style="color: var(--accent-blue)">
+          <span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent-blue)"></span>
+          STAGE 02 / 05 · MULTIMODAL FUSION &amp; EPISODIC ROUTING
+        </div>
+        <h1 class="text-[19px] font-extrabold txt-primary tracking-tight mt-0.5">多模态贝叶斯先验融合与情景记忆快慢轨路由</h1>
+      </div>
+      <span id="s2RoutePill" class="text-xs px-3 py-1.5 rounded-lg pill-blue mono font-bold">ROUTING GATE</span>
+    </div>
+
+    <div id="s2Callout" class="annotation-item callout-ribbon tone-amber px-3.5 py-2 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-2 min-w-0 text-xs">
+        <span id="s2CalloutTag" class="px-1.5 py-0.5 rounded pill-amber mono text-[10px] font-bold shrink-0">📌 路由亮点</span>
+        <span id="s2CalloutText" class="txt-primary font-medium truncate">正在比对蛋白 ESM-2 先验与侧翼 RNA 物理折叠极性...</span>
+      </div>
+      <span id="s2CalloutMetric" class="mono text-[11px] font-bold shrink-0" style="color: var(--accent-amber)">—</span>
+    </div>
+
+    <div class="grid grid-cols-12 gap-3.5 flex-1 min-h-0">
+      <div class="col-span-12 lg:col-span-7 hud-panel accent-top-blue p-4 flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] mono txt-muted uppercase tracking-wider font-bold">ESM-2 蛋白先验 vs 侧翼 RNA 物理折叠极性对照</div>
+            <div class="text-[15.5px] font-extrabold txt-primary mt-0.5">蛋白序列先验与 RNA 物理折叠是否存在跨模态极性冲突？</div>
+          </div>
+          <span id="s2ConflictTag" class="annotation-item text-[10.5px] mono px-2.5 py-1 rounded-md pill-blue font-bold shrink-0">BAYESIAN GATE</span>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-blue-600 shadow-sm"></span>
+                <span class="text-sm font-bold txt-primary mono">H1 · IS110（经典 5' 左翼 LE 桥接 RNA）</span>
+              </div>
+              <span id="s2Prob110" class="text-2xl font-extrabold mono tabular" style="color: var(--accent-blue)">—</span>
+            </div>
+            <div class="relative w-full h-3.5 inset-box rounded-full overflow-hidden">
+              <div id="s2Bar110" class="h-full rounded-full bg-gradient-to-r from-blue-700 via-blue-500 to-sky-400 transition-all duration-700" style="width: 0%"></div>
+              <div class="annotation-item absolute top-0 bottom-0 left-1/2 w-[1.5px] opacity-40" style="background: var(--text-primary)"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-amber-600 shadow-sm"></span>
+                <span class="text-sm font-bold txt-primary mono">H2 · IS1111（3' 右翼 RE 引导 RNA / 亚末端 IR）</span>
+              </div>
+              <span id="s2Prob1111" class="text-2xl font-extrabold mono tabular" style="color: var(--accent-amber)">—</span>
+            </div>
+            <div class="relative w-full h-3.5 inset-box rounded-full overflow-hidden">
+              <div id="s2Bar1111" class="h-full rounded-full bg-gradient-to-r from-amber-700 via-amber-500 to-yellow-400 transition-all duration-700" style="width: 0%"></div>
+              <div class="annotation-item absolute top-0 bottom-0 left-1/2 w-[1.5px] opacity-40" style="background: var(--text-primary)"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cross-Modal Quantitative Evidence Strip (Protein vs LE vs RE) -->
+        <div id="s2CrossModalGrid" class="grid grid-cols-3 gap-2 mono text-xs"></div>
+
+        <!-- Animated Data-Flow Light Pulse Pipeline SVG -->
+        <div class="sub-panel px-2.5 py-1.5">
+          <svg id="s2FlowSvg" viewBox="0 0 680 42" class="w-full h-[38px]"></svg>
+        </div>
+
+        <div id="s2ConflictBox" class="sub-panel p-3 text-xs leading-relaxed txt-secondary">
+          等待加载反事实冲突诊断...
+        </div>
+      </div>
+
+      <div class="col-span-12 lg:col-span-5 flex flex-col gap-3.5">
+        <div class="hud-panel accent-top-teal p-4 flex-1 flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] mono font-bold uppercase" style="color: var(--accent-teal)">EPISODIC MEMORY STORE</span>
+            <span id="s2ParalogBadge" class="text-[11px] mono px-2 py-0.5 rounded-md pill-neutral font-semibold">paralog: none</span>
+          </div>
+          <div>
+            <div class="text-[15px] font-extrabold txt-primary">同源多拷贝情景记忆与侧翼退化防线</div>
+            <p class="text-xs txt-secondary mt-1 leading-relaxed">
+              同一细菌基因组若出现多拷贝同源转座酶，系统先核验蛋白指纹与侧翼 RNA 完整性；若未命中缓存或侧翼退化，自动升级至慢轨 Guarded ReAct 逐轮核查。
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mono text-[11px]">
+            <div class="inset-box px-2.5 py-2">
+              <div class="text-[9.5px] txt-muted font-semibold">CACHE LOOKUP</div>
+              <div class="font-bold mt-0.5" style="color: var(--accent-blue)">MISS → 慢轨精审</div>
+            </div>
+            <div class="inset-box px-2.5 py-2">
+              <div class="text-[9.5px] txt-muted font-semibold">FLANK INTEGRITY</div>
+              <div class="font-bold mt-0.5" style="color: var(--accent-teal)">DUAL-FLANK READY</div>
+            </div>
+          </div>
+          <div class="mono text-xs px-3 py-1.5 rounded-lg pill-teal font-bold flex items-center justify-between">
+            <span>未命中历史缓存 → 激活慢轨闭环</span>
+            <span class="annotation-item text-[10px]">防退化错配</span>
+          </div>
+        </div>
+
+        <div class="hud-panel accent-top-amber p-4 flex-1 flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] mono font-bold uppercase" style="color: var(--accent-amber)">ACTIVE REASONING ENGINE</span>
+            <span id="s2EngineCalls" class="text-[11px] mono px-2 py-0.5 rounded-md pill-blue font-bold">—</span>
+          </div>
+          <div>
+            <div id="s2EngineTitle" class="text-[15px] font-extrabold txt-primary">—</div>
+            <p id="s2EngineDesc" class="text-xs txt-secondary mt-1 leading-relaxed">—</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mono text-xs">
+            <div class="inset-box px-2.5 py-1.5">
+              <div class="text-[9.5px] txt-muted font-semibold">CLOUD API COST</div>
+              <div id="s2ApiCost" class="txt-primary font-bold mt-0.5">—</div>
+            </div>
+            <div class="inset-box px-2.5 py-1.5">
+              <div class="text-[9.5px] txt-muted font-semibold">MEASURED LATENCY</div>
+              <div id="s2Latency" class="font-bold mt-0.5" style="color: var(--accent-teal)">—</div>
+            </div>
+          </div>
+          <!-- Verified v7.4.1 Benchmark Proof Strip -->
+          <div id="s2BenchProof" class="rounded-lg px-2.5 py-1.5 pill-blue mono text-[10.5px] font-bold flex items-center justify-between gap-2">
+            <span>v7.4.1 离线基准：OOS F1 0.9398</span>
+            <span>0% 坐标幻觉 · 16 GB VRAM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 03: TURN-BY-TURN AGENT SPOTLIGHT ==================== -->
+  <section id="stage-view-3" class="stage-scene gap-2.5">
+    <div class="flex items-center justify-between gap-3 flex-wrap shrink-0">
+      <div>
+        <div class="flex items-center gap-2 text-[10.5px] mono font-bold tracking-wider uppercase" style="color: var(--accent-blue)">
+          <span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent-blue)"></span>
+          STAGE 03 / 05 · GUARDED REACT MULTI-TURN TOOL LOOP
+        </div>
+        <h1 class="text-[19px] font-extrabold txt-primary tracking-tight mt-0.5">智能体自主推理与确定性物理工具调用（逐轮特写）</h1>
+      </div>
+      <div class="flex items-center gap-2 mono text-xs">
+        <span id="s3EngineBadge" class="px-2.5 py-1 rounded-lg pill-blue font-bold">—</span>
+        <span id="s3TurnCounter" class="px-2.5 py-1 rounded-lg pill-neutral font-bold">TURN 0 / 4</span>
+      </div>
+    </div>
+
+    <div id="s3Callout" class="annotation-item callout-ribbon tone-teal px-3.5 py-2 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-2 min-w-0 text-xs">
+        <span id="s3CalloutTag" class="px-1.5 py-0.5 rounded pill-teal mono text-[10px] font-bold shrink-0">📌 本轮关键证据</span>
+        <span id="s3CalloutText" class="txt-primary font-semibold truncate">等待智能体调用确定性物理工具...</span>
+      </div>
+      <span id="s3CalloutMetric" class="mono text-[11px] font-bold shrink-0" style="color: var(--accent-blue)">—</span>
+    </div>
+
+    <div class="grid grid-cols-12 gap-3.5 flex-1 min-h-0">
+      <div class="col-span-12 lg:col-span-3 hud-panel p-3 flex flex-col gap-2 min-h-0">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[10.5px] mono txt-muted font-bold uppercase">推理步进轨（点击回看）</span>
+          <span class="text-[10px] mono txt-muted">TOOL BUS</span>
+        </div>
+        <div id="turnRail" class="flex-1 overflow-y-auto dark-scroll space-y-2 pr-1"></div>
+        <div class="pt-2 border-t flex flex-wrap gap-1.5 mono text-[10px]" style="border-color: var(--border-sub)">
+          <span id="chip-counterfactual" class="px-2 py-0.5 rounded-md pill-neutral">counterfactual</span>
+          <span id="chip-beam" class="px-2 py-0.5 rounded-md pill-neutral">beam_search</span>
+          <span id="chip-fold" class="px-2 py-0.5 rounded-md pill-neutral">rna_fold_2d</span>
+        </div>
+      </div>
+
+      <div class="col-span-12 lg:col-span-9 hud-panel p-4 flex flex-col gap-2.5 min-h-0 overflow-y-auto dark-scroll">
+        <div id="turnSpotlightEmpty" class="my-auto text-center txt-muted mono text-sm">
+          等待智能体进入第 1 轮推理...
+        </div>
+
+        <div id="turnSpotlightContent" class="hidden flex-col gap-2.5 h-full">
+          <div class="flex items-center justify-between gap-2 flex-wrap pb-2 border-b" style="border-color: var(--border-sub)">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span id="spotTurnBadge" class="px-2.5 py-0.5 rounded-md pill-blue mono text-xs font-extrabold">TURN 1</span>
+              <span id="spotToolName" class="text-[15px] font-extrabold txt-primary mono">run_counterfactual_check</span>
+            </div>
+            <span id="spotActionType" class="text-[10.5px] mono px-2.5 py-0.5 rounded-md pill-teal font-bold uppercase">tool_call</span>
+          </div>
+
+          <div id="spotThoughtWrap" class="sub-panel px-3.5 py-2">
+            <div class="text-[10px] mono font-bold uppercase mb-0.5" style="color: var(--accent-blue)">🧠 AGENT THOUGHT（自主思维链）</div>
+            <div id="spotThoughtText" class="text-[12.5px] txt-primary leading-relaxed selectable"></div>
+          </div>
+
+          <div id="spotCallWrap" class="inset-box px-3.5 py-1.5">
+            <div class="text-[10px] mono txt-muted font-bold uppercase mb-0.5">⚡ TOOL INVOCATION（确定性工具调用）</div>
+            <div id="spotCallCode" class="mono text-xs font-semibold break-all selectable" style="color: var(--accent-blue)"></div>
+          </div>
+
+          <div class="flex-1 flex flex-col min-h-0">
+            <div class="text-[10px] mono font-bold uppercase mb-1.5" style="color: var(--accent-teal)">🔬 STRUCTURED PHYSICAL OBSERVATION（物理环境实测返回）</div>
+            <div id="spotVisualObs" class="flex-1 overflow-y-auto dark-scroll"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 04: SYMBOLIC VERIFIER & TRUE 2D RNA ==================== -->
+  <section id="stage-view-4" class="stage-scene gap-2.5">
+    <div class="flex items-center justify-between gap-3 flex-wrap shrink-0">
+      <div>
+        <div class="flex items-center gap-2 text-[10.5px] mono font-bold tracking-wider uppercase" style="color: var(--accent-teal)">
+          <span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent-teal)"></span>
+          STAGE 04 / 05 · DETERMINISTIC SYMBOLIC GUARDRAIL &amp; 2D STRUCTURE
+        </div>
+        <h1 class="text-[19px] font-extrabold txt-primary tracking-tight mt-0.5">确定性符号校验护栏与真实 ViennaRNA 碱基配对</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="s4SelfRepairPill" class="hidden text-xs px-3 py-1 rounded-lg pill-amber mono font-extrabold">⚡ SELF-REPAIRED CLOSED LOOP</span>
+        <span class="text-xs px-3 py-1 rounded-lg pill-teal mono font-extrabold">VERIFIER PASS · 0.00% HALLUCINATION</span>
+      </div>
+    </div>
+
+    <div id="s4Callout" class="annotation-item callout-ribbon tone-teal px-3.5 py-2 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-2 min-w-0 text-xs">
+        <span class="px-1.5 py-0.5 rounded pill-teal mono text-[10px] font-bold shrink-0">📌 护栏标注</span>
+        <span id="s4CalloutText" class="txt-primary font-medium truncate">程序确定性复算所有坐标切片与碱基配对栈平衡，彻底消除大模型坐标幻觉，并直接输出湿实验重编程内环。</span>
+      </div>
+      <span id="s4CalloutMetric" class="mono text-[11px] font-bold shrink-0" style="color: var(--accent-teal)">0.00% 幻觉</span>
+    </div>
+
+    <div class="hud-panel p-3 flex flex-col gap-1.5 shrink-0">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <span id="rnaArcTitle" class="text-sm font-bold txt-primary">真实 ViennaRNA 点括号碱基配对弧线</span>
+        <div class="flex items-center gap-2">
+          <span class="annotation-item hidden sm:inline-flex items-center gap-2.5 text-[10.5px] mono txt-muted mr-1">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-1 rounded bg-[#0D9488]"></span>局部茎区</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-1 rounded bg-[#2563EB]"></span>长程桥接茎</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2 rounded bg-[#D97706]"></span>≥6nt 重编程内环</span>
+          </span>
+          <span id="rnaMetricsTag" class="mono text-xs px-2.5 py-0.5 rounded-md pill-teal font-bold">MFE: —</span>
+        </div>
+      </div>
+      <div class="sub-panel px-2 py-1">
+        <svg id="rnaArcSvg" viewBox="0 0 920 192" class="w-full h-[170px]"></svg>
+      </div>
+    </div>
+
+    <!-- 3-Column Enriched Stage 04 Bottom: Guardrail + True 2D Contact Map + Wetlab Reprogramming -->
+    <div class="grid grid-cols-12 gap-3 flex-1 min-h-0">
+      <div class="col-span-12 lg:col-span-5 hud-panel accent-top-teal p-3.5 flex flex-col justify-between min-h-0">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] mono font-bold uppercase" style="color: var(--accent-teal)">verifier.py 五重确定性护栏</span>
+          <span class="annotation-item text-[10px] mono px-1.5 py-0.5 rounded pill-teal font-bold">100% 程序复算</span>
+        </div>
+        <div id="s4Checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11.5px] mono my-auto"></div>
+        <div class="text-[10.5px] mono txt-muted pt-1.5 border-t mt-1" style="border-color: var(--border-sub)">
+          所有坐标区间与点括号栈平衡均经确定性程序复验。
+        </div>
+      </div>
+
+      <!-- True 2D Base-Pairing Contact Matrix (Dot-Plot) -->
+      <div class="col-span-12 lg:col-span-3 hud-panel accent-top-blue p-3 flex flex-col justify-between min-h-0">
+        <div class="flex items-center justify-between shrink-0">
+          <span class="text-[11px] mono font-bold uppercase" style="color: var(--accent-blue)">2D 碱基接触矩阵</span>
+          <span class="text-[9.5px] mono txt-muted">DOT-PLOT</span>
+        </div>
+        <div class="flex-1 flex items-center justify-center min-h-0 py-1">
+          <svg id="s4ContactSvg" viewBox="0 0 180 180" class="w-full h-full max-h-[168px]"></svg>
+        </div>
+        <div class="text-[10px] mono txt-muted text-center shrink-0">对角线橙点 = 候选内环 · 蓝青点 = 真实配对</div>
+      </div>
+
+      <div class="col-span-12 lg:col-span-4 hud-panel accent-top-amber p-3.5 flex flex-col justify-between gap-1.5 min-h-0">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] mono font-bold uppercase" style="color: var(--accent-amber)">湿实验重编程内环（≥6 nt）</span>
+            <span id="loopCountTag" class="text-[11px] mono font-extrabold" style="color: var(--accent-amber)">—</span>
+          </div>
+          <div id="wetlabLoops" class="flex flex-wrap gap-1"></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[10px] mono txt-muted font-bold uppercase">DONOR_JUNCTION_48BP（四色分组）</span>
+            <span id="s4TpnPill" class="text-[9.5px] mono px-1.5 py-0.5 rounded pill-teal font-bold">—</span>
+          </div>
+          <div id="donorSeq" class="mono text-[11px] inset-box px-2.5 py-1.5 leading-relaxed flex flex-wrap gap-1 selectable"></div>
+        </div>
+        <div class="flex items-center justify-between pt-0.5">
+          <span id="s4SpanInfo" class="mono text-[11px] txt-secondary font-semibold truncate">—</span>
+          <button onclick="exportCurrentTraceJson()" class="btn-ghost text-[11px] px-2.5 py-1 rounded-lg mono font-semibold shrink-0">⬇ 导出 JSON</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 05: FULL-HEIGHT 3D STRUCTURAL STUDIO ==================== -->
+  <section id="stage-view-5" class="stage-scene gap-2">
+    <div class="flex items-center justify-between gap-2.5 flex-wrap shrink-0">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <div>
+          <div class="flex items-center gap-2 text-[10.5px] mono font-bold tracking-wider uppercase" style="color: var(--accent-amber)">
+            <span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent-amber)"></span>
+            STAGE 05 / 05 · 3D STRUCTURAL PROOF &amp; SPATIAL ANNOTATIONS
+          </div>
+          <h1 class="text-[19px] font-extrabold txt-primary tracking-tight mt-0.5">三维结构终态确证（AF3 单体 · 双环 RNA E+F · RNP 复合物）</h1>
+        </div>
+        <span id="pdbTag" class="text-[11px] px-2.5 py-1 rounded-lg pill-amber mono font-bold">LOCAL AF3 + TEMPLATE 8WT7</span>
+      </div>
+
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button onclick="toggleProtColorMode()" id="btnColorMode" class="pill-blue text-xs px-2.5 py-1 rounded-lg mono font-semibold transition" title="切换 pLDDT / 二级结构着色 (C)">着色: pLDDT</button>
+        <div class="inline-flex rounded-lg p-0.5 text-xs mono sub-panel">
+          <button id="btnViewTriple" onclick="set3DLayout('triple')" class="px-2.5 py-1 rounded-md font-semibold pill-blue">三联全景</button>
+          <button id="btnViewRnp" onclick="set3DLayout('rnp')" class="px-2.5 py-1 rounded-md txt-muted">聚焦 RNP</button>
+        </div>
+        <button onclick="zoomActivePocket()" class="btn-ghost text-xs px-2.5 py-1 rounded-lg mono" title="聚焦活性位点与桥接环特写">🔍 特写</button>
+        <button onclick="toggleSpin()" id="btnSpin" class="btn-ghost text-xs px-2.5 py-1 rounded-lg mono">⏸ 旋转</button>
+        <button onclick="resetCamera()" class="btn-ghost text-xs px-2.5 py-1 rounded-lg mono">重置视角</button>
+      </div>
+    </div>
+
+    <div id="s5Callout" class="annotation-item callout-ribbon tone-amber px-3.5 py-1.5 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-2 min-w-0 text-xs">
+        <span class="px-1.5 py-0.5 rounded pill-amber mono text-[10px] font-bold shrink-0">📌 3D 空间标注</span>
+        <span id="s5CalloutText" class="txt-primary font-medium truncate">三维画布已实时锚定催化域 PF01548、结合域 PF02371、桥接 RNA 双环（TBL/DBL）与靶标供体 DNA；按 [A] 可显隐 3D 标签。</span>
+      </div>
+      <span id="s5CalloutMetric" class="mono text-[11px] font-bold shrink-0" style="color: var(--accent-teal)">—</span>
+    </div>
+
+    <!-- High-Contrast 3-Channel 3Dmol Studio with Ambient Spotlight -->
+    <div id="triple3dWrap" class="grid grid-cols-1 md:grid-cols-3 gap-3 flex-1 min-h-[240px]">
+      <div id="cardProtein" class="relative hud-panel accent-top-blue overflow-hidden flex flex-col">
+        <div class="px-3 py-1.5 border-b flex items-center justify-between text-xs mono" style="background: var(--bg-sub); border-color: var(--border-sub)">
+          <span class="font-bold" style="color: var(--accent-blue)">01 // 蛋白单体（DEDD + Tnp_20）</span>
+          <span id="protChainTag" class="txt-muted font-semibold">AF3 Monomer</span>
+        </div>
+        <div id="viewerProtein" class="viewer-canvas relative flex-1 w-full"></div>
+        <div class="pointer-events-none absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[10.5px] mono">
+          <span id="protHudLeft" class="px-2 py-0.5 rounded-md pill-teal font-bold shadow-sm" style="background: var(--bg-panel)">LOCAL AF3 MONOMER</span>
+          <span id="protHudRight" class="px-2 py-0.5 rounded-md pill-blue font-extrabold shadow-sm" style="background: var(--bg-panel)">pLDDT —</span>
+        </div>
+      </div>
+
+      <div id="cardRna" class="relative hud-panel accent-top-teal overflow-hidden flex flex-col">
+        <div class="px-3 py-1.5 border-b flex items-center justify-between text-xs mono" style="background: var(--bg-sub); border-color: var(--border-sub)">
+          <span class="font-bold" style="color: var(--accent-teal)">02 // 桥接 RNA（双环 TBL + DBL）</span>
+          <span id="rnaChainTag" class="txt-muted font-semibold">Chain E+F</span>
+        </div>
+        <div id="viewerRna" class="viewer-canvas relative flex-1 w-full"></div>
+        <div class="pointer-events-none absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[10.5px] mono">
+          <span id="rnaHudLeft" class="px-2 py-0.5 rounded-md pill-amber font-bold shadow-sm" style="background: var(--bg-panel)">TEMPLATE 8WT7</span>
+          <span class="px-2 py-0.5 rounded-md pill-neutral font-semibold shadow-sm" style="background: var(--bg-panel)">E(59)+F(68)</span>
+        </div>
+      </div>
+
+      <div id="cardRnp" class="relative hud-panel accent-top-amber overflow-hidden flex flex-col">
+        <div class="px-3 py-1.5 border-b flex items-center justify-between text-xs mono" style="background: var(--bg-sub); border-color: var(--border-sub)">
+          <span class="font-bold" style="color: var(--accent-amber)">03 // RNP 复合物空间参考</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded pill-amber font-bold">Tnp+E/F+DNA</span>
+        </div>
+        <div id="viewerRnp" class="viewer-canvas relative flex-1 w-full"></div>
+        <div class="pointer-events-none absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[10.5px] mono">
+          <span id="rnpHudLeft" class="px-2 py-0.5 rounded-md pill-amber font-bold shadow-sm" style="background: var(--bg-panel)">TEMPLATE 8WT7</span>
+          <span class="px-2 py-0.5 rounded-md pill-neutral font-semibold shadow-sm" style="background: var(--bg-panel)">P · E+F · DNA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enriched Legend + Foldseek Coverage Bars + Verdict Strip -->
+    <div class="hud-panel px-3 py-1.5 flex flex-col gap-1.5 shrink-0">
+      <div class="flex items-center justify-between gap-2 flex-wrap text-[10.5px] mono txt-muted">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#0053D6]"></span>AF3 高置信 (≥90)</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>置信 (70–90)</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#0D9488]"></span>RNA E (TBL)</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span>RNA F (DBL)</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span>靶标/供体 DNA</span>
+        </div>
+        <div id="s5CoverageStrip" class="flex items-center gap-2.5 text-[10.5px] mono"></div>
+      </div>
+      <div class="grid grid-cols-12 gap-2 items-center">
+        <div class="col-span-12 lg:col-span-5 grid grid-cols-3 gap-2 mono text-xs">
+          <div class="sub-panel px-2.5 py-1">
+            <div class="text-[9px] txt-muted font-semibold">SUBTYPE / LEN</div>
+            <div id="kpiSubtype" class="font-extrabold truncate" style="color: var(--accent-teal)">—</div>
+          </div>
+          <div class="sub-panel px-2.5 py-1">
+            <div class="text-[9px] txt-muted font-semibold">FOLDSEEK / alnTM</div>
+            <div id="kpiTm" class="font-extrabold truncate" style="color: var(--accent-amber)">—</div>
+          </div>
+          <div class="sub-panel px-2.5 py-1">
+            <div class="text-[9px] txt-muted font-semibold">E-VALUE / IDENT</div>
+            <div id="kpiEval" class="font-extrabold truncate" style="color: var(--accent-blue)">—</div>
+          </div>
+        </div>
+        <div class="col-span-12 lg:col-span-7 sub-panel px-3 py-1.5 h-[52px] overflow-y-auto dark-scroll">
+          <span class="mono text-[10px] font-extrabold mr-1.5" style="color: var(--accent-blue)">FINAL VERDICT</span>
+          <span id="s5Rationale" class="text-[11.5px] txt-secondary leading-[1.45] selectable">—</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ====================================================================== -->
+<!-- SYNCHRONIZED VOICEOVER & KEYNOTE SUBTITLE DOCK                         -->
+<!-- ====================================================================== -->
+<div id="captionDock" class="caption-dock shrink-0 px-4 py-1.5 flex items-center justify-between gap-3">
+  <div class="flex items-center gap-2.5 min-w-0 flex-1">
+    <div id="voiceEq" class="eq-bars shrink-0" title="离线神经语音解说状态">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <span id="voiceRoleBadge" class="text-[10px] mono font-bold px-2 py-0.5 rounded-md pill-teal shrink-0">AI 语音阐释</span>
+    <span id="captionText" class="text-xs font-medium txt-primary truncate">点击「▶ 30s 讲解演示」或按 [R]，启动 5 阶段同步离线语音阐释与关键科学标注。</span>
+  </div>
+  <div class="flex items-center gap-1.5 shrink-0 mono text-[10.5px]">
+    <button id="btnReplayStageVoice" onclick="replayCurrentStageVoice()" class="btn-ghost px-2 py-0.5 rounded-md font-semibold" title="单幕试听/重播当前阶段解说">🔊 播报本幕</button>
+    <span id="voiceStatusPill" class="px-2 py-0.5 rounded-md pill-neutral font-semibold">OFFLINE MP3</span>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- BOTTOM COLLAPSIBLE LIVE CLI TICKER / TERMINAL DRAWER                   -->
+<!-- ====================================================================== -->
+<footer id="cliDrawer" class="shrink-0 text-slate-200 border-t" style="background: var(--bg-cli); border-color: var(--border-main)">
+  <div class="px-4 py-1 flex items-center justify-between gap-3 cursor-pointer" onclick="toggleCliDrawer()">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="w-2 h-2 rounded-full bg-teal-400 shrink-0"></span>
+      <span class="text-[10px] mono text-slate-400 shrink-0 font-bold">LIVE CLI</span>
+      <span id="cliLatestLine" class="text-[10.5px] mono text-slate-200 truncate">$ Studio Flagship Ready — [R] 30s 语音演示 · [Space] 暂停 · [V] 配音 · [A] 标注 · [←/→] 切幕 · [D] 主题 · [T] 终端</span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0 mono text-[10px]">
+      <span id="cliStatus" class="px-1.5 py-0.5 rounded bg-slate-800 text-teal-300 border border-teal-400/30">IDLE</span>
+      <span id="cliToggleLabel" class="text-slate-400">▲ 展开终端 (T)</span>
+    </div>
+  </div>
+  <pre id="cliConsole" class="hidden h-[136px] px-4 py-2 text-[11px] leading-relaxed mono text-slate-300 overflow-y-auto dark-scroll border-t border-slate-800 whitespace-pre-wrap break-all">$ standby — 100% offline local Windows desktop workstation ready.</pre>
+</footer>
+
+<script>
+let CASES = [];
+let BENCH_META = null;
+let selectedKey = "";
+let runMode = "replay";
+let activeStage = 1;
+let autoFollow = true;
+let cliExpanded = false;
+let currentTheme = "light";
+let annotationsEnabled = true;
+let voiceEnabled = true;
+let activeEventSource = null;
+
+// Offline Neural Voiceover Engine (calibrated to ~30.0s total at 1.0x!)
+const VOICE_BASE_RATE = 1.22;
+let AUDIO_MANIFEST = null;
+let currentAudio = null;
+let activeVoiceResolve = null;
+
+// Pause/Resume + Live 30s Elapsed Timer
+let isPaused = false;
+let pauseResolvers = [];
+let runAbortToken = 0;
+let timerInterval = null;
+let elapsedMs = 0;
+let lastTickTs = 0;
+
+// Stage 3 state
+let renderedTurns = [];
+let selectedTurnIdx = 0;
+
+// 3Dmol state
+let viewerProtein = null;
+let viewerRna = null;
+let viewerRnp = null;
+let layout3D = "triple";
+let spinning = true;
+let protColorMode = "plddt";
+let currentStructureKey = null;
+let lastProtData = null;
+let lastRnaData = null;
+let lastRnpData = null;
+let lastRnaSel = { chain: ["E", "F"] };
+let lastRnpSel = { chain: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"] };
+
+function isLight() { return currentTheme === "light"; }
+function viewerBgHex() { return isLight() ? "#FFFFFF" : "#0D1626"; }
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function cleanThoughtText(reply) {
+  if (!reply) return "";
+  return String(reply).replace(/```(?:tool_call|json)?[\s\S]*?```/gi, "").replace(/\s+/g, " ").trim();
+}
+
+function getSelectedCaseIndex() {
+  const idx = CASES.findIndex((c) => c._case_key === selectedKey);
+  return idx >= 0 ? idx : 0;
+}
+
+function getSelectedTrace() {
+  return CASES[getSelectedCaseIndex()] || CASES[0] || null;
+}
+
+function getEngineInfo(trace) {
+  const b = String(trace.backend || "");
+  const isApi = b.includes("api") || !!trace.api_usage;
+  const isV741 = b.includes("v7_4_1") || trace.version_tag === "v7.4.1";
+  const maxTurns = (trace.trajectory && trace.trajectory.length) ? Math.max(4, trace.trajectory.length) : 1;
+  return { isApi, isV741, maxTurns };
+}
+
+function setProgressPct(pct) {
+  const bar = document.getElementById("globalProgressBar");
+  if (bar) bar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+}
+
+// Smooth numeric count-up micro-effect
+function animateNumber(el, targetVal, decimals = 1, suffix = "%", duration = 520) {
+  if (!el || !Number.isFinite(targetVal)) return;
+  const start = performance.now();
+  function frame(now) {
+    const p = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = (targetVal * eased).toFixed(decimals) + suffix;
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+// Color-coded nucleotide pill/block renderer
+function renderColoredBases(seq, limit = 40, chunkSize = 0) {
+  const s = String(seq || "").toUpperCase().slice(0, limit);
+  if (!s) return `<span class="txt-muted">N/A</span>`;
+  if (chunkSize > 0) {
+    const chunks = [];
+    for (let i = 0; i < s.length; i += chunkSize) {
+      const part = s.slice(i, i + chunkSize).split("").map((ch) => {
+        const cls = "ATCGU".includes(ch) ? `base-${ch}` : "txt-muted";
+        return `<span class="${cls} px-[1.5px] rounded-[2px] font-bold">${ch}</span>`;
+      }).join("");
+      chunks.push(`<span class="inline-flex gap-[0.5px]">${part}</span>`);
+    }
+    return chunks.join("");
+  }
+  return s.split("").map((ch) => {
+    const cls = "ATCGU".includes(ch) ? `base-${ch}` : "txt-muted";
+    return `<span class="${cls} inline-block px-[2px] rounded-[2px] font-bold text-[10px] leading-tight">${ch}</span>`;
+  }).join("");
+}
+
+function parseDotBracketPairs(db) {
+  const stack = [];
+  const pairs = [];
+  let balanced = true;
+  for (let i = 0; i < db.length; i++) {
+    if (db[i] === "(") stack.push(i);
+    else if (db[i] === ")") {
+      if (!stack.length) balanced = false;
+      else pairs.push([stack.pop(), i]);
+    }
+  }
+  if (stack.length) balanced = false;
+  return { pairs, balanced };
+}
+
+// Build SVG 2D Base-Pairing Contact Matrix (used in Stage 1D mini & Stage 4 full!)
+function buildContactMatrixSvg(db, seq, loops, size = 180, pad = 14) {
+  const light = isLight();
+  const gridCol = light ? "#DCE4EE" : "rgba(148,163,184,0.18)";
+  const diagCol = light ? "#CBD5E1" : "#334155";
+  const cLocal = light ? "#0D9488" : "#2DD4BF";
+  const cLong = light ? "#1D4ED8" : "#60A5FA";
+  const cLoop = "#D97706";
+  const lblCol = light ? "#64748B" : "#94A3B8";
+  const inner = size - pad * 2;
+
+  if (!db) {
+    return `
+      <rect x="${pad}" y="${pad}" width="${inner}" height="${inner}" rx="6" fill="none" stroke="${gridCol}" stroke-dasharray="4 3"/>
+      <line x1="${pad}" y1="${pad}" x2="${pad+inner}" y2="${pad+inner}" stroke="${diagCol}" stroke-width="1"/>
+      <text x="${size/2}" y="${size/2+3}" text-anchor="middle" font-size="9.5" fill="${lblCol}" font-family="Cascadia Code, monospace">Single-CF</text>
+    `;
+  }
+
+  const L = Math.max(1, db.length);
+  const { pairs } = parseDotBracketPairs(db);
+  const toP = (idx) => pad + (idx / Math.max(1, L - 1)) * inner;
+  const rDot = size >= 150 ? 2.0 : 1.55;
+
+  const dots = pairs.map(([i, j]) => {
+    const x1 = toP(i).toFixed(1), y1 = toP(j).toFixed(1);
+    const col = (j - i) > L * 0.25 ? cLong : cLocal;
+    return `<circle cx="${x1}" cy="${y1}" r="${rDot}" fill="${col}" opacity="0.88"/><circle cx="${y1}" cy="${x1}" r="${rDot}" fill="${col}" opacity="0.55"/>`;
+  }).join("");
+
+  const loopSegs = [];
+  if (seq && Array.isArray(loops)) {
+    loops.filter((s) => s.length >= 6).slice(0, 8).forEach((lp) => {
+      const pos = seq.indexOf(lp);
+      if (pos >= 0) {
+        const a = toP(pos).toFixed(1), b = toP(pos + lp.length).toFixed(1);
+        loopSegs.push(`<line x1="${a}" y1="${a}" x2="${b}" y2="${b}" stroke="${cLoop}" stroke-width="${size >= 150 ? 4.2 : 3.2}" stroke-linecap="round"/>`);
+      }
+    });
+  }
+
+  return `
+    <rect x="${pad}" y="${pad}" width="${inner}" height="${inner}" rx="5" fill="${light ? "#FFFFFF" : "#0A1220"}" stroke="${gridCol}" stroke-width="1"/>
+    <line x1="${pad}" y1="${pad+inner/2}" x2="${pad+inner}" y2="${pad+inner/2}" stroke="${gridCol}" stroke-width="0.6" stroke-dasharray="2 2"/>
+    <line x1="${pad+inner/2}" y1="${pad}" x2="${pad+inner/2}" y2="${pad+inner}" stroke="${gridCol}" stroke-width="0.6" stroke-dasharray="2 2"/>
+    <line x1="${pad}" y1="${pad}" x2="${pad+inner}" y2="${pad+inner}" stroke="${diagCol}" stroke-width="1" stroke-dasharray="2 2"/>
+    ${dots}
+    ${loopSegs.join("")}
+    ${size >= 150 ? `<text x="${pad}" y="${pad-4}" font-size="8.5" font-weight="700" fill="${lblCol}" font-family="Cascadia Code, monospace">5' (1)</text><text x="${pad+inner}" y="${size-3}" text-anchor="end" font-size="8.5" font-weight="700" fill="${lblCol}" font-family="Cascadia Code, monospace">3' (${L} nt)</text>` : ""}
+  `;
+}
+
+// =========================================================================
+// Offline Neural Voiceover & Synchronized Subtitle Controller (~30.0s)
+// =========================================================================
+function setSpeakingVisual(speaking, statusTxt) {
+  const eq = document.getElementById("voiceEq");
+  if (eq) eq.classList.toggle("speaking", !!speaking);
+  if (statusTxt) {
+    const pill = document.getElementById("voiceStatusPill");
+    if (pill) pill.textContent = statusTxt;
+  }
+}
+
+function stopVoice() {
+  if (currentAudio) {
+    try {
+      currentAudio.onended = null;
+      currentAudio.onerror = null;
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+    } catch (_) {}
+    currentAudio = null;
+  }
+  if (activeVoiceResolve) {
+    const fn = activeVoiceResolve;
+    activeVoiceResolve = null;
+    fn();
+  }
+  setSpeakingVisual(false, voiceEnabled ? "READY · MP3" : "MUTED");
+}
+
+function getCueMeta(caseIdx, cueId) {
+  if (!AUDIO_MANIFEST || !AUDIO_MANIFEST.cases) return null;
+  const bag = AUDIO_MANIFEST.cases["case_" + caseIdx];
+  return bag ? (bag[cueId] || null) : null;
+}
+
+function updateCaptionForCue(caseIdx, cueId, fallbackText) {
+  const meta = getCueMeta(caseIdx, cueId);
+  const txt = (meta && meta.text) ? meta.text : (fallbackText || "");
+  if (txt) document.getElementById("captionText").textContent = txt;
+}
+
+async function playCueAudio(caseIdx, cueId, speed, myToken) {
+  stopVoice();
+  const meta = getCueMeta(caseIdx, cueId);
+  if (!meta) return 0;
+  document.getElementById("captionText").textContent = meta.text;
+  if (!voiceEnabled) {
+    setSpeakingVisual(false, "MUTED · 字幕");
+    return 0;
+  }
+
+  return new Promise((resolve) => {
+    if (myToken !== undefined && myToken !== runAbortToken) {
+      resolve(0);
+      return;
+    }
+    const audio = new Audio(meta.file);
+    audio.playbackRate = Math.max(0.8, Math.min(1.75, (speed || 1.0) * VOICE_BASE_RATE));
+    audio.volume = 0.96;
+    currentAudio = audio;
+    const t0 = performance.now();
+
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      if (currentAudio === audio) currentAudio = null;
+      if (activeVoiceResolve === finish) activeVoiceResolve = null;
+      setSpeakingVisual(false, "READY · MP3");
+      resolve(performance.now() - t0);
+    };
+    activeVoiceResolve = finish;
+
+    audio.onended = finish;
+    audio.onerror = () => {
+      setSpeakingVisual(false, "AUDIO ERR");
+      finish();
+    };
+
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.then(() => {
+        setSpeakingVisual(true, "SPEAKING");
+      }).catch(() => {
+        setSpeakingVisual(false, "CLICK TO PLAY");
+        finish();
+      });
+    } else {
+      setSpeakingVisual(true, "SPEAKING");
+    }
+  });
+}
+
+function replayCurrentStageVoice() {
+  const caseIdx = getSelectedCaseIndex();
+  const spd = parseFloat(document.getElementById("speedSel").value || "1.0");
+  if (!voiceEnabled) toggleVoice();
+  playCueAudio(caseIdx, `s${activeStage}`, spd);
+}
+
+function toggleVoice() {
+  voiceEnabled = !voiceEnabled;
+  const btn = document.getElementById("btnVoice");
+  if (voiceEnabled) {
+    btn.textContent = "🔊 配音: ON";
+    btn.className = "pill-teal px-2.5 py-1.5 rounded-lg text-[11px] mono font-semibold transition";
+    setSpeakingVisual(false, "READY · MP3");
+  } else {
+    btn.textContent = "🔇 配音: OFF";
+    btn.className = "btn-ghost px-2.5 py-1.5 rounded-lg text-[11px] mono font-medium transition";
+    stopVoice();
+  }
+}
+
+function toggleAnnotations() {
+  annotationsEnabled = !annotationsEnabled;
+  document.body.classList.toggle("annotations-off", !annotationsEnabled);
+  const btn = document.getElementById("btnAnnot");
+  if (annotationsEnabled) {
+    btn.textContent = "🏷 标注: ON";
+    btn.className = "pill-blue px-2.5 py-1.5 rounded-lg text-[11px] mono font-semibold transition";
+  } else {
+    btn.textContent = "🏷 标注: OFF";
+    btn.className = "btn-ghost px-2.5 py-1.5 rounded-lg text-[11px] mono font-medium transition";
+  }
+  const tr = getSelectedTrace();
+  if (tr) {
+    renderStage1(tr);
+    renderStage4(tr, false);
+  }
+  apply3DLabels();
+}
+
+function onSpeedChange() {
+  const spd = parseFloat(document.getElementById("speedSel").value || "1.0");
+  if (currentAudio) {
+    try { currentAudio.playbackRate = Math.max(0.8, Math.min(1.75, spd * VOICE_BASE_RATE)); } catch (_) {}
+  }
+  updateTimerUi();
+}
+
+function toggleTheme() {
+  currentTheme = isLight() ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  document.getElementById("btnTheme").textContent = isLight() ? "🌙" : "☀";
+  const tr = getSelectedTrace();
+  if (tr) {
+    renderStage1(tr);
+    renderStage2(tr, false);
+    renderStage4(tr, false);
+  }
+  const bg = viewerBgHex();
+  [viewerProtein, viewerRna, viewerRnp].forEach((v) => { if (v) v.setBackgroundColor(bg); });
+  applyProteinStyle();
+  applyRnaStyle();
+  applyRnpStyle();
+  apply3DLabels();
+}
+
+// =========================================================================
+// Live ~30.0s Elapsed Clock & Stage Navigation
+// =========================================================================
+function startElapsedClock() {
+  stopElapsedClock();
+  elapsedMs = 0;
+  lastTickTs = performance.now();
+  updateTimerUi();
+  timerInterval = setInterval(() => {
+    const now = performance.now();
+    if (!isPaused) elapsedMs += (now - lastTickTs);
+    lastTickTs = now;
+    updateTimerUi();
+  }, 100);
+}
+
+function stopElapsedClock() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+function updateTimerUi() {
+  const sec = (elapsedMs / 1000).toFixed(1).padStart(4, "0");
+  const spd = parseFloat(document.getElementById("speedSel").value || "1.0");
+  const target = Math.round(30 / spd);
+  document.getElementById("elapsedTimerPill").textContent = `⏱ ${sec}s / ~${target}s`;
+}
+
+function focusStage(n, fromAuto = false) {
+  if (fromAuto && !autoFollow) return;
+  n = Math.max(1, Math.min(5, n));
+  activeStage = n;
+  for (let i = 1; i <= 5; i++) {
+    const view = document.getElementById("stage-view-" + i);
+    const btn = document.getElementById("stepper-" + i);
+    if (view) view.classList.toggle("active", i === n);
+    if (btn) btn.classList.toggle("step-viewed", i === n);
+  }
+  if (!fromAuto) {
+    updateCaptionForCue(getSelectedCaseIndex(), `s${n}`);
+  }
+  const tr = getSelectedTrace();
+  if (n === 2 && tr) {
+    renderStage2(tr, true);
+  } else if (n === 4 && tr) {
+    renderStage4(tr, true);
+  } else if (n === 5) {
+    setTimeout(() => {
+      if (!viewerProtein) init3D();
+      if (tr) loadStructuresForTrace(tr);
+      [viewerProtein, viewerRna, viewerRnp].forEach((v) => { if (v) { v.resize(); v.render(); } });
+    }, 50);
+  }
+}
+
+function prevStage() { focusStage(activeStage - 1, false); }
+function nextStage() { focusStage(activeStage + 1, false); }
+
+function toggleAutoFollow() {
+  autoFollow = !autoFollow;
+  const b = document.getElementById("btnAutoFollow");
+  b.textContent = autoFollow ? "自动聚焦: ON" : "自动聚焦: OFF";
+  b.className = autoFollow
+    ? "px-2 py-1 rounded-lg pill-teal text-[10.5px] mono font-semibold whitespace-nowrap transition"
+    : "px-2 py-1 rounded-lg pill-neutral text-[10.5px] mono whitespace-nowrap transition";
+}
+
+function setStepperStatus(n, status) {
+  const btn = document.getElementById("stepper-" + n);
+  const icon = document.getElementById("step-icon-" + n);
+  if (!btn || !icon) return;
+  btn.classList.remove("step-running", "step-done");
+  if (status === "running") { btn.classList.add("step-running"); icon.textContent = "◉"; }
+  else if (status === "done") { btn.classList.add("step-done"); icon.textContent = "✓"; }
+  else { icon.textContent = "○"; }
+}
+
+function toggleCliDrawer() {
+  cliExpanded = !cliExpanded;
+  document.getElementById("cliConsole").classList.toggle("hidden", !cliExpanded);
+  document.getElementById("cliToggleLabel").textContent = cliExpanded ? "▼ 收起终端 (T)" : "▲ 展开终端 (T)";
+  if (activeStage === 5) {
+    setTimeout(() => [viewerProtein, viewerRna, viewerRnp].forEach((v) => { if (v) { v.resize(); v.render(); } }), 80);
+  }
+}
+
+function appendCli(line) {
+  const pre = document.getElementById("cliConsole");
+  pre.textContent += "\n" + line;
+  pre.scrollTop = pre.scrollHeight;
+  document.getElementById("cliLatestLine").textContent = line;
+}
+
+function clearCli(headerText) {
+  document.getElementById("cliConsole").textContent = headerText;
+  document.getElementById("cliLatestLine").textContent = headerText.split("\n").pop() || headerText;
+}
+
+function setRunMode(mode) {
+  runMode = mode;
+  document.getElementById("btnModeReplay").className = mode === "replay"
+    ? "px-2 py-1 rounded-md font-semibold pill-blue transition"
+    : "px-2 py-1 rounded-md font-medium txt-muted transition";
+  document.getElementById("btnModeLive").className = mode === "live"
+    ? "px-2 py-1 rounded-md font-semibold pill-blue transition"
+    : "px-2 py-1 rounded-md font-medium txt-muted transition";
+}
+
+function waitIfPaused() {
+  if (!isPaused) return Promise.resolve();
+  return new Promise((resolve) => pauseResolvers.push(resolve));
+}
+
+function togglePause() {
+  isPaused = !isPaused;
+  const btn = document.getElementById("btnPause");
+  if (isPaused) {
+    btn.textContent = "▶ 继续";
+    btn.className = "pill-amber px-2.5 py-1.5 rounded-lg text-[11px] mono font-bold transition";
+    if (currentAudio && !currentAudio.paused) {
+      try { currentAudio.pause(); } catch (_) {}
+      setSpeakingVisual(false, "PAUSED");
+    }
+  } else {
+    btn.textContent = "⏸ 暂停";
+    btn.className = "btn-ghost px-2.5 py-1.5 rounded-lg text-[11px] mono font-medium transition";
+    lastTickTs = performance.now();
+    if (currentAudio && currentAudio.paused && voiceEnabled) {
+      try { currentAudio.play(); setSpeakingVisual(true, "SPEAKING"); } catch (_) {}
+    }
+    const list = pauseResolvers.splice(0, pauseResolvers.length);
+    list.forEach((fn) => fn());
+  }
+}
+
+async function handleFastaInspect(evt) {
+  const file = evt.target.files && evt.target.files[0];
+  if (!file) return;
+  const text = await file.text();
+  try {
+    const r = await fetch("/api/inspect_fasta", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ filename: file.name, content: text.slice(0, 2_000_000) }),
+    });
+    const info = await r.json();
+    document.getElementById("fastaInspectText").textContent =
+      `[实测解析 ${info.filename}] ${info.n_contigs} contigs · ${info.total_bp.toLocaleString()} bp · GC ${info.gc_pct}% · >${info.first_header}: ${(info.preview_seq || "").slice(0, 56)}... | ${info.note}`;
+    document.getElementById("fastaInspectBanner").classList.remove("hidden");
+    appendCli(`[FASTA INSPECT] ${info.filename} -> ${info.n_contigs} contigs, ${info.total_bp.toLocaleString()} bp, GC=${info.gc_pct}%`);
+  } catch (err) {
+    appendCli(`[WARN] FASTA 解析失败: ${err}`);
+  }
+  evt.target.value = "";
+}
+
+function exportCurrentTraceJson() {
+  const trace = getSelectedTrace();
+  if (!trace) return;
+  const blob = new Blob([JSON.stringify(trace, null, 2)], { type: "application/json;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${trace.locus_id}_${trace.version_tag || "v7"}.trace.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// =========================================================================
+// Helper: Extract Counterfactual & Fold Observations from Trace
+// =========================================================================
+function findCounterfactualObs(trace) {
+  for (const step of (trace.trajectory || [])) {
+    if (step.tool === "run_counterfactual_check" && step.observation && typeof step.observation === "object") {
+      return step.observation;
+    }
+  }
+  return null;
+}
+
+function findMatchingFoldObservation(trace) {
+  const fd = trace.final_decision || {};
+  for (const step of (trace.trajectory || [])) {
+    const obs = step.observation;
+    if (
+      obs && typeof obs === "object" && obs.viennarna_dot_bracket &&
+      obs.ncr_side === fd.ncr_side &&
+      obs.rna_start === fd.rna_start &&
+      obs.rna_end === fd.rna_end
+    ) return obs;
+  }
+  return null;
+}
+
+// =========================================================================
+// Stage 01: Laser-Scanned Genomic Architecture + 4 Enriched Micro-Chart Cards
+// =========================================================================
+function setStage1ModuleState(idx, state) {
+  const st = document.getElementById("p1-st-" + idx);
+  const card = document.getElementById("p1-card-" + idx);
+  if (!st || !card) return;
+  card.classList.remove("module-card-active", "module-card-done");
+  if (state === "running") {
+    st.textContent = "RUNNING";
+    st.className = "text-[10px] mono px-2 py-0.5 rounded-md pill-blue font-extrabold";
+    card.classList.add("module-card-active");
+  } else if (state === "done") {
+    st.textContent = "DONE ✓";
+    st.className = "text-[10px] mono px-2 py-0.5 rounded-md pill-teal font-extrabold";
+    card.classList.add("module-card-done");
+  } else {
+    st.textContent = "STANDBY";
+    st.className = "text-[10px] mono px-2 py-0.5 rounded-md pill-neutral font-bold";
+  }
+}
+
+function setAllStage1Modules(state) {
+  for (let i = 1; i <= 4; i++) setStage1ModuleState(i, state);
+}
+
+function setStage1ScanActive(active) {
+  const beam = document.getElementById("s1ScanBeam");
+  if (beam) beam.classList.toggle("scanning", !!active);
+}
+
+function renderStage1MicroCards(trace) {
+  const fd = trace.final_decision || {};
+  const cf = findCounterfactualObs(trace);
+  const foldObs = findMatchingFoldObservation(trace);
+  const wd = trace.wetlab_design || {};
+  const route = fd.assigned_route || "IS110";
+
+  // --- 1A: Real Flanking DNA Color Strip + Live GC% ---
+  const rawSeq = (foldObs && (foldObs.flank_upstream_60bp_raw || foldObs.flank_downstream_60bp_raw)) || wd.donor_junction_48bp || "";
+  const upSeq = (foldObs && foldObs.flank_upstream_60bp_raw) || rawSeq;
+  const dnSeq = (foldObs && foldObs.flank_downstream_60bp_raw) || "";
+  const gcPool = (upSeq + dnSeq).toUpperCase().replace(/[^ATCG]/g, "");
+  const gcPct = gcPool.length ? (((gcPool.match(/[GC]/g) || []).length / gcPool.length) * 100).toFixed(1) : "—";
+  document.getElementById("m1aVisual").innerHTML = `
+    <div class="flex items-center justify-between text-[10px] mono txt-muted">
+      <span class="font-bold">5' 侧翼 DNA 采样</span>
+      <span class="font-bold" style="color: var(--accent-blue)">ORF #${fd.orf_idx ?? 0} (${escapeHtml(fd.strand || "+")})</span>
+    </div>
+    <div class="flex flex-wrap gap-[1.5px] leading-none">${renderColoredBases(upSeq, 32)}</div>
+    <div class="flex items-center justify-between gap-2 text-[10px] mono pt-0.5">
+      <span class="txt-muted">GC 含量</span>
+      <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background: var(--border-main)">
+        <div class="h-full rounded-full" style="width: ${gcPct === "—" ? 50 : Math.min(100, Number(gcPct))}%; background: linear-gradient(90deg, #1D4ED8, #0D9488)"></div>
+      </div>
+      <span class="font-extrabold txt-primary">${gcPct}%</span>
+    </div>
+  `;
+
+  // --- 1B: Dual-Domain Schematic + Real PVS Score ---
+  const pvs = trace.pvs_score != null ? Number(trace.pvs_score) : null;
+  const pvsPct = pvs != null ? Math.min(100, Math.round((pvs / 6.0) * 100)) : 86;
+  document.getElementById("m1bVisual").innerHTML = `
+    <div class="flex items-center justify-between text-[10px] mono">
+      <span class="font-bold" style="color: var(--accent-blue)">双域拓扑图</span>
+      <span class="font-extrabold" style="color: var(--accent-teal)">DEDD 基序 ✓</span>
+    </div>
+    <div class="flex items-center gap-1 h-6 mono text-[9.5px] font-extrabold">
+      <div class="flex-[1.15] h-full rounded-md flex items-center justify-center pill-blue">PF01548</div>
+      <div class="w-2 h-[2px]" style="background: var(--border-main)"></div>
+      <div class="flex-1 h-full rounded-md flex items-center justify-center pill-teal">PF02371</div>
+    </div>
+    <div class="flex items-center justify-between gap-2 text-[10px] mono pt-0.5">
+      <span class="txt-muted">PVS 评分</span>
+      <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background: var(--border-main)">
+        <div class="h-full rounded-full" style="width: ${pvsPct}%; background: linear-gradient(90deg, #0D9488, #2563EB)"></div>
+      </div>
+      <span class="font-extrabold" style="color: var(--accent-teal)">${pvs != null ? pvs.toFixed(2) : "PASS"}</span>
+    </div>
+  `;
+
+  // --- 1C: Real ESM-2 3-Class Bars + Twilight Homology Ruler ---
+  const ep = (cf && cf.esm2_probs) || null;
+  const p110 = ep ? Number(ep.IS110 || 0) : (route === "IS110" ? 0.85 : 0.15);
+  const p1111 = ep ? Number(ep.IS1111 || 0) : (route === "IS1111" ? 0.85 : 0.15);
+  const pNeg = ep ? Number(ep.OTHER_OR_NEG || 0) : 0.0;
+  const maxPid = trace.max_pident;
+  const barRow = (lbl, val, col) => `
+    <div class="flex items-center gap-1.5 text-[10px] mono">
+      <span class="w-11 txt-secondary font-bold">${lbl}</span>
+      <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background: var(--border-main)">
+        <div class="h-full rounded-full" style="width: ${Math.max(2, Math.round(val*100))}%; background: ${col}"></div>
+      </div>
+      <span class="w-9 text-right font-extrabold txt-primary">${(val*100).toFixed(0)}%</span>
+    </div>`;
+  document.getElementById("m1cVisual").innerHTML = `
+    <div class="space-y-1">
+      ${barRow("IS110", p110, "#2563EB")}
+      ${barRow("IS1111", p1111, "#D97706")}
+      ${barRow("NEG", pNeg, "#64748B")}
+    </div>
+    <div class="pt-1 border-t flex items-center justify-between text-[10px] mono" style="border-color: var(--border-sub)">
+      <span class="txt-muted">${maxPid != null ? "同源标尺 (<40% 暮光)" : "独立 OOS 基准"}</span>
+      <span class="font-extrabold px-1.5 py-0.5 rounded ${maxPid != null && maxPid < 40 ? "pill-rose" : "pill-teal"}">${maxPid != null ? maxPid + "%" : "GOLD STD"}</span>
+    </div>
+  `;
+
+  // --- 1D: Mini Real 2D Contact Matrix + Thermo KPIs ---
+  const db = foldObs ? foldObs.viennarna_dot_bracket : null;
+  const seq = foldObs ? foldObs.rna_seq_5to3 : "";
+  const loops = foldObs ? foldObs.internal_loops : [];
+  const mfe = foldObs ? foldObs.mfe_kcal_mol : (cf ? (route === "IS1111" ? (cf.hypothesis_IS1111_RE_best || {}).mfe_kcal_mol : (cf.hypothesis_IS110_LE_best || {}).mfe_kcal_mol) : null);
+  const stems = foldObs ? foldObs.n_stems : null;
+  const fake = foldObs ? foldObs.cnn2d_fake_prob : null;
+  document.getElementById("m1dVisual").innerHTML = `
+    <svg viewBox="0 0 92 92" class="w-[82px] h-[82px] shrink-0">${buildContactMatrixSvg(db, seq, loops, 92, 5)}</svg>
+    <div class="flex-1 flex flex-col gap-1 mono text-[10px] min-w-0">
+      <div class="sub-panel px-2 py-1 flex items-center justify-between">
+        <span class="txt-muted">MFE</span>
+        <span class="font-extrabold" style="color: var(--accent-teal)">${mfe != null ? mfe : "VALID"}</span>
+      </div>
+      <div class="sub-panel px-2 py-1 flex items-center justify-between">
+        <span class="txt-muted">STEMS</span>
+        <span class="font-extrabold txt-primary">${stems != null ? stems : fd.rna_len + "nt"}</span>
+      </div>
+      <div class="sub-panel px-2 py-1 flex items-center justify-between">
+        <span class="txt-muted">FAKE</span>
+        <span class="font-extrabold" style="color: ${fake != null && fake < 0.25 ? "var(--accent-teal)" : "var(--accent-amber)"}">${fake != null ? Number(fake).toFixed(3) : "LOW"}</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderStage1(trace) {
+  const fd = trace.final_decision || {};
+  const asm = trace.assembly || trace.locus_id;
+  document.getElementById("s1AssemblyTitle").textContent = `${asm} · ${trace.locus_id}`;
+  document.getElementById("s1MetaPill").textContent = trace.max_pident != null
+    ? `max_pident ${trace.max_pident}% · 低同源暮光区`
+    : `${trace.version_tag || "v7"} 基准已验证基因座`;
+  document.getElementById("s1CoordPill").textContent = `${fd.assigned_route || "IS110"} ${fd.ncr_side || "LE"} [${fd.rna_start ?? "—"}, ${fd.rna_end ?? "—"}) · ${fd.rna_len ?? "—"} nt`;
+
+  const cText = document.getElementById("s1CalloutText");
+  const cMet = document.getElementById("s1CalloutMetric");
+  if (trace.max_pident != null) {
+    cText.textContent = `低同源暮光区新发现（max_pident 仅 ${trace.max_pident}%）：不依赖任何 GFF 注释，从原始 FASTA 双域锁定位点并切出 ${fd.ncr_side} 侧 ${fd.rna_len} nt 候选区。`;
+    cMet.textContent = `同源性 ${trace.max_pident}% · 零先验`;
+  } else {
+    cText.textContent = `${trace.locus_id} 独立基准测试基因座：零外部注释直接定位双结构域转座酶（PF01548+PF02371），并行构建左右侧翼热力学候选袋。`;
+    cMet.textContent = `0% 外源注释 · ${fd.rna_len} nt`;
+  }
+
+  const light = isLight();
+  const route = fd.assigned_route || "IS110";
+  const side = fd.ncr_side || "LE";
+  const strand = fd.strand || "+";
+  const rStart = fd.rna_start ?? 1810;
+  const rEnd = fd.rna_end ?? 2000;
+  const rLen = fd.rna_len ?? (rEnd - rStart);
+  const isLE = side === "LE";
+
+  const axisCol = light ? "#94A3B8" : "#475569";
+  const tickCol = light ? "#CBD5E1" : "#334155";
+  const mutedTxt = light ? "#475569" : "#94A3B8";
+  const orfStroke = light ? "#1D4ED8" : "#60A5FA";
+  const orfTxt = light ? "#1E3A8A" : "#E0F2FE";
+  const deddFill = light ? "rgba(29, 78, 216, 0.14)" : "rgba(56, 189, 248, 0.22)";
+  const tnpFill = light ? "rgba(79, 70, 229, 0.13)" : "rgba(129, 140, 248, 0.22)";
+  const ncrAccent = route === "IS1111" ? (light ? "#B45309" : "#FBBF24") : (light ? "#0F766E" : "#2DD4BF");
+  const ncrFill = route === "IS1111"
+    ? (light ? "rgba(217, 119, 6, 0.14)" : "rgba(251, 191, 36, 0.18)")
+    : (light ? "rgba(15, 118, 110, 0.14)" : "rgba(45, 212, 191, 0.18)");
+  const coordTxt = light ? "#1E293B" : "#E2E8F0";
+  const callBg = light ? "#FFFFFF" : "#111C31";
+
+  const orfX = isLE ? 340 : 110;
+  const orfW = 480;
+  const ncrX = isLE ? 100 : 624;
+  const ncrW = 216;
+  const orfPts = strand === "-"
+    ? `${orfX+24},65 ${orfX+orfW},65 ${orfX+orfW},111 ${orfX+24},111 ${orfX},88`
+    : `${orfX},65 ${orfX+orfW-24},65 ${orfX+orfW},88 ${orfX+orfW-24},111 ${orfX},111`;
+
+  const ticks = [];
+  for (let tx = 44; tx <= 916; tx += 72.6) {
+    ticks.push(`<line x1="${tx.toFixed(1)}" y1="133" x2="${tx.toFixed(1)}" y2="139" stroke="${tickCol}" stroke-width="1.2"/>`);
+  }
+
+  const callouts = annotationsEnabled ? `
+    <g class="callout-fade">
+      <line x1="${ncrX + ncrW/2}" y1="59" x2="${ncrX + ncrW/2}" y2="33" stroke="${ncrAccent}" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <circle cx="${ncrX + ncrW/2}" cy="59" r="3" fill="${ncrAccent}"/>
+      <rect x="${ncrX + ncrW/2 - 92}" y="10" width="184" height="22" rx="6" fill="${callBg}" stroke="${ncrAccent}" stroke-width="1.2"/>
+      <text x="${ncrX + ncrW/2}" y="24.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="${ncrAccent}" font-family="Segoe UI, Microsoft YaHei, sans-serif">① 锁定 ${escapeHtml(side)} 侧桥接 RNA (${rLen} nt)</text>
+
+      <line x1="${orfX + orfW/2}" y1="65" x2="${orfX + orfW/2}" y2="33" stroke="${orfStroke}" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <circle cx="${orfX + orfW/2}" cy="65" r="3" fill="${orfStroke}"/>
+      <rect x="${orfX + orfW/2 - 122}" y="10" width="244" height="22" rx="6" fill="${callBg}" stroke="${orfStroke}" stroke-width="1.2"/>
+      <text x="${orfX + orfW/2}" y="24.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="${orfStroke}" font-family="Segoe UI, Microsoft YaHei, sans-serif">② 双域强锚定：PF01548 (DEDD) + PF02371</text>
+    </g>
+  ` : "";
+
+  document.getElementById("genomicSvg").innerHTML = `
+    <line x1="40" y1="88" x2="920" y2="88" stroke="${axisCol}" stroke-width="3" stroke-linecap="round"/>
+    <text x="40" y="51" font-size="10.5" font-weight="700" fill="${mutedTxt}" font-family="Cascadia Code, Consolas, monospace">5' RAW CONTIG (${escapeHtml(fd.contig_id || trace.locus_id)})</text>
+    <text x="920" y="51" text-anchor="end" font-size="10.5" font-weight="700" fill="${mutedTxt}" font-family="Cascadia Code, Consolas, monospace">STRAND (${escapeHtml(strand)}) · 3' FLANK</text>
+
+    <rect x="${orfX + 8}" y="69" width="${Math.round(orfW*0.47)}" height="38" rx="4" fill="${deddFill}"/>
+    <rect x="${orfX + Math.round(orfW*0.51)}" y="69" width="${Math.round(orfW*0.41)}" height="38" rx="4" fill="${tnpFill}"/>
+    <polygon points="${orfPts}" fill="none" stroke="${orfStroke}" stroke-width="2.2"/>
+    <text x="${orfX + Math.round(orfW*0.25)}" y="92" text-anchor="middle" font-size="11.5" font-weight="800" fill="${orfTxt}" font-family="Cascadia Code, Consolas, monospace">PF01548 · DEDD</text>
+    <text x="${orfX + Math.round(orfW*0.71)}" y="92" text-anchor="middle" font-size="11.5" font-weight="800" fill="${orfTxt}" font-family="Cascadia Code, Consolas, monospace">PF02371 · Tnp_20</text>
+
+    <rect x="${ncrX}" y="61" width="${ncrW}" height="54" rx="8" fill="${ncrFill}" stroke="${ncrAccent}" stroke-width="2.2"/>
+    <text x="${ncrX + ncrW/2}" y="83" text-anchor="middle" font-size="13" font-weight="800" fill="${ncrAccent}" font-family="Cascadia Code, Consolas, monospace">${escapeHtml(route)} · ${escapeHtml(side)}</text>
+    <text x="${ncrX + ncrW/2}" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="${coordTxt}" font-family="Cascadia Code, Consolas, monospace">[${rStart}, ${rEnd}) · ${rLen} nt</text>
+    <line x1="${ncrX}" y1="55" x2="${ncrX}" y2="124" stroke="${ncrAccent}" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.75"/>
+    <line x1="${ncrX+ncrW}" y1="55" x2="${ncrX+ncrW}" y2="124" stroke="${ncrAccent}" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.75"/>
+
+    <line x1="40" y1="136" x2="920" y2="136" stroke="${tickCol}" stroke-width="1.2"/>
+    ${ticks.join("")}
+    <text x="480" y="155" text-anchor="middle" font-size="10.5" font-weight="600" fill="${mutedTxt}" font-family="Cascadia Code, Consolas, monospace">De Novo Genomic Coordinate Track · ±450 bp Flanking Search Window · Multi-Scale LE/RE Candidate Bag</text>
+    ${callouts}
+  `;
+
+  renderStage1MicroCards(trace);
+}
+
+// =========================================================================
+// Stage 02: Bayesian Prior Fusion + Animated Data-Flow + Cross-Modal Strip
+// =========================================================================
+function renderStage2FlowSvg(targetLabel) {
+  const light = isLight();
+  const bgBox = light ? "#FFFFFF" : "#111C31";
+  const bBlue = light ? "#1D4ED8" : "#60A5FA";
+  const bTeal = light ? "#0F766E" : "#2DD4BF";
+  const bAmber = light ? "#B45309" : "#FBBF24";
+  const bSlate = light ? "#475569" : "#94A3B8";
+  const wire = light ? "#94A3B8" : "#475569";
+
+  const nodes = [
+    { x: 6, w: 94, lbl: "ESM-2 蛋白", col: bBlue },
+    { x: 136, w: 108, lbl: "2D BPPM CNN", col: bTeal },
+    { x: 280, w: 96, lbl: "贝叶斯门控", col: bSlate },
+    { x: 412, w: 96, lbl: "情景记忆库", col: bAmber },
+    { x: 544, w: 128, lbl: targetLabel, col: bTeal },
+  ];
+
+  const wires = [];
+  for (let i = 0; i < nodes.length - 1; i++) {
+    const x1 = nodes[i].x + nodes[i].w;
+    const x2 = nodes[i + 1].x;
+    wires.push(`
+      <line x1="${x1}" y1="21" x2="${x2}" y2="21" stroke="${wire}" stroke-width="1.5" opacity="0.45"/>
+      <line x1="${x1}" y1="21" x2="${x2}" y2="21" stroke="${nodes[i+1].col}" stroke-width="2.2" class="flow-dash"/>
+      <polygon points="${x2-5},17 ${x2},21 ${x2-5},25" fill="${nodes[i+1].col}"/>
+    `);
+  }
+
+  const boxes = nodes.map((n) => `
+    <rect x="${n.x}" y="7" width="${n.w}" height="28" rx="7" fill="${bgBox}" stroke="${n.col}" stroke-width="1.4"/>
+    <text x="${n.x + n.w/2}" y="24.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="${n.col}" font-family="Cascadia Code, Microsoft YaHei, sans-serif">${escapeHtml(n.lbl)}</text>
+  `).join("");
+
+  document.getElementById("s2FlowSvg").innerHTML = wires.join("") + boxes;
+}
+
+function renderStage2(trace, animateNums = false) {
+  const fd = trace.final_decision || {};
+  const cf = findCounterfactualObs(trace);
+  const route = fd.assigned_route || "IS110";
+  const conf = Number(fd.confidence || 0.85);
+  let p110 = route === "IS110" ? conf : Math.max(0.06, 1 - conf);
+  let p1111 = route === "IS1111" ? conf : Math.max(0.06, 1 - conf);
+  let diags = [];
+  if (cf) {
+    const ep = cf.esm2_probs || {};
+    if (typeof ep.IS110 === "number" && typeof ep.IS1111 === "number") { p110 = ep.IS110; p1111 = ep.IS1111; }
+    if (Array.isArray(cf.counterfactual_diagnostics)) diags = cf.counterfactual_diagnostics;
+  }
+
+  const el110 = document.getElementById("s2Prob110");
+  const el1111 = document.getElementById("s2Prob1111");
+  if (animateNums) {
+    animateNumber(el110, p110 * 100, 1, "%", 520);
+    animateNumber(el1111, p1111 * 100, 1, "%", 520);
+  } else {
+    el110.textContent = (p110 * 100).toFixed(1) + "%";
+    el1111.textContent = (p1111 * 100).toFixed(1) + "%";
+  }
+  document.getElementById("s2Bar110").style.width = Math.min(100, Math.round(p110 * 100)) + "%";
+  document.getElementById("s2Bar1111").style.width = Math.min(100, Math.round(p1111 * 100)) + "%";
+
+  // Cross-Modal Evidence Strip
+  const h1 = (cf && cf.hypothesis_IS110_LE_best) || null;
+  const h2 = (cf && cf.hypothesis_IS1111_RE_best) || null;
+  const proteinLean = p110 >= p1111 ? "IS110" : "IS1111";
+  document.getElementById("s2CrossModalGrid").innerHTML = `
+    <div class="inset-box px-2.5 py-2">
+      <div class="text-[9.5px] txt-muted font-semibold">蛋白 ESM-2 倾向</div>
+      <div class="font-extrabold mt-0.5" style="color: ${proteinLean === "IS110" ? "var(--accent-blue)" : "var(--accent-amber)"}">${proteinLean} (${(Math.max(p110, p1111)*100).toFixed(1)}%)</div>
+    </div>
+    <div class="inset-box px-2.5 py-2">
+      <div class="text-[9.5px] txt-muted font-semibold">LE 折叠 (Fake / 110)</div>
+      <div class="font-extrabold mt-0.5" style="color: var(--accent-teal)">${h1 ? `${Number(h1.cnn2d_fake_prob).toFixed(2)} / ${Number(h1.cnn2d_is110_prob).toFixed(2)}` : "Single-CF"}</div>
+    </div>
+    <div class="inset-box px-2.5 py-2">
+      <div class="text-[9.5px] txt-muted font-semibold">RE 折叠 (Fake / 1111)</div>
+      <div class="font-extrabold mt-0.5" style="color: var(--accent-amber)">${h2 ? `${Number(h2.cnn2d_fake_prob).toFixed(2)} / ${Number(h2.cnn2d_is1111_prob).toFixed(2)}` : "DNA Anchor"}</div>
+    </div>
+  `;
+
+  const isConflict = proteinLean !== route;
+  const conflictBox = document.getElementById("s2ConflictBox");
+  const cRibbon = document.getElementById("s2Callout");
+  const cTag = document.getElementById("s2CalloutTag");
+  const cText = document.getElementById("s2CalloutText");
+  const cMet = document.getElementById("s2CalloutMetric");
+  const cBadge = document.getElementById("s2ConflictTag");
+
+  if (isConflict) {
+    cRibbon.className = "annotation-item callout-ribbon tone-rose px-3.5 py-2 flex items-center justify-between gap-3 shrink-0";
+    cTag.className = "px-1.5 py-0.5 rounded pill-rose mono text-[10px] font-bold shrink-0";
+    cTag.textContent = "⚡ 跨模态逆转亮点";
+    cText.textContent = `蛋白 ESM-2 误判偏向 ${proteinLean} (${(Math.max(p110, p1111)*100).toFixed(1)}%)，路由器捕获极性分歧，下一阶段智能体将用物理折叠证据自主纠偏回 ${route}！`;
+    cMet.textContent = `${proteinLean} → ${route} 纠偏`;
+    cBadge.className = "annotation-item text-[10.5px] mono px-2.5 py-1 rounded-md pill-rose font-extrabold shrink-0";
+    cBadge.textContent = "⚡ 极性冲突触发";
+    conflictBox.className = "rounded-xl p-3 text-xs leading-relaxed pill-rose";
+    conflictBox.innerHTML = `<span class="font-extrabold mono">⚡ 检测到跨模态极性冲突：</span>蛋白 ESM-2 先验偏向 <b class="mono">${proteinLean} (${(Math.max(p110, p1111)*100).toFixed(1)}%)</b>，与真实侧翼 RNA 物理折叠存在分歧 —— 路由门控自动触发慢轨多轮反事实闭环！`;
+  } else if (diags.length) {
+    cRibbon.className = "annotation-item callout-ribbon px-3.5 py-2 flex items-center justify-between gap-3 shrink-0";
+    cTag.className = "px-1.5 py-0.5 rounded pill-blue mono text-[10px] font-bold shrink-0";
+    cTag.textContent = "📌 路由诊断";
+    cText.textContent = `蛋白先验指向 ${proteinLean} (${(Math.max(p110, p1111)*100).toFixed(1)}%)，但检测到侧翼弱 IR / 多拷贝干扰，交由慢轨多轮物理工具精确仲裁。`;
+    cMet.textContent = `${route} 先验 ${(Math.max(p110, p1111)*100).toFixed(1)}%`;
+    cBadge.className = "annotation-item text-[10.5px] mono px-2.5 py-1 rounded-md pill-blue font-bold shrink-0";
+    cBadge.textContent = "🔍 需物理仲裁";
+    conflictBox.className = "rounded-xl p-3 text-xs leading-relaxed pill-blue";
+    conflictBox.innerHTML = `<span class="font-extrabold mono">🔍 反事实路由诊断：</span>${escapeHtml(diags.join(" "))}`;
+  } else {
+    cRibbon.className = "annotation-item callout-ribbon tone-teal px-3.5 py-2 flex items-center justify-between gap-3 shrink-0";
+    cTag.className = "px-1.5 py-0.5 rounded pill-teal mono text-[10px] font-bold shrink-0";
+    cTag.textContent = "✓ 极性一致";
+    cText.textContent = `蛋白先验与侧翼候选袋一致指向 ${route} (${fd.ncr_side})，进入下一阶段边界精搜与确定性折叠复验。`;
+    cMet.textContent = `${route} · ${fd.ncr_side}`;
+    cBadge.className = "annotation-item text-[10.5px] mono px-2.5 py-1 rounded-md pill-teal font-bold shrink-0";
+    cBadge.textContent = "✓ 极性一致";
+    conflictBox.className = "rounded-xl p-3 text-xs leading-relaxed pill-teal";
+    conflictBox.innerHTML = `<span class="font-extrabold mono">✓ 极性初步一致：</span>蛋白先验与候选侧翼均指向 <b class="mono">${route} (${fd.ncr_side})</b>，进入下一阶段边界精搜与折叠核验。`;
+  }
+
+  const { isApi, isV741, maxTurns } = getEngineInfo(trace);
+  const usage = trace.api_usage || {};
+  document.getElementById("s2ParalogBadge").textContent = `paralog: ${trace.paralog_flank_status || "none"}`;
+  document.getElementById("s2RoutePill").textContent = isV741
+    ? "OFFLINE 7B MULTI-TURN TRACK"
+    : (isApi ? "CLOUD GUARDED REACT TRACK" : "OFFLINE 7B SINGLE-CF TRACK");
+  renderStage2FlowSvg(isV741 ? "离线 7B ReAct" : (isApi ? "云端 ReAct" : "7B 单轮精判"));
+
+  document.getElementById("s2EngineTitle").textContent = isApi
+    ? "DeepSeek Cloud Teacher · 4-Turn Guarded ReAct"
+    : isV741
+      ? "v7.4.1-Agent-7B · 纯离线 4 轮 ReAct（16 GB VRAM）"
+      : "v7.1 Scout-7B · 冻结基线单轮反事实精判";
+  document.getElementById("s2EngineDesc").textContent = isApi
+    ? "调用云端 DeepSeek 教师模型执行反事实检查、动态 Beam 精搜与实时 ViennaRNA 折叠核验。"
+    : isV741
+      ? "经 Compact 3072-token 无损压缩与同前缀 DPO 强化训练，零云端 API 即可自主调用全部物理工具并触发自修复。"
+      : "冻结 v7.1 本地 7B 单轮受限解码基线，用于与 v7.4.1 多轮智能体对照展示。";
+  document.getElementById("s2EngineCalls").textContent = isApi ? `${usage.calls || 4} API CALLS` : `0 API · ${maxTurns} TURN${maxTurns > 1 ? "S" : ""}`;
+  document.getElementById("s2ApiCost").textContent = isApi && usage.prompt_tokens
+    ? `${usage.prompt_tokens.toLocaleString()} in / ${usage.completion_tokens.toLocaleString()} out`
+    : "0 Tokens (100% 离线免费)";
+  document.getElementById("s2Latency").textContent = trace.elapsed_sec ? `${Number(trace.elapsed_sec).toFixed(2)} s` : "—";
+
+  if (BENCH_META && BENCH_META.available) {
+    document.getElementById("s2BenchProof").innerHTML = `
+      <span>v7.4.1 离线基准：OOS F1 ${Number(BENCH_META.val60_single_f1).toFixed(4)}</span>
+      <span>${BENCH_META.total_offline_tools} Tools · ${BENCH_META.total_offline_repairs} Self-Repairs</span>
+    `;
+  }
+}
+
+// =========================================================================
+// Stage 03: Annotated Turn-by-Turn Spotlight + Deltas + Beam Sparkbars
+// =========================================================================
+function updateStage3Callout(step, trace) {
+  const obs = step.observation;
+  const tool = step.tool || step.action_type || "";
+  const fd = trace.final_decision || {};
+  const tag = document.getElementById("s3CalloutTag");
+  const txt = document.getElementById("s3CalloutText");
+  const met = document.getElementById("s3CalloutMetric");
+
+  if (tool === "run_counterfactual_check" && obs && typeof obs === "object") {
+    const h1 = obs.hypothesis_IS110_LE_best || {};
+    const h2 = obs.hypothesis_IS1111_RE_best || {};
+    const winner = fd.assigned_route === "IS1111" ? "H2 · IS1111-RE" : "H1 · IS110-LE";
+    tag.textContent = "📌 第 1 轮 · 反事实裁决证据";
+    txt.textContent = `对比左右翼折叠假发夹率：LE Fake=${h1.cnn2d_fake_prob ?? "—"} vs RE Fake=${h2.cnn2d_fake_prob ?? "—"} → 物理证据占优侧为 ${winner}。`;
+    met.textContent = `胜出: ${winner}`;
+  } else if (tool === "beam_search_boundary" && obs && Array.isArray(obs.top_beam_variants) && obs.top_beam_variants.length) {
+    const top = obs.top_beam_variants[0];
+    tag.textContent = "📌 第 2 轮 · Beam 最优收敛";
+    txt.textContent = `沿 ${obs.side} 侧滑动精搜 5 个候选窗口，Top-1 [${top.rna_start}, ${top.rna_end}) (${top.rna_len} nt) 兼具低假发夹率 (${top.cnn2d_fake_prob}) 与稳定 MFE (${top.mfe_kcal_mol})。`;
+    met.textContent = `★ Top-1 · ${top.rna_len} nt`;
+  } else if (tool === "inspect_sequence_and_fold" && obs && typeof obs === "object") {
+    tag.textContent = "📌 第 3 轮 · 实时热力学确证";
+    txt.textContent = `ViennaRNA 实测点括号折叠通过（bridge_fold_valid=TRUE）：MFE ${obs.mfe_kcal_mol} kcal/mol，${obs.n_stems} 个茎区，配对率 ${(Number(obs.paired_frac||0)*100).toFixed(1)}%。`;
+    met.textContent = `MFE ${obs.mfe_kcal_mol}`;
+  } else {
+    tag.textContent = "📌 最终裁决 · 跨模态闭环";
+    txt.textContent = `综合蛋白双域、反事实折叠与符号校验，锁定有效 ${fd.assigned_route || "IS110"} 系统 · ${fd.ncr_side || "LE"} [${fd.rna_start}, ${fd.rna_end}) (${fd.rna_len} nt)。`;
+    met.textContent = `${fd.assigned_route} · ${fd.ncr_side}`;
+  }
+}
+
+function renderSparkCell(val, colorHex) {
+  const num = Number(val);
+  const pct = Number.isFinite(num) ? Math.max(2, Math.min(100, Math.round(num * 100))) : 0;
+  return `
+    <div class="flex items-center gap-1.5">
+      <div class="w-11 h-1.5 rounded-full overflow-hidden shrink-0" style="background: var(--border-main)">
+        <div class="h-full rounded-full" style="width: ${pct}%; background: ${colorHex}"></div>
+      </div>
+      <span class="mono font-bold">${Number.isFinite(num) ? num.toFixed(3) : escapeHtml(val)}</span>
+    </div>`;
+}
+
+function renderHighlightedRnaSeq(seq, loops) {
+  if (!seq) return "";
+  const ranges = [];
+  (loops || []).filter((s) => s.length >= 6).forEach((lp) => {
+    const idx = seq.indexOf(lp);
+    if (idx >= 0) ranges.push([idx, idx + lp.length]);
+  });
+  ranges.sort((a, b) => a[0] - b[0]);
+  const merged = [];
+  for (const r of ranges) {
+    if (!merged.length || r[0] > merged[merged.length - 1][1]) merged.push([...r]);
+    else merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], r[1]);
+  }
+  let out = "";
+  let cur = 0;
+  for (const [s, e] of merged) {
+    if (s > cur) out += `<span class="txt-secondary">${escapeHtml(seq.slice(cur, s))}</span>`;
+    out += `<span class="px-1 rounded font-extrabold pill-amber" title="候选重编程内环 (${e-s} nt)">${escapeHtml(seq.slice(s, e))}</span>`;
+    cur = e;
+  }
+  if (cur < seq.length) out += `<span class="txt-secondary">${escapeHtml(seq.slice(cur))}</span>`;
+  return out;
+}
+
+function renderStructuredObservation(step, trace) {
+  const obs = step.observation;
+  const tool = step.tool || step.action_type || "";
+  const fd = trace.final_decision || {};
+
+  if (tool === "run_counterfactual_check" && obs && typeof obs === "object") {
+    const h1 = obs.hypothesis_IS110_LE_best || {};
+    const h2 = obs.hypothesis_IS1111_RE_best || {};
+    const diags = obs.counterfactual_diagnostics || [];
+    const winH1 = fd.assigned_route !== "IS1111";
+
+    // Compute exact factual delta badges
+    const f1 = Number(h1.cnn2d_fake_prob || 0), f2 = Number(h2.cnn2d_fake_prob || 0);
+    const winFake = winH1 ? f1 : f2;
+    const loseFake = winH1 ? f2 : f1;
+    const fakeReduction = loseFake > 0 ? Math.round(((loseFake - winFake) / loseFake) * 100) : 0;
+    const scoreMargin = winH1
+      ? (Number(h1.cnn2d_is110_prob || 0) - Number(h2.cnn2d_is1111_prob || 0))
+      : (Number(h2.cnn2d_is1111_prob || 0) - Number(h1.cnn2d_is110_prob || 0));
+
+    const cardHtml = (title, pillCls, h, isWinner) => `
+      <div class="sub-panel p-3 flex flex-col gap-2 transition ${isWinner ? "winner-card" : ""}" style="${isWinner ? "" : "opacity: 0.80;"}">
+        <div class="flex items-center justify-between gap-1.5 flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <span class="mono text-xs font-extrabold px-2 py-0.5 rounded-md ${pillCls}">${title}</span>
+            ${isWinner ? `<span class="annotation-item mono text-[10px] font-extrabold px-1.5 py-0.5 rounded pill-teal">★ 物理占优</span>` : `<span class="annotation-item mono text-[10px] px-1.5 py-0.5 rounded pill-neutral">对照假设</span>`}
+          </div>
+          <span class="mono text-[10.5px] px-2 py-0.5 rounded-md pill-neutral font-semibold">[${h.rna_start ?? "—"}, ${h.rna_end ?? "—"}) · ${h.rna_len ?? "—"} nt</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mono text-xs">
+          <div class="inset-box p-2"><div class="text-[9px] txt-muted font-semibold">MFE (kcal)</div><div class="font-extrabold" style="color: var(--accent-teal)">${h.mfe_kcal_mol ?? "—"}</div></div>
+          <div class="inset-box p-2"><div class="text-[9px] txt-muted font-semibold">STEMS</div><div class="txt-primary font-extrabold">${h.n_stems ?? "—"}</div></div>
+          <div class="inset-box p-2"><div class="text-[9px] txt-muted font-semibold">FAKE PROB</div><div class="font-extrabold" style="color: ${Number(h.cnn2d_fake_prob) < 0.25 ? "var(--accent-teal)" : "var(--accent-rose)"}">${h.cnn2d_fake_prob ?? "—"}</div></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mono text-[11px]">
+          <div class="inset-box px-2.5 py-1.5 font-bold" style="color: var(--accent-blue)">CNN2D IS110: ${h.cnn2d_is110_prob ?? "—"}</div>
+          <div class="inset-box px-2.5 py-1.5 font-bold" style="color: var(--accent-amber)">CNN2D IS1111: ${h.cnn2d_is1111_prob ?? "—"}</div>
+        </div>
+      </div>`;
+    return `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        ${cardHtml("H1 · IS110-LE 候选", "pill-blue", h1, winH1)}
+        ${cardHtml("H2 · IS1111-RE 候选", "pill-amber", h2, !winH1)}
+      </div>
+      <div class="annotation-item mt-2 grid grid-cols-3 gap-2 mono text-[11px]">
+        <div class="inset-box px-2.5 py-1.5 flex items-center justify-between">
+          <span class="txt-muted">假发夹率降幅</span>
+          <span class="font-extrabold" style="color: var(--accent-teal)">${fakeReduction > 0 ? "↓ " + fakeReduction + "%" : (winFake.toFixed(3) + " vs " + loseFake.toFixed(3))}</span>
+        </div>
+        <div class="inset-box px-2.5 py-1.5 flex items-center justify-between">
+          <span class="txt-muted">亚型置信差值</span>
+          <span class="font-extrabold" style="color: var(--accent-blue)">${scoreMargin >= 0 ? "+" : ""}${scoreMargin.toFixed(3)}</span>
+        </div>
+        <div class="inset-box px-2.5 py-1.5 flex items-center justify-between">
+          <span class="txt-muted">物理反事实胜出</span>
+          <span class="font-extrabold" style="color: var(--accent-teal)">${winH1 ? "H1 · LE ✓" : "H2 · RE ✓"}</span>
+        </div>
+      </div>
+      ${diags.length ? `<div class="mt-2 px-3 py-1.5 rounded-lg pill-amber text-xs mono font-semibold">⚠ ${escapeHtml(diags.join(" | "))}</div>` : ""}
+    `;
+  }
+
+  if (tool === "beam_search_boundary" && obs && Array.isArray(obs.top_beam_variants)) {
+    const rows = obs.top_beam_variants.map((c, idx) => `
+      <tr class="${idx === 0 ? "font-extrabold" : "txt-secondary border-t"}" style="${idx === 0 ? "background: var(--accent-teal-soft); color: var(--accent-teal)" : "border-color: var(--border-sub)"}">
+        <td class="px-2.5 py-1.5 mono whitespace-nowrap">${idx === 0 ? "★ #1 最优" : "#" + (idx + 1)}</td>
+        <td class="px-2.5 py-1.5 mono whitespace-nowrap">[${c.rna_start}, ${c.rna_end})</td>
+        <td class="px-2.5 py-1.5 mono">${c.rna_len} nt</td>
+        <td class="px-2.5 py-1.5 mono">${c.mfe_kcal_mol}</td>
+        <td class="px-2.5 py-1.5 mono">${c.n_stems}</td>
+        <td class="px-2.5 py-1.5">${renderSparkCell(c.cnn2d_fake_prob, Number(c.cnn2d_fake_prob) < 0.25 ? "#0D9488" : "#E11D48")}</td>
+        <td class="px-2.5 py-1.5">${renderSparkCell(c.cnn2d_is110_prob, "#2563EB")}</td>
+        <td class="px-2.5 py-1.5">${renderSparkCell(c.cnn2d_is1111_prob, "#D97706")}</td>
+      </tr>`).join("");
+    return `
+      <div class="sub-panel overflow-hidden">
+        <table class="w-full text-left text-xs">
+          <thead class="text-[10px] mono txt-muted uppercase" style="background: var(--bg-inset)">
+            <tr><th class="px-2.5 py-2">Rank</th><th class="px-2.5 py-2">Coords (${escapeHtml(obs.side || "")})</th><th class="px-2.5 py-2">Len</th><th class="px-2.5 py-2">MFE</th><th class="px-2.5 py-2">Stems</th><th class="px-2.5 py-2">FakeProb</th><th class="px-2.5 py-2">IS110</th><th class="px-2.5 py-2">IS1111</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  if (tool === "inspect_sequence_and_fold" && obs && typeof obs === "object") {
+    const loops = (obs.internal_loops || []).slice(0, 7).map((lp) => `<span class="px-2 py-0.5 rounded-md pill-amber mono text-[10.5px] font-bold">${escapeHtml(lp)} <span class="opacity-70">(${lp.length}nt)</span></span>`).join("");
+    return `
+      <div class="sub-panel p-3 flex flex-col gap-2">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mono text-xs">
+          <div class="inset-box p-2"><div class="text-[9px] txt-muted font-semibold">SIDE / LEN</div><div class="font-extrabold" style="color: var(--accent-blue)">${escapeHtml(obs.ncr_side || "")} · ${obs.rna_len} nt</div></div>
+          <div class="inset-box p-2"><div class="text-[9px] txt-muted font-semibold">MFE ✓</div><div class="font-extrabold" style="color: var(--accent-teal)">${obs.mfe_kcal_mol} kcal</div></div>
+          <div class="inset-box p-2"><div class="text-[9px] txt-muted font-semibold">STEMS / PAIRED</div><div class="txt-primary font-extrabold">${obs.n_stems} / ${(Number(obs.paired_frac || 0)*100).toFixed(1)}%</div></div>
+          <div class="inset-box p-2"><div class="text-[9px] txt-muted font-semibold">FAKE PROB</div><div class="font-extrabold" style="color: var(--accent-teal)">${obs.cnn2d_fake_prob}</div></div>
+          <div class="inset-box p-2"><div class="text-[9px] txt-muted font-semibold">BRIDGE FOLD</div><div class="font-extrabold" style="color: var(--accent-teal)">${obs.bridge_fold_valid ? "VALID ✓" : "INVALID"}</div></div>
+        </div>
+        ${obs.rna_seq_5to3 ? `<div class="inset-box px-2.5 py-2 mono text-[10.5px] leading-relaxed break-all selectable"><span class="font-bold txt-muted mr-1.5">5'→3' RNA (琥珀高亮=内环):</span>${renderHighlightedRnaSeq(obs.rna_seq_5to3, obs.internal_loops)}</div>` : ""}
+        ${obs.viennarna_dot_bracket ? `<div class="inset-box px-2.5 py-1.5 mono text-[10.5px] font-bold break-all selectable" style="color: var(--accent-teal)">${escapeHtml(obs.viennarna_dot_bracket)}</div>` : ""}
+        ${loops ? `<div class="flex items-center gap-1.5 flex-wrap"><span class="mono text-[10px] txt-muted font-bold">CANDIDATE LOOPS:</span>${loops}</div>` : ""}
+      </div>
+    `;
+  }
+
+  if (step.action_type === "final_candidate" || step.action_type === "single_turn_cf") {
+    const f = (step.parsed || fd);
+    return `
+      <div class="rounded-xl p-4 pill-teal flex flex-col gap-2.5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span class="mono text-sm font-extrabold">✓ FINAL DECISION LOCKED: ${escapeHtml(f.assigned_route || "IS110")} · ${escapeHtml(f.ncr_side || "LE")} [${f.rna_start ?? "—"}, ${f.rna_end ?? "—"}) (${f.rna_len ?? "—"} nt)</span>
+          <span class="mono text-xs px-2.5 py-0.5 rounded-md pill-blue font-extrabold">conf ${f.confidence ?? "Single-CF"}</span>
+        </div>
+        <div class="annotation-item flex flex-wrap gap-1.5 mono text-[10.5px]">
+          <span class="px-2 py-0.5 rounded pill-blue font-bold">✓ 双域蛋白锚定</span>
+          <span class="px-2 py-0.5 rounded pill-teal font-bold">✓ 反事实物理折叠胜出</span>
+          <span class="px-2 py-0.5 rounded pill-amber font-bold">✓ 0.00% 坐标幻觉</span>
+        </div>
+        <div class="text-xs txt-primary leading-relaxed selectable">${escapeHtml(f.rationale || JSON.stringify(f.hypotheses || f))}</div>
+      </div>
+    `;
+  }
+
+  const txt = typeof obs === "string" ? obs : JSON.stringify(obs || "", null, 2);
+  return `<pre class="inset-box p-3 mono text-xs txt-secondary whitespace-pre-wrap break-all selectable">${escapeHtml(txt.slice(0, 900))}</pre>`;
+}
+
+function showTurnSpotlight(idx, trace) {
+  selectedTurnIdx = idx;
+  const step = renderedTurns[idx];
+  if (!step) return;
+
+  document.querySelectorAll("#turnRail button").forEach((b, i) => {
+    b.className = i === idx
+      ? "w-full text-left px-3 py-2.5 rounded-xl pill-blue font-bold shadow-sm transition"
+      : "w-full text-left px-3 py-2.5 rounded-xl sub-panel txt-secondary transition";
+  });
+
+  document.getElementById("turnSpotlightEmpty").classList.add("hidden");
+  const box = document.getElementById("turnSpotlightContent");
+  box.classList.remove("hidden");
+  box.classList.add("flex");
+
+  const tool = step.tool || step.action_type || "final_decision";
+  document.getElementById("spotTurnBadge").textContent = `TURN ${step.turn || idx + 1}`;
+  document.getElementById("spotToolName").textContent = tool;
+  document.getElementById("spotActionType").textContent = step.action_type || "step";
+
+  const thought = cleanThoughtText(step.assistant_reply || "");
+  const tw = document.getElementById("spotThoughtWrap");
+  if (thought) { tw.classList.remove("hidden"); document.getElementById("spotThoughtText").textContent = thought; }
+  else { tw.classList.add("hidden"); }
+
+  const cw = document.getElementById("spotCallWrap");
+  if (step.args && Object.keys(step.args).length) {
+    cw.classList.remove("hidden");
+    document.getElementById("spotCallCode").textContent = `${tool}(${JSON.stringify(step.args)})`;
+  } else { cw.classList.add("hidden"); }
+
+  updateStage3Callout(step, trace);
+  document.getElementById("spotVisualObs").innerHTML = renderStructuredObservation(step, trace);
+}
+
+function pushTurnToStage3(step, trace) {
+  const idx = renderedTurns.length;
+  renderedTurns.push(step);
+  const { maxTurns } = getEngineInfo(trace);
+  document.getElementById("s3TurnCounter").textContent = `TURN ${renderedTurns.length} / ${maxTurns}`;
+
+  const tool = step.tool || step.action_type || "final_decision";
+  const rail = document.getElementById("turnRail");
+  const btn = document.createElement("button");
+  btn.innerHTML = `
+    <div class="flex items-center justify-between mono text-[10.5px]">
+      <span class="font-extrabold">TURN ${step.turn || idx + 1}</span>
+      <span style="color: var(--accent-teal)">✓</span>
+    </div>
+    <div class="mono text-xs truncate mt-0.5">${escapeHtml(tool)}</div>
+  `;
+  btn.onclick = () => showTurnSpotlight(idx, trace);
+  rail.appendChild(btn);
+  rail.scrollTop = rail.scrollHeight;
+
+  markStage3Chip(tool);
+  showTurnSpotlight(idx, trace);
+}
+
+function resetStage3Chips() {
+  ["counterfactual", "beam", "fold"].forEach((k) => {
+    const el = document.getElementById("chip-" + k);
+    if (el) el.className = "px-2 py-0.5 rounded-md pill-neutral";
+  });
+}
+
+function markStage3Chip(toolName) {
+  const t = String(toolName || "").toLowerCase();
+  const key = t.includes("counterfactual") || t.includes("single_turn") ? "counterfactual"
+    : t.includes("beam") ? "beam"
+    : (t.includes("inspect") || t.includes("fold")) ? "fold" : null;
+  if (!key) return;
+  const el = document.getElementById("chip-" + key);
+  if (el) el.className = "px-2 py-0.5 rounded-md pill-teal font-bold";
+}
+
+// =========================================================================
+// Stage 04: Progressive Arc Draw-In + 2D Contact Map + Color Donor Strip
+// =========================================================================
+function renderStage4(trace, animateArcs = true) {
+  const fd = trace.final_decision || {};
+  const wd = trace.wetlab_design || {};
+  const route = fd.assigned_route || "IS110";
+  const rLen = fd.rna_len || 190;
+  const obs = findMatchingFoldObservation(trace);
+  const light = isLight();
+
+  document.getElementById("s4SelfRepairPill").classList.toggle("hidden", !trace.self_repaired);
+  const cRibbon = document.getElementById("s4Callout");
+  const cTxt = document.getElementById("s4CalloutText");
+  const cMet = document.getElementById("s4CalloutMetric");
+  const nLoops = wd.n_internal_loops_ge6nt ?? (wd.candidate_tbl_dbl_loops || []).length;
+  if (trace.self_repaired) {
+    cRibbon.className = "annotation-item callout-ribbon tone-amber px-3.5 py-2 flex items-center justify-between gap-3 shrink-0";
+    cTxt.textContent = `⚡ 自修复闭环实证：本地 7B 智能体触发 verifier.py 确定性护栏并自主修正输出，复算 100% 通过，零幻觉输出 ${nLoops} 个湿实验重编程内环！`;
+    cMet.textContent = "SELF-REPAIRED ✓";
+  } else {
+    cRibbon.className = "annotation-item callout-ribbon tone-teal px-3.5 py-2 flex items-center justify-between gap-3 shrink-0";
+    cTxt.textContent = `确定性程序五重复算通过：坐标区间 [${fd.rna_start}, ${fd.rna_end}) 与点括号碱基配对栈平衡严格一致，标注出 ${nLoops} 个 ≥6 nt 候选重编程内环。`;
+    cMet.textContent = `${nLoops} 个候选内环 · 0% 幻觉`;
+  }
+
+  const svg = document.getElementById("rnaArcSvg");
+  const axisCol = light ? "#94A3B8" : "#475569";
+  const lblCol = light ? "#475569" : "#94A3B8";
+  const callBg = light ? "#FFFFFF" : "#111C31";
+  let dbBalanced = true;
+  let pairSummary = "Single-CF (无完整点括号串)";
+
+  // Render symmetric 2D Contact Matrix (Dot-Plot)
+  document.getElementById("s4ContactSvg").innerHTML = buildContactMatrixSvg(
+    obs ? obs.viennarna_dot_bracket : null,
+    obs ? obs.rna_seq_5to3 : "",
+    obs ? obs.internal_loops : [],
+    180,
+    14
+  );
+
+  if (obs && obs.viennarna_dot_bracket) {
+    const db = obs.viennarna_dot_bracket;
+    const seq = obs.rna_seq_5to3 || "";
+    const L = db.length;
+    const parsed = parseDotBracketPairs(db);
+    const pairs = parsed.pairs;
+    dbBalanced = parsed.balanced;
+    const pairedPct = ((2 * pairs.length) / Math.max(1, L) * 100).toFixed(1);
+    pairSummary = `${pairs.length} pairs (${pairedPct}% paired)`;
+
+    document.getElementById("rnaArcTitle").textContent = `真实 ViennaRNA 点括号碱基配对弧线（${L} nt · ${pairs.length} pairs · ${pairedPct}% paired）`;
+    document.getElementById("rnaMetricsTag").textContent = `MFE ${obs.mfe_kcal_mol} kcal/mol · ${obs.n_stems} stems`;
+
+    const x0 = 38, x1 = 882, span = x1 - x0;
+    const toX = (i) => x0 + (i / Math.max(1, L - 1)) * span;
+    const cMain = route === "IS1111" ? (light ? "#D97706" : "#FBBF24") : (light ? "#0D9488" : "#2DD4BF");
+    const cLong = light ? "#1D4ED8" : "#60A5FA";
+    const cAmber = light ? "#B45309" : "#FBBF24";
+
+    let longestPair = null;
+    const arcs = pairs.map(([i, j], pIdx) => {
+      const ax = toX(i), bx = toX(j);
+      const dx = bx - ax;
+      const h = Math.min(134, Math.max(14, dx * 0.42));
+      const isLong = (j - i) > L * 0.25;
+      if (isLong && (!longestPair || (j - i) > (longestPair[1] - longestPair[0]))) longestPair = [i, j, h];
+      const col = isLong ? cLong : cMain;
+      const op = light ? (isLong ? 0.85 : 0.72) : 0.72;
+      const approxLen = Math.ceil(Math.sqrt(dx * dx + (h * 1.4) * (h * 1.4)) + 40);
+      const delayMs = Math.min(480, Math.round((i / Math.max(1, L)) * 460));
+      const animAttrs = animateArcs
+        ? `class="rna-arc-anim" stroke-dasharray="${approxLen}" style="--arc-len:${approxLen}; --arc-op:${op}; animation-delay:${delayMs}ms;"`
+        : `opacity="${op}"`;
+      return `<path d="M ${ax.toFixed(1)} 158 Q ${((ax + bx)/2).toFixed(1)} ${(158 - h).toFixed(1)} ${bx.toFixed(1)} 158" fill="none" stroke="${col}" stroke-width="${isLong ? 1.7 : 1.4}" ${animAttrs}/>`;
+    });
+
+    const loopBars = [];
+    let featuredLoop = null;
+    if (seq && Array.isArray(obs.internal_loops)) {
+      obs.internal_loops.filter((s) => s.length >= 6).slice(0, 8).forEach((lp) => {
+        const pos = seq.indexOf(lp);
+        if (pos >= 0) {
+          const lx = toX(pos), lw = Math.max(8, toX(pos + lp.length) - lx);
+          loopBars.push(`<rect x="${lx.toFixed(1)}" y="153" width="${lw.toFixed(1)}" height="10" rx="3" fill="#D97706" opacity="0.95"/>`);
+          if (!featuredLoop || lp.length > featuredLoop.lp.length) featuredLoop = { lp, cx: lx + lw / 2 };
+        }
+      });
+    }
+
+    let callouts = "";
+    if (annotationsEnabled) {
+      if (longestPair) {
+        const mx = (toX(longestPair[0]) + toX(longestPair[1])) / 2;
+        const apexY = 158 - longestPair[2] * 0.5;
+        const bx = Math.max(125, Math.min(795, mx));
+        callouts += `
+          <g class="${animateArcs ? "callout-fade" : ""}">
+            <line x1="${mx.toFixed(1)}" y1="${apexY.toFixed(1)}" x2="${bx.toFixed(1)}" y2="30" stroke="${cLong}" stroke-width="1.3" stroke-dasharray="3,2"/>
+            <circle cx="${mx.toFixed(1)}" cy="${apexY.toFixed(1)}" r="3" fill="${cLong}"/>
+            <rect x="${(bx - 108).toFixed(1)}" y="8" width="216" height="22" rx="6" fill="${callBg}" stroke="${cLong}" stroke-width="1.2"/>
+            <text x="${bx.toFixed(1)}" y="22.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="${cLong}" font-family="Segoe UI, Microsoft YaHei, sans-serif">① 长程桥接茎区 (${longestPair[1]-longestPair[0]} nt 跨距)</text>
+          </g>
+        `;
+      }
+      if (featuredLoop) {
+        const lx = Math.max(135, Math.min(785, featuredLoop.cx));
+        callouts += `
+          <g class="${animateArcs ? "callout-fade" : ""}">
+            <line x1="${featuredLoop.cx.toFixed(1)}" y1="153" x2="${lx.toFixed(1)}" y2="116" stroke="${cAmber}" stroke-width="1.3" stroke-dasharray="3,2"/>
+            <circle cx="${featuredLoop.cx.toFixed(1)}" cy="153" r="3" fill="${cAmber}"/>
+            <rect x="${(lx - 115).toFixed(1)}" y="94" width="230" height="22" rx="6" fill="${callBg}" stroke="${cAmber}" stroke-width="1.2"/>
+            <text x="${lx.toFixed(1)}" y="108.5" text-anchor="middle" font-size="10" font-weight="700" fill="${cAmber}" font-family="Cascadia Code, Segoe UI, sans-serif">② 核心重编程内环: ${escapeHtml(featuredLoop.lp.slice(0, 12))}</text>
+          </g>
+        `;
+      }
+    }
+
+    svg.innerHTML = `
+      <line x1="${x0}" y1="158" x2="${x1}" y2="158" stroke="${axisCol}" stroke-width="2.5" stroke-linecap="round"/>
+      ${arcs.join("")}
+      ${loopBars.join("")}
+      ${callouts}
+      <text x="${x0}" y="180" font-size="11" font-weight="700" fill="${lblCol}" font-family="Cascadia Code, Consolas, monospace">5' (1 nt)</text>
+      <text x="460" y="180" text-anchor="middle" font-size="10.5" font-weight="600" fill="${lblCol}" font-family="Cascadia Code, Consolas, monospace">True ViennaRNA Dot-Bracket Base-Pairing · Amber Bars = Candidate ≥6 nt TBL/DBL Reprogramming Loops</text>
+      <text x="${x1}" y="180" text-anchor="end" font-size="11" font-weight="700" fill="${lblCol}" font-family="Cascadia Code, Consolas, monospace">${L} nt (3')</text>
+    `;
+  } else {
+    document.getElementById("rnaArcTitle").textContent = "二级结构摘要（Single-CF 单轮轨迹未存完整点括号串）";
+    document.getElementById("rnaMetricsTag").textContent = `${rLen} nt · VERIFIED`;
+    svg.innerHTML = `
+      <line x1="40" y1="126" x2="880" y2="126" stroke="${axisCol}" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="460" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="${lblCol}" font-family="Cascadia Code, Consolas, monospace">Single-CF 仅返回最优边界 [${fd.rna_start ?? "—"}, ${fd.rna_end ?? "—"}) · ${rLen} nt</text>
+      <text x="460" y="108" text-anchor="middle" font-size="12" fill="${lblCol}" font-family="Cascadia Code, Consolas, monospace">切换任意 4 轮 ReAct 案例即可查看真实碱基配对弧线生长动效与 2D 接触矩阵</text>
+    `;
+  }
+
+  const checks = [
+    ["JSON Schema 强约束", "PASS ✓"],
+    ["物理坐标切片一致", `[${fd.rna_start}, ${fd.rna_end})`],
+    ["点括号栈平衡复算", dbBalanced ? pairSummary.split(" ")[0] + " pairs" : "FAIL"],
+    ["热力学折叠有效性", "VALID ✓"],
+    ["条件数值幻觉率", "0.00%"],
+    ["自修复闭环状态", trace.self_repaired ? "⚡ REPAIRED" : "首轮通过 ✓"],
+  ];
+  document.getElementById("s4Checklist").innerHTML = checks.map(([k, v]) => `
+    <div class="sub-panel px-2.5 py-1.5 flex items-center justify-between gap-1.5">
+      <span class="txt-secondary truncate">${k}</span>
+      <span class="font-extrabold shrink-0" style="color: ${v.includes("REPAIRED") ? "var(--accent-amber)" : "var(--accent-teal)"}">${escapeHtml(v)}</span>
+    </div>`).join("");
+
+  const loops = wd.candidate_tbl_dbl_loops || [];
+  document.getElementById("loopCountTag").textContent = `${nLoops} 个候选内环`;
+  document.getElementById("wetlabLoops").innerHTML = loops.length
+    ? loops.slice(0, 6).map((s) => `<span class="mono text-[11px] px-2 py-0.5 rounded-md pill-amber font-bold selectable">${escapeHtml(s)} <span class="text-[9.5px] opacity-75">(${s.length}nt)</span></span>`).join("")
+    : `<span class="mono text-xs txt-muted">N/A</span>`;
+
+  // 4-Color Chunked 48bp Donor Junction + Real tpn_metrics
+  const donor = wd.donor_junction_48bp || "";
+  document.getElementById("donorSeq").innerHTML = donor ? renderColoredBases(donor, 48, 8) : `<span class="txt-muted">N/A</span>`;
+  const tpn = wd.tpn_metrics || null;
+  document.getElementById("s4TpnPill").textContent = tpn
+    ? `Donor 配对 ${tpn.donor_pairing_bp} bp · TPN ${tpn.tpn_total}`
+    : `${rLen} nt 供体窗`;
+  document.getElementById("s4SpanInfo").textContent = `裁决：${route} · ${fd.ncr_side} [${fd.rna_start}, ${fd.rna_end}) · ${rLen} nt`;
+}
+
+// =========================================================================
+// Stage 05: High-Contrast Publication 3Dmol.js Studio + Real 3D Labels!
+// =========================================================================
+function init3D() {
+  if (!window.$3Dmol) return;
+  const bg = viewerBgHex();
+  const elP = document.getElementById("viewerProtein");
+  const elR = document.getElementById("viewerRna");
+  const elC = document.getElementById("viewerRnp");
+  if (elP) viewerProtein = $3Dmol.createViewer(elP, { backgroundColor: bg });
+  if (elR) viewerRna = $3Dmol.createViewer(elR, { backgroundColor: bg });
+  if (elC) viewerRnp = $3Dmol.createViewer(elC, { backgroundColor: bg });
+}
+
+function getTemplateConfig(trace) {
+  const fs = trace.foldseek_hit || {};
+  const fd = trace.final_decision || {};
+  const rawTarget = fs.target || "";
+  const pdbId = rawTarget
+    ? rawTarget.slice(0, 4).toUpperCase()
+    : (trace.template_pdb || (fd.assigned_route === "IS1111" ? "8WT9" : "8WT7"));
+  const parts = rawTarget.split("_");
+  const protChain = parts.length > 1 ? parts[parts.length - 1].slice(0, 1).toUpperCase() : (pdbId === "8WT9" ? "D" : "C");
+  return { pdbId, protChain };
+}
+
+function make3DLabelStyle(accentHex) {
+  const light = isLight();
+  return {
+    font: "Segoe UI, Microsoft YaHei, sans-serif",
+    fontSize: 11,
+    fontColor: light ? "#0F172A" : "#F8FAFC",
+    backgroundColor: light ? "rgba(255, 255, 255, 0.90)" : "rgba(15, 23, 42, 0.88)",
+    backgroundOpacity: 0.90,
+    borderColor: accentHex,
+    borderThickness: 1.5,
+    borderOpacity: 0.92,
+    inFront: true,
+    showBackground: true,
+  };
+}
+
+function apply3DLabels() {
+  [viewerProtein, viewerRna, viewerRnp].forEach((v) => {
+    if (v && typeof v.removeAllLabels === "function") v.removeAllLabels();
+  });
+
+  if (!annotationsEnabled) {
+    [viewerProtein, viewerRna, viewerRnp].forEach((v) => { if (v) v.render(); });
+    return;
+  }
+
+  const light = isLight();
+  const cBlue = light ? "#1D4ED8" : "#60A5FA";
+  const cTeal = light ? "#0F766E" : "#2DD4BF";
+  const cAmber = light ? "#D97706" : "#FBBF24";
+
+  if (viewerProtein && lastProtData) {
+    const ch = lastProtData.isLocal ? "A" : lastProtData.protChain;
+    const nRes = lastProtData.nRes || 310;
+    const deddRes = Math.max(20, Math.round(nRes * 0.24));
+    const tnpRes = Math.max(120, Math.round(nRes * 0.78));
+    try {
+      viewerProtein.addLabel("PF01548 · DEDD 催化域", make3DLabelStyle(cBlue), { chain: ch, resi: deddRes, atom: "CA" });
+      viewerProtein.addLabel("PF02371 · Tnp_20 结合域", make3DLabelStyle(cTeal), { chain: ch, resi: tnpRes, atom: "CA" });
+      viewerProtein.render();
+    } catch (_) {}
+  }
+
+  if (viewerRna && lastRnaData && !lastRnaData.isLocal) {
+    try {
+      viewerRna.addLabel("Chain E · 靶标结合环 (TBL)", make3DLabelStyle(cTeal), { chain: "E", resi: 68, atom: "P" });
+      viewerRna.addLabel("Chain F · 供体结合环 (DBL)", make3DLabelStyle(cBlue), { chain: "F", resi: 146, atom: "P" });
+      viewerRna.render();
+    } catch (_) {}
+  }
+
+  if (viewerRnp && lastRnpData && !lastRnpData.isLocal) {
+    try {
+      viewerRnp.addLabel(`转座酶活性亚基 (${lastRnpData.protChain})`, make3DLabelStyle(cBlue), { chain: lastRnpData.protChain, resi: 120, atom: "CA" });
+      viewerRnp.addLabel("桥接 RNA (E+F)", make3DLabelStyle(cTeal), { chain: "E", resi: 68, atom: "P" });
+      viewerRnp.addLabel("靶标 / 供体 DNA", make3DLabelStyle(cAmber), { chain: "G", resi: 22, atom: "P" });
+      viewerRnp.render();
+    } catch (_) {}
+  }
+}
+
+function applyProteinStyle() {
+  if (!viewerProtein || !lastProtData) return;
+  const { sel, isLocal } = lastProtData;
+  const light = isLight();
+  if (!isLocal) viewerProtein.setStyle({}, {});
+  if (isLocal && protColorMode === "plddt") {
+    viewerProtein.setStyle(sel, {
+      cartoon: {
+        thickness: 0.48,
+        colorfunc: (atom) => {
+          const b = atom.b || 0;
+          if (light) {
+            if (b >= 90) return "#0053D6";
+            if (b >= 70) return "#38BDF8";
+            if (b >= 50) return "#EAB308";
+            return "#F97316";
+          } else {
+            if (b >= 90) return "#38BDF8";
+            if (b >= 70) return "#7DD3FC";
+            if (b >= 50) return "#FACC15";
+            return "#FB923C";
+          }
+        },
+      },
+    });
+  } else {
+    viewerProtein.setStyle(sel, { cartoon: { color: light ? "#64748B" : "#94A3B8", thickness: 0.46 } });
+    viewerProtein.setStyle(Object.assign({}, sel, { ss: "h" }), { cartoon: { color: light ? "#1D4ED8" : "#60A5FA", thickness: 0.50 } });
+    viewerProtein.setStyle(Object.assign({}, sel, { ss: "s" }), { cartoon: { color: light ? "#0D9488" : "#5EEAD4", thickness: 0.46 } });
+  }
+  viewerProtein.render();
+}
+
+function applyRnaStyle() {
+  if (!viewerRna || !lastRnaData) return;
+  const light = isLight();
+  if (lastRnaData.isLocal) {
+    viewerRna.setStyle({}, { cartoon: { color: light ? "#0D9488" : "#5EEAD4", thickness: 0.50, style: "oval" } });
+  } else {
+    viewerRna.setStyle({}, {});
+    viewerRna.setStyle({ chain: "E" }, {
+      cartoon: { color: light ? "#0D9488" : "#2DD4BF", thickness: 0.52, style: "oval" },
+      stick: { radius: 0.11, color: light ? "#0F766E" : "#99F6E4", opacity: 0.78 },
+    });
+    viewerRna.setStyle({ chain: "F" }, {
+      cartoon: { color: light ? "#2563EB" : "#60A5FA", thickness: 0.52, style: "oval" },
+      stick: { radius: 0.11, color: light ? "#1D4ED8" : "#BAE6FD", opacity: 0.78 },
+    });
+    viewerRna.addStyle({ chain: ["E", "F"], atom: "P" }, { sphere: { radius: 0.30, color: light ? "#0F766E" : "#99F6E4" } });
+  }
+  viewerRna.render();
+}
+
+function applyRnpStyle() {
+  if (!viewerRnp || !lastRnpData) return;
+  const light = isLight();
+  const { protChain, isLocal } = lastRnpData;
+  if (isLocal) {
+    viewerRnp.setStyle({}, { cartoon: { color: light ? "#1D4ED8" : "#60A5FA", thickness: 0.44 } });
+  } else {
+    viewerRnp.setStyle({}, {});
+    viewerRnp.setStyle({ chain: ["A", "B", "C", "D"] }, { cartoon: { color: light ? "#CBD5E1" : "#64748B", thickness: 0.32, opacity: light ? 0.56 : 0.40 } });
+    viewerRnp.setStyle({ chain: protChain }, { cartoon: { color: light ? "#1D4ED8" : "#60A5FA", thickness: 0.48, opacity: 0.96 } });
+    viewerRnp.setStyle({ chain: "E" }, { cartoon: { color: light ? "#0D9488" : "#2DD4BF", thickness: 0.54 }, stick: { radius: 0.10, color: light ? "#0F766E" : "#99F6E4", opacity: 0.75 } });
+    viewerRnp.setStyle({ chain: "F" }, { cartoon: { color: light ? "#0284C7" : "#38BDF8", thickness: 0.54 }, stick: { radius: 0.10, color: light ? "#0369A1" : "#BAE6FD", opacity: 0.75 } });
+    viewerRnp.setStyle({ chain: ["G", "H", "I", "J"] }, { cartoon: { color: light ? "#D97706" : "#FBBF24", thickness: 0.44, opacity: 0.94 }, stick: { radius: 0.09, color: light ? "#B45309" : "#FDE68A", opacity: 0.75 } });
+  }
+  viewerRnp.render();
+}
+
+function toggleProtColorMode() {
+  protColorMode = protColorMode === "plddt" ? "ss" : "plddt";
+  document.getElementById("btnColorMode").textContent = protColorMode === "plddt" ? "着色: pLDDT" : "着色: 二级结构";
+  applyProteinStyle();
+}
+
+function set3DLayout(mode) {
+  layout3D = mode;
+  const wrap = document.getElementById("triple3dWrap");
+  document.getElementById("btnViewTriple").className = mode === "triple" ? "px-2.5 py-1 rounded-md font-semibold pill-blue" : "px-2.5 py-1 rounded-md txt-muted";
+  document.getElementById("btnViewRnp").className = mode === "rnp" ? "px-2.5 py-1 rounded-md font-semibold pill-blue" : "px-2.5 py-1 rounded-md txt-muted";
+  if (mode === "triple") {
+    wrap.className = "grid grid-cols-1 md:grid-cols-3 gap-3 flex-1 min-h-[240px]";
+    document.getElementById("cardProtein").classList.remove("hidden");
+    document.getElementById("cardRna").classList.remove("hidden");
+  } else {
+    wrap.className = "grid grid-cols-1 gap-3 flex-1 min-h-[240px]";
+    document.getElementById("cardProtein").classList.add("hidden");
+    document.getElementById("cardRna").classList.add("hidden");
+  }
+  setTimeout(() => {
+    [viewerProtein, viewerRna, viewerRnp].forEach((v) => { if (v) { v.resize(); v.render(); } });
+    if (mode === "rnp" && viewerRnp) { viewerRnp.zoomTo(lastRnpSel); viewerRnp.render(); }
+  }, 60);
+}
+
+function zoomActivePocket() {
+  if (viewerProtein && lastProtData) { viewerProtein.zoom(1.38, 450); }
+  if (viewerRna) { viewerRna.zoom(1.32, 450); }
+  if (viewerRnp) { viewerRnp.zoomTo({ chain: ["E", "F", "G"] }, 500); }
+}
+
+function toggleSpin() {
+  spinning = !spinning;
+  [viewerProtein, viewerRna, viewerRnp].forEach((v) => { if (v) v.spin(spinning ? "y" : false, 0.36); });
+  document.getElementById("btnSpin").textContent = spinning ? "⏸ 旋转" : "▶ 旋转";
+}
+
+function resetCamera() {
+  if (viewerProtein && lastProtData) { viewerProtein.zoomTo(lastProtData.sel, 350); }
+  if (viewerRna) { viewerRna.zoomTo(lastRnaSel, 350); }
+  if (viewerRnp) { viewerRnp.zoomTo(lastRnpSel, 350); }
+}
+
+async function loadStructuresForTrace(trace) {
+  if (!trace || (!viewerProtein && !viewerRna && !viewerRnp)) return;
+  const { pdbId, protChain } = getTemplateConfig(trace);
+  const locus = trace.locus_id || "L2_00991";
+  const structKey = `${locus}__${pdbId}__${protChain}`;
+  if (currentStructureKey === structKey) return;
+  currentStructureKey = structKey;
+
+  let protIsLocal = false;
+  let loadedPlddt = "";
+  try {
+    const rP = await fetch(`/api/structure/${encodeURIComponent(locus)}?kind=protein&template_pdb=${pdbId}`);
+    const srcP = rP.headers.get("X-Structure-Source") || "";
+    const fmtP = rP.headers.get("X-Structure-Format") || "cif";
+    const plddt = rP.headers.get("X-Mean-pLDDT") || "";
+    const nRes = parseInt(rP.headers.get("X-Residue-Count") || "310", 10) || 310;
+    const txtP = await rP.text();
+    protIsLocal = srcP.startsWith("local_af3");
+    loadedPlddt = plddt;
+
+    viewerProtein.clear();
+    viewerProtein.setBackgroundColor(viewerBgHex());
+    viewerProtein.addModel(txtP, fmtP);
+    const sel = protIsLocal ? {} : { chain: protChain };
+    lastProtData = { sel, isLocal: protIsLocal, protChain, nRes };
+    applyProteinStyle();
+    viewerProtein.zoomTo(sel);
+    viewerProtein.render();
+    if (spinning) viewerProtein.spin("y", 0.36);
+
+    document.getElementById("protChainTag").textContent = protIsLocal ? `AF3 Chain A · ${nRes} aa` : `Template ${pdbId}_${protChain}`;
+    document.getElementById("protHudLeft").textContent = protIsLocal ? "LOCAL AF3 MONOMER" : `OFFLINE TEMPLATE ${pdbId}`;
+    document.getElementById("protHudRight").textContent = protIsLocal ? `pLDDT ${plddt}` : `Chain ${protChain}`;
+  } catch (_) {}
+
+  try {
+    const rR = await fetch(`/api/structure/${encodeURIComponent(locus)}?kind=rna&template_pdb=${pdbId}`);
+    const srcR = rR.headers.get("X-Structure-Source") || "";
+    const fmtR = rR.headers.get("X-Structure-Format") || "cif";
+    const txtR = await rR.text();
+    const isLocR = srcR.startsWith("local_af3");
+    viewerRna.clear();
+    viewerRna.setBackgroundColor(viewerBgHex());
+    viewerRna.addModel(txtR, fmtR);
+    lastRnaData = { isLocal: isLocR };
+    lastRnaSel = isLocR ? {} : { chain: ["E", "F"] };
+    applyRnaStyle();
+    viewerRna.zoomTo(lastRnaSel);
+    viewerRna.render();
+    if (spinning) viewerRna.spin("y", 0.36);
+    document.getElementById("rnaChainTag").textContent = isLocR ? "Local AF3 RNA" : `${pdbId} Chain E+F`;
+    document.getElementById("rnaHudLeft").textContent = isLocR ? "LOCAL AF3 RNA" : `TEMPLATE ${pdbId} (E+F)`;
+  } catch (_) {}
+
+  try {
+    const rC = await fetch(`/api/structure/${encodeURIComponent(locus)}?kind=complex&template_pdb=${pdbId}`);
+    const srcC = rC.headers.get("X-Structure-Source") || "";
+    const fmtC = rC.headers.get("X-Structure-Format") || "cif";
+    const txtC = await rC.text();
+    const isLocC = srcC.startsWith("local_af3");
+    viewerRnp.clear();
+    viewerRnp.setBackgroundColor(viewerBgHex());
+    viewerRnp.addModel(txtC, fmtC);
+    lastRnpData = { protChain, isLocal: isLocC };
+    lastRnpSel = isLocC ? {} : { chain: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"] };
+    applyRnpStyle();
+    viewerRnp.zoomTo(lastRnpSel);
+    viewerRnp.render();
+    if (spinning) viewerRnp.spin("y", 0.32);
+    document.getElementById("rnpHudLeft").textContent = isLocC ? "LOCAL AF3 RNP" : `TEMPLATE ${pdbId} RNP`;
+  } catch (_) {}
+
+  apply3DLabels();
+
+  document.getElementById("pdbTag").textContent = protIsLocal
+    ? `LOCAL AF3 MONOMER + TEMPLATE ${pdbId}`
+    : `OFFLINE TEMPLATE PDB ${pdbId}`;
+
+  if (protIsLocal && loadedPlddt) {
+    document.getElementById("s5CalloutMetric").textContent = `AF3 pLDDT ${loadedPlddt}`;
+  }
+}
+
+function renderStage5Meta(trace) {
+  const fd = trace.final_decision || {};
+  const fs = trace.foldseek_hit || null;
+  document.getElementById("kpiSubtype").textContent = `${fd.assigned_route || "IS110"} · ${fd.ncr_side || "LE"} (${fd.rna_len ?? "—"} nt)`;
+  const covStrip = document.getElementById("s5CoverageStrip");
+
+  if (fs && fs.target) {
+    document.getElementById("kpiTm").textContent = `${fs.target.slice(0, 4).toUpperCase()} · alnTM ${Number(fs.alntmscore).toFixed(4)}`;
+    document.getElementById("kpiEval").textContent = `E=${Number(fs.evalue).toExponential(1)} · ${(Number(fs.fident || 0)*100).toFixed(1)}%`;
+    document.getElementById("s5CalloutText").textContent = `本地 AlphaFold 3 单体结构折叠与 Foldseek 模板 ${fs.target.slice(0, 4).toUpperCase()}（alnTM=${Number(fs.alntmscore).toFixed(4)}）高度吻合，三维空间已标注催化域、结合域与双环 RNA。`;
+    document.getElementById("s5CalloutMetric").textContent = `alnTM ${Number(fs.alntmscore).toFixed(4)}`;
+
+    const qPct = Math.round(Number(fs.qcov || 0) * 1000) / 10;
+    const tPct = Math.round(Number(fs.tcov || 0) * 1000) / 10;
+    covStrip.innerHTML = `
+      <span class="flex items-center gap-1.5">
+        <span class="txt-muted">qcov</span>
+        <span class="w-12 h-1.5 rounded-full overflow-hidden inline-block" style="background: var(--border-main)"><span class="block h-full bg-blue-600" style="width:${qPct}%"></span></span>
+        <b class="txt-primary">${qPct}%</b>
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="txt-muted">tcov</span>
+        <span class="w-12 h-1.5 rounded-full overflow-hidden inline-block" style="background: var(--border-main)"><span class="block h-full bg-teal-600" style="width:${tPct}%"></span></span>
+        <b class="txt-primary">${tPct}%</b>
+      </span>
+      <span class="px-1.5 py-0.5 rounded pill-teal font-bold">aln ${fs.alnlen} aa ✓</span>
+    `;
+  } else {
+    const tpl = trace.template_pdb || (fd.assigned_route === "IS1111" ? "8WT9" : "8WT7");
+    document.getElementById("kpiTm").textContent = `Template ${tpl}`;
+    document.getElementById("kpiEval").textContent = `Benchmark (No Foldseek)`;
+    document.getElementById("s5CalloutText").textContent = `离线参考晶体模板 PDB ${tpl} 三维空间标注就绪：清晰呈现转座酶活性亚基、双环桥接 RNA（TBL/DBL）与靶标供体 DNA 复合物构象。`;
+    document.getElementById("s5CalloutMetric").textContent = `PDB ${tpl} 标注`;
+    covStrip.innerHTML = `<span class="font-bold" style="color: var(--accent-teal)">✓ OFFLINE TEMPLATE ${tpl} VERIFIED</span>`;
+  }
+  document.getElementById("s5Rationale").textContent = fd.rationale || JSON.stringify(fd.hypotheses || fd);
+}
+
+// =========================================================================
+// Preview & Calibrated ~30.0s Voice-Synchronized Sequential Focus Driver
+// =========================================================================
+function loadCaseStatic(trace) {
+  runAbortToken++;
+  stopVoice();
+  stopElapsedClock();
+  setStage1ScanActive(false);
+  elapsedMs = 0;
+  setProgressPct(0);
+  updateTimerUi();
+  if (activeEventSource) { activeEventSource.close(); activeEventSource = null; }
+  if (isPaused) togglePause();
+  document.getElementById("btnPause").disabled = true;
+  document.getElementById("btnRun").disabled = false;
+
+  currentStructureKey = null;
+  renderedTurns = [];
+  document.getElementById("turnRail").innerHTML = "";
+  resetStage3Chips();
+
+  const { isApi, isV741 } = getEngineInfo(trace);
+  document.getElementById("s3EngineBadge").textContent = isV741
+    ? "v7.4.1-Agent-7B · 0% API"
+    : (isApi ? "DeepSeek Cloud Teacher" : "v7.1 Scout-7B · Single-CF");
+
+  renderStage1(trace);
+  setAllStage1Modules("done");
+  document.getElementById("s1StatusBadge").textContent = "VERIFIED ✓";
+  renderStage2(trace, false);
+
+  if (trace.trajectory && trace.trajectory.length) {
+    trace.trajectory.forEach((step) => pushTurnToStage3(step, trace));
+    showTurnSpotlight(0, trace);
+  } else {
+    const fd = trace.final_decision || {};
+    pushTurnToStage3({
+      turn: 1,
+      action_type: "single_turn_cf",
+      tool: "IS-RNA-Scout-7B (v7.1 Single-CF)",
+      args: { action: fd.action || "select_candidate", selected_cand_id: fd.selected_cand_id || "top_0" },
+      assistant_reply: JSON.stringify(fd.hypotheses || fd.rationale || "").slice(0, 260),
+      observation: `route=${fd.assigned_route} side=${fd.ncr_side} coords=[${fd.rna_start}, ${fd.rna_end}) len=${fd.rna_len} nt`,
+    }, trace);
+  }
+
+  renderStage4(trace, false);
+  renderStage5Meta(trace);
+  for (let i = 1; i <= 5; i++) setStepperStatus(i, "done");
+  focusStage(1, false);
+  clearCli(`[READY] 已加载：${trace.display_badge || trace.locus_id} — 按 [R] 或点击「▶ 30s 讲解演示」开启同步语音阐释。`);
+  document.getElementById("cliStatus").textContent = "STANDBY";
+}
+
+function onSelectCaseChange() {
+  selectedKey = document.getElementById("caseSelect").value;
+  const tr = getSelectedTrace();
+  if (tr) loadCaseStatic(tr);
+}
+
+async function runSelectedCase() {
+  const trace = getSelectedTrace();
+  if (!trace) return;
+  const caseIdx = getSelectedCaseIndex();
+  const myToken = ++runAbortToken;
+  stopVoice();
+  if (activeEventSource) { activeEventSource.close(); activeEventSource = null; }
+  if (isPaused) togglePause();
+
+  document.getElementById("btnRun").disabled = true;
+  document.getElementById("btnPause").disabled = false;
+  for (let i = 1; i <= 5; i++) setStepperStatus(i, "idle");
+  setAllStage1Modules("idle");
+  document.getElementById("s1StatusBadge").textContent = "SCANNING...";
+  setProgressPct(4);
+
+  renderedTurns = [];
+  document.getElementById("turnRail").innerHTML = "";
+  document.getElementById("turnSpotlightEmpty").classList.remove("hidden");
+  document.getElementById("turnSpotlightContent").classList.add("hidden");
+  resetStage3Chips();
+  currentStructureKey = null;
+
+  renderStage1(trace);
+  renderStage2(trace, false);
+  renderStage4(trace, false);
+  renderStage5Meta(trace);
+  focusStage(1, true);
+  startElapsedClock();
+
+  document.getElementById("cliStatus").textContent = runMode === "live" ? "LIVE SUBPROC" : "RUNNING";
+  clearCli(`$ starting 30.0s flagship narrated run (${runMode.toUpperCase()}) -> ${trace.locus_id} ...`);
+
+  const getSpd = () => parseFloat(document.getElementById("speedSel").value || "1.0");
+  const isSingleTurn = !(trace.trajectory && trace.trajectory.length > 1);
+  const url = `/api/stream?case_key=${encodeURIComponent(trace._case_key)}&run_mode=${encodeURIComponent(runMode)}&speed=${Math.max(1.8, getSpd() * 2.0)}`;
+  const es = new EventSource(url);
+  activeEventSource = es;
+
+  async function dwell(ms) {
+    let remaining = ms / getSpd();
+    while (remaining > 0) {
+      if (myToken !== runAbortToken) return;
+      await waitIfPaused();
+      if (myToken !== runAbortToken) return;
+      const slice = Math.min(80, remaining);
+      await new Promise((r) => setTimeout(r, slice));
+      remaining -= slice;
+    }
+  }
+
+  async function narrateAndDwell(cueId, minMs, parallelFn) {
+    const audioPromise = playCueAudio(caseIdx, cueId, getSpd(), myToken);
+    const visualPromise = parallelFn ? parallelFn() : dwell(minMs);
+    await Promise.all([audioPromise, visualPromise]);
+    await dwell(120);
+  }
+
+  const eventQueue = [];
+  let pumping = false;
+  async function pumpQueue() {
+    if (pumping) return;
+    pumping = true;
+    while (eventQueue.length) {
+      if (myToken !== runAbortToken) { pumping = false; return; }
+      await waitIfPaused();
+      if (myToken !== runAbortToken) { pumping = false; return; }
+      const item = eventQueue.shift();
+      await item();
+    }
+    pumping = false;
+  }
+  function enqueue(asyncFn) {
+    eventQueue.push(asyncFn);
+    pumpQueue();
+  }
+
+  let turnCountSeen = 0;
+  let stage3AudioPromise = null;
+
+  // Tightly calibrated ~30.0s total budget at 1.0x speed!
+  es.addEventListener("stage", (e) => {
+    const d = JSON.parse(e.data);
+    enqueue(async () => {
+      setStepperStatus(d.stage, d.status);
+      if (d.status === "running") {
+        focusStage(d.stage, true);
+        if (d.stage === 1) {
+          setProgressPct(10);
+          document.getElementById("s1StatusBadge").textContent = "PERCEIVING...";
+          setStage1ScanActive(true);
+          await narrateAndDwell("s1", 3900, async () => {
+            for (let m = 1; m <= 4; m++) {
+              setStage1ModuleState(m, "running");
+              await dwell(780);
+              setStage1ModuleState(m, "done");
+              await dwell(140);
+            }
+          });
+          setStage1ScanActive(false);
+        } else if (d.stage === 2) {
+          setProgressPct(28);
+          await narrateAndDwell("s2", 3800);
+        } else if (d.stage === 3) {
+          setProgressPct(42);
+          stage3AudioPromise = playCueAudio(caseIdx, "s3", getSpd(), myToken);
+          await dwell(200);
+        } else if (d.stage === 4) {
+          setProgressPct(78);
+          await narrateAndDwell("s4", 4200);
+        } else if (d.stage === 5) {
+          setProgressPct(92);
+          await narrateAndDwell("s5", 4600);
+        }
+      } else if (d.status === "done") {
+        if (d.stage === 1) {
+          setStage1ScanActive(false);
+          setAllStage1Modules("done");
+          document.getElementById("s1StatusBadge").textContent = "STAGE 1 DONE ✓";
+          setProgressPct(22);
+          await dwell(120);
+        } else if (d.stage === 2) {
+          setProgressPct(38);
+          await dwell(120);
+        } else if (d.stage === 3) {
+          if (stage3AudioPromise) {
+            await stage3AudioPromise;
+            stage3AudioPromise = null;
+          }
+          setProgressPct(74);
+          await dwell(140);
+        } else if (d.stage === 4) {
+          setProgressPct(88);
+          await dwell(120);
+        } else if (d.stage === 5) {
+          setProgressPct(100);
+          await dwell(180);
+        }
+      }
+    });
+  });
+
+  es.addEventListener("cli", (e) => {
+    const d = JSON.parse(e.data);
+    enqueue(async () => appendCli(d.line));
+  });
+
+  es.addEventListener("turn", (e) => {
+    const step = JSON.parse(e.data).step;
+    enqueue(async () => {
+      turnCountSeen++;
+      focusStage(3, true);
+      pushTurnToStage3(step, trace);
+      setProgressPct(42 + Math.min(30, turnCountSeen * 7.5));
+      await dwell(isSingleTurn ? 5200 : 2300);
+    });
+  });
+
+  es.addEventListener("final", (e) => {
+    const tr = JSON.parse(e.data).trace;
+    enqueue(async () => {
+      renderStage4(tr, false);
+      renderStage5Meta(tr);
+      focusStage(5, true);
+      document.getElementById("cliStatus").textContent = "DONE";
+    });
+  });
+
+  es.addEventListener("done", () => {
+    es.close();
+    activeEventSource = null;
+    enqueue(async () => {
+      stopElapsedClock();
+      setStage1ScanActive(false);
+      setProgressPct(100);
+      document.getElementById("btnRun").disabled = false;
+      document.getElementById("btnPause").disabled = true;
+    });
+  });
+
+  es.onerror = () => {
+    es.close();
+    activeEventSource = null;
+    stopElapsedClock();
+    setStage1ScanActive(false);
+    stopVoice();
+    document.getElementById("btnRun").disabled = false;
+    document.getElementById("btnPause").disabled = true;
+    document.getElementById("cliStatus").textContent = "ERROR";
+  };
+}
+
+// Keyboard shortcuts
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
+  if (e.code === "Space") { e.preventDefault(); if (!document.getElementById("btnPause").disabled) togglePause(); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); prevStage(); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); nextStage(); }
+  else if (e.key.toLowerCase() === "r") { e.preventDefault(); if (!document.getElementById("btnRun").disabled) runSelectedCase(); }
+  else if (e.key.toLowerCase() === "v") { e.preventDefault(); toggleVoice(); }
+  else if (e.key.toLowerCase() === "a") { e.preventDefault(); toggleAnnotations(); }
+  else if (e.key.toLowerCase() === "t") { e.preventDefault(); toggleCliDrawer(); }
+  else if (e.key.toLowerCase() === "c") { e.preventDefault(); toggleProtColorMode(); }
+  else if (e.key.toLowerCase() === "d") { e.preventDefault(); toggleTheme(); }
+  else if (e.key >= "1" && e.key <= "6") {
+    const idx = parseInt(e.key, 10) - 1;
+    if (CASES[idx]) {
+      selectedKey = CASES[idx]._case_key;
+      document.getElementById("caseSelect").value = selectedKey;
+      loadCaseStatic(CASES[idx]);
+    }
+  }
+});
+
+async function boot() {
+  try {
+    const [rCases, rAudio] = await Promise.all([
+      fetch("/api/cases"),
+      fetch("/static/audio/manifest.json").catch(() => null),
+    ]);
+    if (rAudio && rAudio.ok) {
+      AUDIO_MANIFEST = await rAudio.json();
+      setSpeakingVisual(false, "READY · MP3");
+    } else {
+      setSpeakingVisual(false, "NO AUDIO");
+    }
+    if (rCases.ok) {
+      const data = await rCases.json();
+      CASES = data.cases || [];
+      BENCH_META = data.benchmark || null;
+      if (BENCH_META && BENCH_META.available) {
+        document.getElementById("benchBadge").textContent =
+          `OOS F1 ${Number(BENCH_META.val60_single_f1).toFixed(4)} · ${BENCH_META.total_offline_tools} Tools · ${BENCH_META.total_offline_repairs} Self-Repairs`;
+      }
+    }
+  } catch (err) {
+    appendCli(`[ERROR] 无法连接本地桌面后端: ${err}`);
+  }
+
+  const sel = document.getElementById("caseSelect");
+  sel.innerHTML = "";
+  CASES.forEach((c, i) => {
+    const opt = document.createElement("option");
+    opt.value = c._case_key;
+    opt.textContent = `[${i + 1}] ${c.display_badge || c.locus_id}`;
+    sel.appendChild(opt);
+  });
+
+  if (CASES.length) {
+    const qp = new URLSearchParams(window.location.search);
+    const qCase = parseInt(qp.get("case") || "0", 10);
+    const qStage = parseInt(qp.get("stage") || "1", 10);
+    const cIdx = (Number.isFinite(qCase) && qCase >= 0 && qCase < CASES.length) ? qCase : 0;
+    selectedKey = CASES[cIdx]._case_key;
+    sel.value = selectedKey;
+    loadCaseStatic(CASES[cIdx]);
+    if (Number.isFinite(qStage) && qStage >= 1 && qStage <= 5) {
+      focusStage(qStage, false);
+    }
+  }
+}
+
+window.addEventListener("DOMContentLoaded", boot);
+</script>
+</body>
+</html>

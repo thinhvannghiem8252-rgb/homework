@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 IS-RNA-Scout v7.1 — 黑白灰学术出版级系统架构图 (Monochrome Publication Style)
@@ -11,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 from matplotlib import font_manager
 
-OUT_DIR = "/working_dir/c_18b694307e64f4d7/artifacts/file_generation/ttl=63d/output/academic_overhaul_pack/project/figures"
+OUT_DIR = str(Path(__file__).resolve().parents[2] / "project" / "figures")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
@@ -119,7 +120,7 @@ def main():
     ax.axis("off")
 
     # ── Top Title & Subtitle ─────────────────────────────────────────────
-    ax.text(50.0, 51.9, "IS-RNA-Scout v7.1 系统架构与神经-符号多模态智能体闭环",
+    ax.text(50.0, 51.9, "IS-RNA-Scout 系统架构与神经-符号多模态智能体闭环",
             ha="center", va="center", fontsize=15.0, fontweight="bold", color="#000000")
     ax.text(50.0, 49.6,
             "多模态物理感知  ·  分层贝叶斯后验校准与情景记忆路由  ·  护栏约束反事实决策  ·  离线三维结构同源确证",
@@ -181,7 +182,7 @@ def main():
         ax, bx2, 26.8, bw2, 17.2,
         "Layer 2 分层贝叶斯校准",
         ["样本外锁定（零窥探测试集）",
-         "dominant_flank_v7 经验先验",
+         "主侧翼统计先验（dominant_flank）",
          "输出：后验 P(y|E) 与熵 H",
          "跨模态 JS 散度与全候选袋"],
         fc="#F4F4F4", ec="#1A1A1A", lw=1.35
@@ -227,9 +228,9 @@ def main():
     )
     draw_box(
         ax, bx3, 27.0, bw3, 7.8,
-        "Tier 2 · 离线 4-bit 7B 主力（0% API）",
-        ["MMseqs2 零泄露 SFT + DPO 蒸馏",
-         "反事实离散动作与 BPE 约束解码"],
+        "Tier 2 · IS-RNA-Scout-7B 离线主力（0% API）",
+        ["四重零泄露双轨 SFT + 1:1 同前缀 DPO",
+         "A/B 门控 6/6 晋级 + 离线多轮工具调用"],
         fc="#FFFFFF", ec="#222222", lw=1.25, title_size=8.9, body_size=7.7
     )
     draw_box(

@@ -1,0 +1,10 @@
+[ruff-check]
+C:\Users\yang\Desktop\artificial intelligence project\src\run_agent.py:28:1: I001 [*] Import block is un-sorted or un-formatted
+C:\Users\yang\Desktop\artificial intelligence project\src\run_agent.py:31:44: F401 [*] `src.models.bayesian_calibrator.BayesianMultimodalFusion` imported but unused
+C:\Users\yang\Desktop\artificial intelligence project\src\run_agent.py:31:70: F401 [*] `src.models.bayesian_calibrator.TemperatureScaler` imported but unused
+C:\Users\yang\Desktop\artificial intelligence project\src\run_agent.py:32:48: F401 [*] `src.models.dual_brain_orchestrator.DualBrainOrchestrator` imported but unused
+C:\Users\yang\Desktop\artificial intelligence project\src\run_agent.py:146:9: SIM114 [*] Combine `if` branches using logical `or` operator
+C:\Users\yang\Desktop\artificial intelligence project\src\run_agent.py:183:16: BLE001 Do not catch blind exception: `Exception`
+C:\Users\yang\Desktop\artificial intelligence project\src\run_agent.py:369:16: BLE001 Do not catch blind exception: `Exception`
+Found 7 errors.
+[*] 5 fixable with `--fix`.

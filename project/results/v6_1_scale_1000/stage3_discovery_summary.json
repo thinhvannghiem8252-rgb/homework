@@ -1,0 +1,48 @@
+﻿{
+    "stage":  "Stage 3: Scale-1000 Dual-Loop TPN Discovery (Local 7B + Uncapped Cloud PVS-BoN-5)",
+    "dual_pfam_candidates_total":  2405,
+    "loci_with_real_empty_site_target_dna":  96,
+    "local_7b_completed":  2405,
+    "cloud_escalated_count":  1468,
+    "cloud_escalated_ratio":  0.6104,
+    "cloud_escalation_reasons":  {
+                                     "local_verify_fail":  408,
+                                     "is1111_subtype":  526,
+                                     "entropy_ge_0.45":  734,
+                                     "archaea":  367,
+                                     "empty_site_dual_loop":  90,
+                                     "remote_lt40":  91
+                                 },
+    "cloud_api_stats":  {
+                            "total_calls":  10,
+                            "total_retries":  0,
+                            "total_429":  0,
+                            "total_latency_sec":  14.6,
+                            "avg_latency_sec":  1.46,
+                            "total_prompt_tokens":  12595,
+                            "total_completion_tokens":  1304
+                        },
+    "final_positive_calls":  2232,
+    "final_4gate_active_fake_lt070":  1270,
+    "final_strict_active_fake_lt050":  960,
+    "final_strict_with_real_empty_site":  39,
+    "final_strict_high_tpn_dual_loop_ge28":  0,
+    "local_vs_cloud_ecological_comparison":  {
+                                                 "n_compared":  1468,
+                                                 "subtype_agreement_rate":  0.8474,
+                                                 "both_positive_count":  1295,
+                                                 "boundary_iou_ge080_rate_given_both_pos":  0.8085,
+                                                 "cloud_improved_tpn_count":  106
+                                             },
+    "remote_probe_track":  {
+                               "selected_ultra_clean_count":  0,
+                               "cloud_positive_count":  0,
+                               "api_stats":  {
+
+                                             }
+                           },
+    "total_elapsed_sec":  52.5,
+    "cloud_full_escalated_records":  1468,
+    "cloud_full_bon5_total_samples":  7340,
+    "cloud_api_stats_scope_note":  "cloud_api_stats and total_elapsed_sec reflect only the final checkpoint-resume batch (2 remaining loci x 5 = 10 calls); across all resume runs, 1,468 escalated loci (7,340 BoN-5 candidate samples) were evaluated."
+}

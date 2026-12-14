@@ -2,7 +2,7 @@
   "version": "v7.1_phase3_ncbi187_plan_a_strict_unseen",
   "frozen_policy": {
     "calibration_file": "results/v7_1_eval/v7_1_calibration_provenance.json",
-    "local_7b_adapter": "models/deepseek_r1_7b_v7_1_dpo",
+    "local_7b_adapter": "/home/ubuntu/Desktop/BME1322-人工智能project/models/deepseek_r1_7b_v7_1_dpo",
     "zero_leakage_protocol": "Stage 1 screens all 794 loci and tags is_strict_unseen (342 loci strictly excluded from v7.1 distill/SFT/DPO, val60, v6 pool300, cnn2d). Stage 2 Local 7B, Top-25 Cloud CF-BoN3, and Stage 3 AF3+Foldseek operate strictly within the 342 unseen loci."
   },
   "stage1_nollm": {
@@ -540,11 +540,11 @@
     }
   },
   "deliverables": {
-    "stage1_jsonl": "results/v7_1_phase3/phase3_stage1_nollm.jsonl",
-    "stage2_local7b_jsonl": "results/v7_1_phase3/phase3_stage2_local7b.jsonl",
-    "stage2_top25_cloud_jsonl": "results/v7_1_phase3/phase3_stage2_top25_cloud.jsonl",
-    "top25_csv": "results/v7_1_phase3/phase3_novel_candidates_top25.csv",
-    "af3_fasta": "results/v7_1_phase3/for_af3_top_candidates.fasta",
-    "case_studies_md": "results/v7_1_phase3/case_studies_top3.md"
+    "stage1_jsonl": "/home/ubuntu/Desktop/BME1322-人工智能project/results/v7_1_phase3/phase3_stage1_nollm.jsonl",
+    "stage2_local7b_jsonl": "/home/ubuntu/Desktop/BME1322-人工智能project/results/v7_1_phase3/phase3_stage2_local7b.jsonl",
+    "stage2_top25_cloud_jsonl": "/home/ubuntu/Desktop/BME1322-人工智能project/results/v7_1_phase3/phase3_stage2_top25_cloud.jsonl",
+    "top25_csv": "/home/ubuntu/Desktop/BME1322-人工智能project/results/v7_1_phase3/phase3_novel_candidates_top25.csv",
+    "af3_fasta": "/home/ubuntu/Desktop/BME1322-人工智能project/results/v7_1_phase3/for_af3_top_candidates.fasta",
+    "case_studies_md": "/home/ubuntu/Desktop/BME1322-人工智能project/results/v7_1_phase3/case_studies_top3.md"
   }
 }

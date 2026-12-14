@@ -1,6 +1,6 @@
 {
   "local_af3_available": true,
-  "foldseek_db": "data/foldseek_db/pdb",
+  "foldseek_db": "/home/ubuntu/Desktop/BME1322-人工智能project/data/foldseek_db/pdb",
   "candidates": {
     "L2_00261": {
       "locus_id": "L2_00261",
@@ -11,7 +11,7 @@
       "msa_depth": 256,
       "af3": {
         "job_name": "p3_l2_00261",
-        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_00261/p3_l2_00261_model.cif",
+        "model_cif": "/home/ubuntu/Desktop/BME1322-人工智能project/results/v7_1_phase3/af3/outputs/p3_l2_00261/p3_l2_00261_model.cif",
         "elapsed_sec": 95.6,
         "ptm": 0.86,
         "ranking_score": 0.86,
@@ -74,7 +74,7 @@
       "msa_depth": 256,
       "af3": {
         "job_name": "p3_l2_00712",
-        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_00712/p3_l2_00712_model.cif",
+        "model_cif": "/home/ubuntu/Desktop/BME1322-人工智能project/results/v7_1_phase3/af3/outputs/p3_l2_00712/p3_l2_00712_model.cif",
         "elapsed_sec": 88.9,
         "ptm": 0.86,
         "ranking_score": 0.86,
@@ -137,7 +137,7 @@
       "msa_depth": 256,
       "af3": {
         "job_name": "p3_l2_00991",
-        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_00991/p3_l2_00991_model.cif",
+        "model_cif": "/home/ubuntu/Desktop/BME1322-人工智能project/results/v7_1_phase3/af3/outputs/p3_l2_00991/p3_l2_00991_model.cif",
         "elapsed_sec": 86.7,
         "ptm": 0.81,
         "ranking_score": 0.84,
@@ -200,7 +200,7 @@
       "msa_depth": 256,
       "af3": {
         "job_name": "p3_l2_01406",
-        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_01406/p3_l2_01406_model.cif",
+        "model_cif": "/home/ubuntu/Desktop/BME1322-人工智能project/results/v7_1_phase3/af3/outputs/p3_l2_01406/p3_l2_01406_model.cif",
         "elapsed_sec": 59.1,
         "ptm": 0.77,
         "ranking_score": 0.8,
@@ -263,7 +263,7 @@
       "msa_depth": 256,
       "af3": {
         "job_name": "p3_l2_00984",
-        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_00984/p3_l2_00984_model.cif",
+        "model_cif": "/home/ubuntu/Desktop/BME1322-人工智能project/results/v7_1_phase3/af3/outputs/p3_l2_00984/p3_l2_00984_model.cif",
         "elapsed_sec": 86.7,
         "ptm": 0.79,
         "ranking_score": 0.82,
@@ -326,7 +326,7 @@
       "msa_depth": 256,
       "af3": {
         "job_name": "p3_l2_00185",
-        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_00185/p3_l2_00185_model.cif",
+        "model_cif": "/home/ubuntu/Desktop/BME1322-人工智能project/results/v7_1_phase3/af3/outputs/p3_l2_00185/p3_l2_00185_model.cif",
         "elapsed_sec": 86.6,
         "ptm": 0.82,
         "ranking_score": 0.85,
@@ -389,7 +389,7 @@
       "msa_depth": 256,
       "af3": {
         "job_name": "p3_l2_00366",
-        "model_cif": "results/v7_1_phase3/af3/outputs/p3_l2_00366/p3_l2_00366_model.cif",
+        "model_cif": "/home/ubuntu/Desktop/BME1322-人工智能project/results/v7_1_phase3/af3/outputs/p3_l2_00366/p3_l2_00366_model.cif",
         "elapsed_sec": 86.8,
         "ptm": 0.78,
         "ranking_score": 0.79,

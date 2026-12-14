@@ -1,0 +1,101 @@
+{
+  "elapsed_sec": 160.19,
+  "note": "val_internal_60 lacks genomic true_ncrna_start/end coordinates; evaluating 3-class F1, Hard Neg FPR, Polarity Accuracy, and Online Verifier Pass Rate (physical folding validity).",
+  "val60_all_60": {
+    "v7_0_no_llm": {
+      "n": 60,
+      "macro_f1": 0.6952,
+      "is110_f1": 0.4516,
+      "is1111_f1": 0.8649,
+      "negative_f1": 0.7692,
+      "hard_neg_fpr": 0.0,
+      "polarity_acc": 0.575,
+      "verifier_pass_rate": 0.8833,
+      "pos_median_rna_len": 279.0,
+      "pos_lt_195_count": 6
+    },
+    "v7_1_nollm": {
+      "n": 60,
+      "macro_f1": 0.6998,
+      "is110_f1": 0.4,
+      "is1111_f1": 0.9302,
+      "negative_f1": 0.7692,
+      "hard_neg_fpr": 0.0,
+      "polarity_acc": 0.625,
+      "verifier_pass_rate": 0.9333,
+      "pos_median_rna_len": 307.5,
+      "pos_lt_195_count": 2
+    }
+  },
+  "val60_strict_oos_41": {
+    "v7_0_no_llm": {
+      "n": 41,
+      "macro_f1": 0.6204,
+      "is110_f1": 0.4444,
+      "is1111_f1": 0.6667,
+      "negative_f1": 0.75,
+      "hard_neg_fpr": 0.0,
+      "polarity_acc": 0.4231,
+      "verifier_pass_rate": 0.878,
+      "pos_median_rna_len": 317.0,
+      "pos_lt_195_count": 5
+    },
+    "v7_1_nollm": {
+      "n": 41,
+      "macro_f1": 0.7015,
+      "is110_f1": 0.4545,
+      "is1111_f1": 0.9,
+      "negative_f1": 0.75,
+      "hard_neg_fpr": 0.0,
+      "polarity_acc": 0.5385,
+      "verifier_pass_rate": 0.9268,
+      "pos_median_rna_len": 317.0,
+      "pos_lt_195_count": 1
+    }
+  },
+  "pred_diffs_v70_vs_v71": [
+    [
+      "L2_SUPP_IS1111_063_ISRel9",
+      "IS1111",
+      "IS110",
+      "IS1111",
+      true
+    ],
+    [
+      "L2_01050",
+      "IS110",
+      "IS110",
+      "IS1111",
+      true
+    ],
+    [
+      "L2_01533",
+      "IS1111",
+      "IS110",
+      "IS1111",
+      true
+    ],
+    [
+      "L2_00333",
+      "IS110",
+      "IS110",
+      "IS1111",
+      false
+    ],
+    [
+      "L2_SUPP_IS1111_057_ISRel9",
+      "IS1111",
+      "IS110",
+      "IS1111",
+      true
+    ],
+    [
+      "L2_SUPP_IS1111_006_ISRel9",
+      "IS1111",
+      "IS110",
+      "IS1111",
+      true
+    ]
+  ],
+  "multi_orf_detected_count": 0
+}

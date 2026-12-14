@@ -1,0 +1,10 @@
+[ruff-check]
+C:\Users\yang\Desktop\artificial intelligence project\scripts\v7_3\sync_and_rebuild_final_deliverables.py:77:5: F841 Local variable `p3_p20` is assigned to but never used
+C:\Users\yang\Desktop\artificial intelligence project\scripts\v7_3\sync_and_rebuild_final_deliverables.py:79:5: F841 Local variable `l3_p30` is assigned to but never used
+C:\Users\yang\Desktop\artificial intelligence project\scripts\v7_3\sync_and_rebuild_final_deliverables.py:80:5: F841 Local variable `v60_p30` is assigned to but never used
+C:\Users\yang\Desktop\artificial intelligence project\scripts\v7_3\sync_and_rebuild_final_deliverables.py:81:5: F841 Local variable `v60_p50` is assigned to but never used
+C:\Users\yang\Desktop\artificial intelligence project\scripts\v7_3\sync_and_rebuild_final_deliverables.py:96:19: RUF046 Value being cast to `int` is already an integer
+C:\Users\yang\Desktop\artificial intelligence project\scripts\v7_3\sync_and_rebuild_final_deliverables.py:413:12: PLW1510 `subprocess.run` without explicit `check` argument
+C:\Users\yang\Desktop\artificial intelligence project\scripts\v7_3\sync_and_rebuild_final_deliverables.py:469:50: FURB167 [*] Use of regular expression alias `re.M`
+Found 7 errors.
+[*] 1 fixable with `--fix` (5 unsafe fixes available with `--fix --unsafe-fixes`).

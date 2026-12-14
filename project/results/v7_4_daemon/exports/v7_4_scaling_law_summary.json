@@ -1,0 +1,188 @@
+{
+  "overall": {
+    "K=1": {
+      "n_loci": 181,
+      "oracle_pass_at_k": 0.8646,
+      "pvs_bon_acc": 0.8785,
+      "pvs_bon_verifier_pass_rate": 0.9282,
+      "pvs_bon_macro_f1": 0.8951,
+      "pvs_bon_mean_iou": 0.602
+    },
+    "K=2": {
+      "n_loci": 181,
+      "oracle_pass_at_k": 0.9144,
+      "pvs_bon_acc": 0.9061,
+      "pvs_bon_verifier_pass_rate": 0.9669,
+      "pvs_bon_macro_f1": 0.9044,
+      "pvs_bon_mean_iou": 0.6121
+    },
+    "K=4": {
+      "n_loci": 181,
+      "oracle_pass_at_k": 0.9466,
+      "pvs_bon_acc": 0.9171,
+      "pvs_bon_verifier_pass_rate": 0.989,
+      "pvs_bon_macro_f1": 0.8875,
+      "pvs_bon_mean_iou": 0.5763
+    },
+    "K=8": {
+      "n_loci": 181,
+      "oracle_pass_at_k": 0.9669,
+      "pvs_bon_acc": 0.9171,
+      "pvs_bon_verifier_pass_rate": 0.9945,
+      "pvs_bon_macro_f1": 0.8692,
+      "pvs_bon_mean_iou": 0.5521
+    }
+  },
+  "by_dataset": {
+    "layer3_50": {
+      "K=1": {
+        "n_loci": 50,
+        "oracle_pass_at_k": 0.9,
+        "pvs_bon_acc": 0.9,
+        "pvs_bon_verifier_pass_rate": 0.98,
+        "pvs_bon_macro_f1": 0.8885,
+        "pvs_bon_mean_iou": 0.6511
+      },
+      "K=2": {
+        "n_loci": 50,
+        "oracle_pass_at_k": 0.94,
+        "pvs_bon_acc": 0.94,
+        "pvs_bon_verifier_pass_rate": 1.0,
+        "pvs_bon_macro_f1": 0.9333,
+        "pvs_bon_mean_iou": 0.7106
+      },
+      "K=4": {
+        "n_loci": 50,
+        "oracle_pass_at_k": 0.9651,
+        "pvs_bon_acc": 0.92,
+        "pvs_bon_verifier_pass_rate": 1.0,
+        "pvs_bon_macro_f1": 0.9111,
+        "pvs_bon_mean_iou": 0.6622
+      },
+      "K=8": {
+        "n_loci": 50,
+        "oracle_pass_at_k": 0.98,
+        "pvs_bon_acc": 0.92,
+        "pvs_bon_verifier_pass_rate": 1.0,
+        "pvs_bon_macro_f1": 0.9107,
+        "pvs_bon_mean_iou": 0.6472
+      }
+    },
+    "layer3b_30": {
+      "K=1": {
+        "n_loci": 30,
+        "oracle_pass_at_k": 0.85,
+        "pvs_bon_acc": 0.8667,
+        "pvs_bon_verifier_pass_rate": 0.9333,
+        "pvs_bon_macro_f1": 0.866,
+        "pvs_bon_mean_iou": 0.6187
+      },
+      "K=2": {
+        "n_loci": 30,
+        "oracle_pass_at_k": 0.8714,
+        "pvs_bon_acc": 0.8667,
+        "pvs_bon_verifier_pass_rate": 0.9667,
+        "pvs_bon_macro_f1": 0.866,
+        "pvs_bon_mean_iou": 0.6176
+      },
+      "K=4": {
+        "n_loci": 30,
+        "oracle_pass_at_k": 0.8833,
+        "pvs_bon_acc": 0.8667,
+        "pvs_bon_verifier_pass_rate": 0.9667,
+        "pvs_bon_macro_f1": 0.866,
+        "pvs_bon_mean_iou": 0.6204
+      },
+      "K=8": {
+        "n_loci": 30,
+        "oracle_pass_at_k": 0.9,
+        "pvs_bon_acc": 0.8333,
+        "pvs_bon_verifier_pass_rate": 0.9667,
+        "pvs_bon_macro_f1": 0.8315,
+        "pvs_bon_mean_iou": 0.5752
+      }
+    },
+    "phase3_fail60": {
+      "K=1": {
+        "n_loci": 60,
+        "oracle_pass_at_k": 0.8521,
+        "pvs_bon_acc": 0.8333,
+        "pvs_bon_verifier_pass_rate": 0.8333
+      },
+      "K=2": {
+        "n_loci": 60,
+        "oracle_pass_at_k": 0.9238,
+        "pvs_bon_acc": 0.9167,
+        "pvs_bon_verifier_pass_rate": 0.9167
+      },
+      "K=4": {
+        "n_loci": 60,
+        "oracle_pass_at_k": 0.975,
+        "pvs_bon_acc": 0.9833,
+        "pvs_bon_verifier_pass_rate": 0.9833
+      },
+      "K=8": {
+        "n_loci": 60,
+        "oracle_pass_at_k": 1.0,
+        "pvs_bon_acc": 1.0,
+        "pvs_bon_verifier_pass_rate": 1.0
+      }
+    },
+    "val60_oos41": {
+      "K=1": {
+        "n_loci": 41,
+        "oracle_pass_at_k": 0.8506,
+        "pvs_bon_acc": 0.9268,
+        "pvs_bon_verifier_pass_rate": 1.0,
+        "pvs_bon_macro_f1": 0.9219,
+        "pvs_bon_mean_iou": 0.0
+      },
+      "K=2": {
+        "n_loci": 41,
+        "oracle_pass_at_k": 0.9007,
+        "pvs_bon_acc": 0.878,
+        "pvs_bon_verifier_pass_rate": 1.0,
+        "pvs_bon_macro_f1": 0.8912,
+        "pvs_bon_mean_iou": 0.0
+      },
+      "K=4": {
+        "n_loci": 41,
+        "oracle_pass_at_k": 0.9286,
+        "pvs_bon_acc": 0.8537,
+        "pvs_bon_verifier_pass_rate": 1.0,
+        "pvs_bon_macro_f1": 0.8698,
+        "pvs_bon_mean_iou": 0.0
+      },
+      "K=8": {
+        "n_loci": 41,
+        "oracle_pass_at_k": 0.9512,
+        "pvs_bon_acc": 0.8537,
+        "pvs_bon_verifier_pass_rate": 1.0,
+        "pvs_bon_macro_f1": 0.837,
+        "pvs_bon_mean_iou": 0.0
+      }
+    }
+  },
+  "lats_hard_loci": {
+    "layer3_50": {
+      "n_loci": 6,
+      "verifier_pass_rate": 1.0,
+      "accuracy": 1.0
+    },
+    "layer3b_30": {
+      "n_loci": 9,
+      "verifier_pass_rate": 0.8889,
+      "accuracy": 0.5556
+    },
+    "phase3_fail60": {
+      "n_loci": 60,
+      "verifier_pass_rate": 0.8667,
+      "accuracy": 0.8667
+    },
+    "val60_oos41": {
+      "n_loci": 10,
+      "verifier_pass_rate": 1.0,
+      "accuracy": 0.5
+    }
+  }
+}

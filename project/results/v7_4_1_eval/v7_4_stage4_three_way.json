@@ -1,0 +1,30 @@
+{
+  "v7_1_nollm": {
+    "orig_n": 100,
+    "orig_tpr_exact": 0.0,
+    "orig_positive_call_rate": 1.0,
+    "decoy_n": 100,
+    "decoy_fpr": 1.0,
+    "decoy_rejection_rate": 0.0,
+    "selectivity_gap_tpr_minus_fpr": 0.0
+  },
+  "v7_4_agent_7b_local": {
+    "orig_n": 100,
+    "orig_tpr_exact": 0.0,
+    "orig_positive_call_rate": 0.98,
+    "decoy_n": 100,
+    "decoy_fpr": 1.0,
+    "decoy_rejection_rate": 0.0,
+    "selectivity_gap_tpr_minus_fpr": -0.02
+  },
+  "cloud_guarded_react": {
+    "version": "v7.4_stage4_real_refold_adversarial",
+    "original_positive_n": 100,
+    "original_positive_tpr_exact": 0.76,
+    "original_positive_call_rate": 0.95,
+    "dinuc_shuffled_decoy_n": 100,
+    "dinuc_shuffled_decoy_fpr": 0.96,
+    "dinuc_shuffled_decoy_rejection_rate": 0.04,
+    "selectivity_gap_tpr_minus_fpr": -0.01
+  }
+}

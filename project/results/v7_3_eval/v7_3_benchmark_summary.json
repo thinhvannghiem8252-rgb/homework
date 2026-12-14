@@ -1,0 +1,488 @@
+{
+  "version": "v7.3_local_7b_aligned_constrained",
+  "datasets": {
+    "layer3_50": {
+      "n_total": 50,
+      "macro_f1_3class": 0.8443,
+      "macro_f1_ci95": [
+        0.7292,
+        0.9375
+      ],
+      "per_class_f1": {
+        "NEGATIVE": 1.0,
+        "IS110": 0.7742,
+        "IS1111": 0.7586
+      },
+      "hard_neg_fpr": 0.0,
+      "hard_neg_fp_count": 0,
+      "is200_tnpb_blocked": "6/6",
+      "is200_tnpb_intercept_rate": 1.0,
+      "polarity_accuracy_30pos": 0.7,
+      "mean_iou": 0.5698,
+      "mean_iou_ci95": [
+        0.4152,
+        0.7108
+      ],
+      "median_iou": 0.7716,
+      "iou_ge_0_8_rate": 0.4333,
+      "iou_ge_0_9_rate": 0.3,
+      "mae_5p_bp": 626.43,
+      "median_ae_5p_bp": 45.5,
+      "mae_3p_bp": 641.37,
+      "median_ae_3p_bp": 23.5,
+      "valid_json_rate": 1.0,
+      "conditional_numeric_hallucination_rate": 0.0,
+      "cloud_api_call_count": 0,
+      "cloud_api_call_ratio": 0.0,
+      "mean_latency_sec": 28.587,
+      "mean_retries": 0.0,
+      "tpn_tier_counts": {
+        "UNKNOWN": 30
+      },
+      "per_locus_positive_boundary": [
+        {
+          "locus_id": "GS_IS110_01_IS621",
+          "subtype": "IS110",
+          "iou": 0.7902,
+          "err_5p_bp": 47,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "GS_IS110_02_IS1000A",
+          "subtype": "IS110",
+          "iou": 0.9949,
+          "err_5p_bp": 1,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "GS_IS110_03_IS1547",
+          "subtype": "IS110",
+          "iou": 0.9108,
+          "err_5p_bp": 24,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "GS_IS110_04_IS1663",
+          "subtype": "IS110",
+          "iou": 0.0,
+          "err_5p_bp": 1202,
+          "err_3p_bp": 1190
+        },
+        {
+          "locus_id": "GS_IS110_05_IS2112",
+          "subtype": "IS110",
+          "iou": 0.8041,
+          "err_5p_bp": 48,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "GS_IS110_06_IS492",
+          "subtype": "IS110",
+          "iou": 0.987,
+          "err_5p_bp": 3,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "GS_IS110_07_ISAar16",
+          "subtype": "IS110",
+          "iou": 0.0,
+          "err_5p_bp": 1380,
+          "err_3p_bp": 1393
+        },
+        {
+          "locus_id": "GS_IS110_08_ISAfe3",
+          "subtype": "IS110",
+          "iou": 0.7529,
+          "err_5p_bp": 63,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "GS_IS110_09_ISAisp4",
+          "subtype": "IS110",
+          "iou": 0.0,
+          "err_5p_bp": 1530,
+          "err_3p_bp": 1487
+        },
+        {
+          "locus_id": "GS_IS110_10_ISAli16",
+          "subtype": "IS110",
+          "iou": 0.0,
+          "err_5p_bp": 1141,
+          "err_3p_bp": 1211
+        },
+        {
+          "locus_id": "GS_IS110_11_ISArsp3",
+          "subtype": "IS110",
+          "iou": 0.0,
+          "err_5p_bp": 1540,
+          "err_3p_bp": 1679
+        },
+        {
+          "locus_id": "GS_IS110_12_ISAzo22",
+          "subtype": "IS110",
+          "iou": 0.6523,
+          "err_5p_bp": 97,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "GS_IS110_13_ISBcen8",
+          "subtype": "IS110",
+          "iou": 0.8189,
+          "err_5p_bp": 44,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "GS_IS110_14_ISBth166",
+          "subtype": "IS110",
+          "iou": 0.9251,
+          "err_5p_bp": 29,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "GS_IS110_15_ISChy1",
+          "subtype": "IS110",
+          "iou": 0.5859,
+          "err_5p_bp": 147,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "GS_IS1111_01_ISEc11",
+          "subtype": "IS1111",
+          "iou": 0.0,
+          "err_5p_bp": 3473,
+          "err_3p_bp": 3590
+        },
+        {
+          "locus_id": "GS_IS1111_02_ISPa11",
+          "subtype": "IS1111",
+          "iou": 0.9892,
+          "err_5p_bp": 0,
+          "err_3p_bp": 3
+        },
+        {
+          "locus_id": "GS_IS1111_03_IS1111A",
+          "subtype": "IS1111",
+          "iou": 0.7332,
+          "err_5p_bp": 0,
+          "err_3p_bp": 99
+        },
+        {
+          "locus_id": "GS_IS1111_04_IS4321L",
+          "subtype": "IS1111",
+          "iou": 0.0,
+          "err_5p_bp": 4315,
+          "err_3p_bp": 4341
+        },
+        {
+          "locus_id": "GS_IS1111_05_IS1492",
+          "subtype": "IS1111",
+          "iou": 0.0,
+          "err_5p_bp": 1250,
+          "err_3p_bp": 1361
+        },
+        {
+          "locus_id": "GS_IS1111_06_IS1618",
+          "subtype": "IS1111",
+          "iou": 0.8436,
+          "err_5p_bp": 0,
+          "err_3p_bp": 48
+        },
+        {
+          "locus_id": "GS_IS1111_07_IS1111C",
+          "subtype": "IS1111",
+          "iou": 0.7936,
+          "err_5p_bp": 0,
+          "err_3p_bp": 71
+        },
+        {
+          "locus_id": "GS_IS1111_08_IS884",
+          "subtype": "IS1111",
+          "iou": 0.9789,
+          "err_5p_bp": 0,
+          "err_3p_bp": 6
+        },
+        {
+          "locus_id": "GS_IS1111_09_ISAcp5",
+          "subtype": "IS1111",
+          "iou": 0.7113,
+          "err_5p_bp": 0,
+          "err_3p_bp": 110
+        },
+        {
+          "locus_id": "GS_IS1111_10_ISAfe1",
+          "subtype": "IS1111",
+          "iou": 0.0,
+          "err_5p_bp": 1158,
+          "err_3p_bp": 1294
+        },
+        {
+          "locus_id": "GS_IS1111_11_ISAs16",
+          "subtype": "IS1111",
+          "iou": 0.946,
+          "err_5p_bp": 0,
+          "err_3p_bp": 17
+        },
+        {
+          "locus_id": "GS_IS1111_12_ISAve1",
+          "subtype": "IS1111",
+          "iou": 0.0,
+          "err_5p_bp": 1301,
+          "err_3p_bp": 1305
+        },
+        {
+          "locus_id": "GS_IS1111_13_ISAzvi2",
+          "subtype": "IS1111",
+          "iou": 0.9899,
+          "err_5p_bp": 0,
+          "err_3p_bp": 3
+        },
+        {
+          "locus_id": "GS_IS1111_14_IS5075",
+          "subtype": "IS1111",
+          "iou": 0.9884,
+          "err_5p_bp": 0,
+          "err_3p_bp": 3
+        },
+        {
+          "locus_id": "GS_IS1111_15_ISAzs4",
+          "subtype": "IS1111",
+          "iou": 0.8986,
+          "err_5p_bp": 0,
+          "err_3p_bp": 30
+        }
+      ],
+      "schema_error_counts": {
+        "att0_ERR_INVALID_JSON": 0,
+        "att0_ERR_MISSING_FIELDS": 0,
+        "final_ERR_INVALID_JSON": 0,
+        "final_ERR_MISSING_FIELDS": 0
+      },
+      "total_elapsed_sec": 1430.8
+    },
+    "layer3b_30": {
+      "n_total": 30,
+      "macro_f1_3class": 0.8653,
+      "macro_f1_ci95": [
+        0.7306,
+        0.9683
+      ],
+      "per_class_f1": {
+        "NEGATIVE": 1.0,
+        "IS110": 0.8182,
+        "IS1111": 0.7778
+      },
+      "hard_neg_fpr": 0.0,
+      "hard_neg_fp_count": 0,
+      "is200_tnpb_blocked": "3/3",
+      "is200_tnpb_intercept_rate": 1.0,
+      "polarity_accuracy_30pos": 0.8,
+      "mean_iou": 0.6422,
+      "mean_iou_ci95": [
+        0.4698,
+        0.7929
+      ],
+      "median_iou": 0.7927,
+      "iou_ge_0_8_rate": 0.5,
+      "iou_ge_0_9_rate": 0.35,
+      "mae_5p_bp": 299.4,
+      "median_ae_5p_bp": 44.0,
+      "mae_3p_bp": 281.45,
+      "median_ae_3p_bp": 2.0,
+      "valid_json_rate": 1.0,
+      "conditional_numeric_hallucination_rate": 0.0,
+      "cloud_api_call_count": 0,
+      "cloud_api_call_ratio": 0.0,
+      "mean_latency_sec": 29.521,
+      "mean_retries": 0.0,
+      "tpn_tier_counts": {
+        "UNKNOWN": 20
+      },
+      "per_locus_positive_boundary": [
+        {
+          "locus_id": "L3B_IS110_01_ISBmu4",
+          "subtype": "IS110",
+          "iou": 0.435,
+          "err_5p_bp": 252,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "L3B_IS110_02_ISCaa7",
+          "subtype": "IS110",
+          "iou": 0.7577,
+          "err_5p_bp": 86,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "L3B_IS110_03_ISEnfa110",
+          "subtype": "IS110",
+          "iou": 0.0,
+          "err_5p_bp": 1484,
+          "err_3p_bp": 1415
+        },
+        {
+          "locus_id": "L3B_IS110_04_ISFnu3",
+          "subtype": "IS110",
+          "iou": 0.539,
+          "err_5p_bp": 124,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "L3B_IS110_05_ISFnu4",
+          "subtype": "IS110",
+          "iou": 0.944,
+          "err_5p_bp": 15,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "L3B_IS110_06_ISKol6",
+          "subtype": "IS110",
+          "iou": 0.5479,
+          "err_5p_bp": 170,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "L3B_IS110_07_ISBli24",
+          "subtype": "IS110",
+          "iou": 0.607,
+          "err_5p_bp": 123,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "L3B_IS110_08_ISBli31",
+          "subtype": "IS110",
+          "iou": 0.894,
+          "err_5p_bp": 37,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "L3B_IS110_09_ISBli6",
+          "subtype": "IS110",
+          "iou": 0.8277,
+          "err_5p_bp": 51,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "L3B_IS110_10_ISCps7",
+          "subtype": "IS110",
+          "iou": 0.9345,
+          "err_5p_bp": 15,
+          "err_3p_bp": 0
+        },
+        {
+          "locus_id": "L3B_IS1111_01_ISAzvi3",
+          "subtype": "IS1111",
+          "iou": 0.9886,
+          "err_5p_bp": 0,
+          "err_3p_bp": 3
+        },
+        {
+          "locus_id": "L3B_IS1111_02_ISAzvi4",
+          "subtype": "IS1111",
+          "iou": 0.9882,
+          "err_5p_bp": 0,
+          "err_3p_bp": 3
+        },
+        {
+          "locus_id": "L3B_IS1111_03_ISBcen1",
+          "subtype": "IS1111",
+          "iou": 0.5778,
+          "err_5p_bp": 0,
+          "err_3p_bp": 190
+        },
+        {
+          "locus_id": "L3B_IS1111_04_ISBcen2",
+          "subtype": "IS1111",
+          "iou": 0.0,
+          "err_5p_bp": 1286,
+          "err_3p_bp": 1289
+        },
+        {
+          "locus_id": "L3B_IS1111_05_ISBcen3",
+          "subtype": "IS1111",
+          "iou": 0.0,
+          "err_5p_bp": 1182,
+          "err_3p_bp": 1326
+        },
+        {
+          "locus_id": "L3B_IS1111_06_ISBcen4",
+          "subtype": "IS1111",
+          "iou": 0.9851,
+          "err_5p_bp": 0,
+          "err_3p_bp": 4
+        },
+        {
+          "locus_id": "L3B_IS1111_07_ISBdi11",
+          "subtype": "IS1111",
+          "iou": 0.8649,
+          "err_5p_bp": 0,
+          "err_3p_bp": 30
+        },
+        {
+          "locus_id": "L3B_IS1111_08_ISBfun1",
+          "subtype": "IS1111",
+          "iou": 0.0,
+          "err_5p_bp": 1163,
+          "err_3p_bp": 1356
+        },
+        {
+          "locus_id": "L3B_IS1111_09_ISBj19",
+          "subtype": "IS1111",
+          "iou": 0.954,
+          "err_5p_bp": 0,
+          "err_3p_bp": 12
+        },
+        {
+          "locus_id": "L3B_IS1111_10_ISBj4",
+          "subtype": "IS1111",
+          "iou": 0.9977,
+          "err_5p_bp": 0,
+          "err_3p_bp": 1
+        }
+      ],
+      "schema_error_counts": {
+        "att0_ERR_INVALID_JSON": 0,
+        "att0_ERR_MISSING_FIELDS": 0,
+        "final_ERR_INVALID_JSON": 0,
+        "final_ERR_MISSING_FIELDS": 0
+      },
+      "total_elapsed_sec": 887.0
+    }
+  },
+  "val60_strict_oos_41": {
+    "n": 41,
+    "macro_f1_3class": 0.8917,
+    "macro_f1_ci95": [
+      0.7778,
+      0.9735
+    ],
+    "per_class_f1": {
+      "NEGATIVE": 1.0,
+      "IS110": 0.875,
+      "IS1111": 0.8
+    },
+    "hard_neg_fpr": 0.0,
+    "polarity_acc": 0.8462,
+    "valid_json_rate": 1.0,
+    "verifier_pass_rate": 0.9268,
+    "conditional_numeric_hallucination_rate": 0.0,
+    "mean_latency_sec": 28.978,
+    "note_boundary": "val_60 lacks single-base RNA ground-truth coordinates; IoU is N/A."
+  },
+  "ab_gate_vs_v7_1_local_7b": {
+    "checks": {
+      "l3_f1_ge_v71": false,
+      "l3b_f1_gt_v71": true,
+      "l3b_iou_ge_v71": true,
+      "zero_fpr_both": true,
+      "zero_halluc_all": true,
+      "val60_oos_strong": true
+    },
+    "decision": "KEEP_V7_1_FROZEN_MAINLINE",
+    "v7_1_ref": {
+      "l3_f1": 0.9111,
+      "l3_iou": 0.6665,
+      "l3b_f1": 0.8647,
+      "l3b_iou": 0.6091
+    }
+  }
+}

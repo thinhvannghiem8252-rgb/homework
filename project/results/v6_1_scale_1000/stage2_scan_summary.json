@@ -1,0 +1,36 @@
+{
+  "stage": "Stage 2: Dual-Pfam Pre-Screening + Ultra-Remote Probe Track (Plan A+)",
+  "genomes_scanned": 978,
+  "total_orfs_ge120aa": 3167141,
+  "genomes_with_any_hmmer_hit": 727,
+  "genomes_with_dual_pfam_ge280": 415,
+  "raw_hmmer_hits_total": 4159,
+  "raw_hmmer_pf01548_only": 701,
+  "raw_hmmer_pf02371_only": 946,
+  "raw_hmmer_dual_all_lengths": 2512,
+  "main_track_dual_pfam_ge280_count": 2405,
+  "main_track_retention_vs_raw_hmmer": 0.5783,
+  "main_track_domain_breakdown": {
+    "bacteria": 2030,
+    "archaea": 375
+  },
+  "main_track_top15_genera": {
+    "Bradyrhizobium": 414,
+    "Saccharolobus": 235,
+    "Lactobacillus": 204,
+    "Mycobacterium": 170,
+    "Rhizobium": 137,
+    "Neisseria": 115,
+    "Staphylococcus": 115,
+    "Burkholderia": 103,
+    "Pseudomonas": 94,
+    "Methanosarcina": 92,
+    "Streptomyces": 82,
+    "Enterococcus": 69,
+    "Caulobacter": 59,
+    "Escherichia": 57,
+    "Salmonella": 51
+  },
+  "remote_probe_single_pfam_e1e10_ge280_count": 33,
+  "elapsed_sec": 485.0
+}

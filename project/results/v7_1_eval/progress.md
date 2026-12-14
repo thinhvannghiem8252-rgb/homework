@@ -1,0 +1,21 @@
+# Progress Log (IS-RNA-Scout v7.1)
+
+- [2026-12-03 17:52] Initialized `task_plan.md`, `findings.md`, `progress.md` in `results/v7_1_eval/`.
+- [2026-12-03 17:56] Step 0 Pure Layer 2 calibration completed (`results/v7_1_eval/v7_1_calibration_provenance.json`, `peeking_layer3_or_layer3b=False`): locked `t_in=0.95, t_ood=1.85, cnn2d_class_prior=[0.7059, 0.1765, 0.1176], power=1.0, entropy_threshold=0.65, modal_js_threshold=0.20` (`val60 Macro-F1: 0.6732 -> 0.8302, FPR=0.0`).
+- [2026-12-03 18:15] Verified `multi_orf_evidence.py` on pure Layer 2 (`pool60` exact): `Cls Acc = 58/60 (0.9667), Neg FP = 0/20, Exact-Boundary Mean IoU = 0.8729`.
+- [2026-12-03 18:28] Applied 6 targeted fixes (`is_base_best_orf` s2 preservation, explicit `c2d_fake/c2d_110/c2d_1111` prompt keys, `FLANK_TOPOLOGY_VS_ESM_CONFLICT`, `IndexError` negative guard, compact packet, think-wrap formatter); all 26 pytest tests passed (`5.91s`).
+- [2026-12-03 18:34] Offline Foldseek + PDB (`2.17 GiB`) installed & verified (`results/v7_1_eval/offline_foldseek_hits.json`): `S1K_01157` (`fident=0.24`, `E=7.971e-21`, `prob=1.0`, `tTM=0.8727`) and `L2_01230` (`fident=0.376`, `E=5.912e-26`, `prob=1.0`, `tTM=0.9217`) both top-matched PDB `8wt9_D / 8wt7_C / 8wt6_D`.
+- [2026-12-03 19:10] Step 0 OOS Layer 2 recalibration (excluding `cnn2d` train IDs; `val60 OOS n=41`, `pool300 OOS n=151`, `peeking_layer3_or_layer3b=False`): locked `t_in=0.85, t_ood=1.85, cnn2d_class_prior=[0.7059, 0.1765, 0.1176], cnn2d_likelihood_power=0.65, entropy_threshold=0.68, modal_js_threshold=0.3`.
+- [2026-12-03 19:36] Phase A Round 1 (`task-775`, `v7_1_benchmark_summary_round1.json`) stopped at Gate (`FAIL_STOP_BEFORE_PHASE_B`): `v7_1_selective` L3 Macro-F1=0.8661, MeanIoU=0.5271. Diagnosed 5 generic structural causes (proximal ORF unpinning, missing 2mm RE IR anchors, short-stub `pre_beam` bias, `route<->side` mismatch, trimming DNA-anchored guide tails).
+- [2026-12-03 20:28] Phase A Round 2 (`task-856`, `v7_1_benchmark_summary.json`) completed & paused before Phase B (`PAUSE_BEFORE_PHASE_B`): L3 `v7_1_nollm` `MacroF1=0.8878 / MeanIoU=0.6451` (Med 5'/3'=19.0/3.0), `v7_1_full` `0.8857 / 0.6500`; L3b `v7_1_nollm` `0.9327 / 0.6663`, `v7_1_full` `0.9327 / 0.6877`. Gate passed all absolute thresholds (`L3>=0.86`, `MeanIoU>=0.62`, `FPR=0.0`, `Full>=0.86`) but tripped relative checks vs surging `nollm` (`l3_no_negative_escalation` 0.8857 vs 0.8878; `l3b_no_severe_regression` 0.8995 vs 0.9327 on `L3B_IS110_05_ISFnu4 -> NEGATIVE`).
+- [2026-12-03 20:36] Generalization check on `Layer 2 / val_60` (`task-916`, `val60_generalization_check.json`): strict OOS (`n=41`) Macro-F1 `0.6204 -> 0.7015` (+0.0811), IS1111 F1 `0.6667 -> 0.9000`, FPR `0.0`, Verifier Pass `0.8780 -> 0.9268`.
+- Next: Present all 4 verification reports to user and await confirmation before proceeding to Phase B.
+
+- [2026-12-06] Phase A Round 4 (final sealed) PASSED all 6 Hard Teacher Quality Gate checks (`decision: PASS_AUTO_PROCEED_PHASE_B`): L3 `v7_1_full_cf_bon3` `Macro-F1=0.8857, MeanIoU=0.6564, FPR=0.0000`; L3b `v7_1_full_cf_bon3` `Macro-F1=0.9666, MeanIoU=0.7389, FPR=0.0000`.
+- [2026-12-06] Phase B completed end-to-end (`v7_1_phase_b_summary.json`, `v7_1_distill_pool_leakage_audit.json`, `v7_1_training_summary.json`, `pytest 26 passed`):
+  - Zero-leakage pool: `779` clean loci (`IS110=480, IS1111=118, NEGATIVE=181`), MMseqs2 `0/0` vs L3 & L3b (`zero_leakage_passed=true`).
+  - Distillation (`k=2`): SFT `505` raw (`392` balanced, `330` trained <=3072 tok), DPO `52` pairs (`42` train / `8` eval / `2` skipped).
+  - Training: 3-epoch `completion_only_loss` SFT (`loss 1.3339 -> 0.1960`, `tok_acc 0.9492`) + SFT-Anchored DPO (`eval_loss 0.6931 -> 0.5152`, `eval_reward_margin +1.0405`, `eval_reward_accuracy 0.875`).
+  - Frozen Local 7B (`0% API`) Eval (Dev / Diagnostic):
+    - Layer 3 (`n=50`): `Macro-F1=0.9111` (`IS110=0.8667, IS1111=0.8667, NEG=1.0000`), `FPR=0.0000`, `MeanIoU=0.6665`, `Med5p/3p=28.5/3.0`, `ValidJSON=100%`, `Halluc=0.0%`.
+    - Layer 3b (`n=30`): `Macro-F1=0.8647` (`IS110=0.8182, IS1111=0.8235, NEG=0.9524`), `FPR=0.0000`, `MeanIoU=0.6091`, `Med5p/3p=51.0/1.0`, `ValidJSON=100%`, `Halluc=0.0%`. (Dual-Brain 50% API: `Macro-F1=0.9327, MeanIoU=0.6890, FPR=0.0000`).

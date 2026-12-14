@@ -1,0 +1,11 @@
+[ruff-check]
+C:\Users\yang\Desktop\artificial intelligence project\scripts\plotting\draw_v7_4_1_academic.py:168:14: C408 Unnecessary `dict()` call (rewrite as a literal)
+C:\Users\yang\Desktop\artificial intelligence project\scripts\plotting\draw_v7_4_1_academic.py:169:20: C408 Unnecessary `dict()` call (rewrite as a literal)
+C:\Users\yang\Desktop\artificial intelligence project\scripts\plotting\draw_v7_4_1_academic.py:222:5: F841 Local variable `b2` is assigned to but never used
+C:\Users\yang\Desktop\artificial intelligence project\scripts\plotting\draw_v7_4_1_academic.py:223:5: F841 Local variable `b3` is assigned to but never used
+C:\Users\yang\Desktop\artificial intelligence project\scripts\plotting\draw_v7_4_1_academic.py:236:14: C408 Unnecessary `dict()` call (rewrite as a literal)
+C:\Users\yang\Desktop\artificial intelligence project\scripts\plotting\draw_v7_4_1_academic.py:295:14: C408 Unnecessary `dict()` call (rewrite as a literal)
+C:\Users\yang\Desktop\artificial intelligence project\scripts\plotting\draw_v7_4_1_academic.py:305:14: C408 Unnecessary `dict()` call (rewrite as a literal)
+C:\Users\yang\Desktop\artificial intelligence project\scripts\plotting\draw_v7_4_1_academic.py:306:20: C408 Unnecessary `dict()` call (rewrite as a literal)
+C:\Users\yang\Desktop\artificial intelligence project\scripts\plotting\draw_v7_4_1_academic.py:350:14: C408 Unnecessary `dict()` call (rewrite as a literal)
+Found 9 errors.
