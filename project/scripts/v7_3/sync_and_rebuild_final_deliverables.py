@@ -123,7 +123,7 @@ def build_upgraded_report_md() -> str:
 
 ## 3. 实验评估与核心发现
 
-严格区分数据角色：源自 Durrant 等 (2024)、Siddiquee 等 (2024) 与 Xiang 等 (2024) 的 L3（n=50）与 L3b（n=30）为 **Dev / Diagnostic 集**（附表 A1）；`val_60`（n=41）对 `v7.1 NoLLM` 为校准验证集，对 `0/0/0` 隔离的 `v7.2/v7.3 7B` 与云端为严格 OOS；全管线零窥探泛化证据来自 Phase 3 **`342` 条严格未见野生位点**。
+严格区分数据角色：源自 Durrant 等 (2024)、Hiraizumi 等 (2024) 与 Siddiquee 等 (2024) 的 L3（n=50）与 L3b（n=30）为 **Dev / Diagnostic 集**（附表 A1）；`val_60`（n=41）对 `v7.1 NoLLM` 为校准验证集，对 `0/0/0` 隔离的 `v7.2/v7.3 7B` 与云端为严格 OOS；全管线零窥探泛化证据来自 Phase 3 **`342` 条严格未见野生位点**。
 
 - **三层帕累托、463 位点 ReAct 与 `v7.3`（图 3、附表 A1/A3、附图 S10）**：① `v7.1 NoLLM`（毫秒级，L3/L3b `0.8878/0.9327`）；② 离线 7B：`v7.1 7B` 在 L3 达 **`0.9111/0.6665`**、L3b `0.8647/0.6091`（幻觉 `0.00%`）；新重训键名对齐 `0/0/0` 零泄露 **`v7.3 7B`** 将截断降至 **`0.00%`**（`0/327`, `86` 对 DPO `margin=+1.5309`），L3b 升至 **`{v73_l3b['macro_f1_3class']:.4f}/{v73_l3b['mean_iou']:.4f}`**（IoU `+0.0331` 超 `v7.1`），`val_60` OOS 达 **`{v73_v60['macro_f1_3class']:.4f}`**（L3 `0.8443`，门控 `5/6` 留 `v7.1` 主线）；③ 云端精修：`v7.1 Full CF-BoN3` 在 L3b 达 **`0.9666/0.7389`**（5' 误差 `13.5/15.0 bp`，9/9 TnpB 零误报），而多轮 **`Guarded ReAct`** 在 L3 创新高 **`{l3_m['macro_f1_3class']:.4f}`**（`30%` 预算即达峰值）、在 `val_60` OOS 达 **`{v60_m['macro_f1_3class']:.4f}`**（较 `CF-BoN3` `+0.1247`，`50%` 预算达峰值），463 位点自主调工具 `820` 次（均值 `{ov['mean_turns']:.2f}` 轮，幻觉 **`0.00%`**）。
 
@@ -236,7 +236,6 @@ IS-RNA-Scout 闭环了原核 IS110/IS1111 的多模态感知、Layer 2 校准、
 1. Durrant, M. G. et al. Bridge RNAs direct programmable recombination of target and donor DNA. *Nature* **630**, 984–993 (2024).
 2. Hiraizumi, M. et al. Structural mechanism of bridge RNA-guided recombination. *Nature* **630**, 994–1002 (2024).
 3. Siddiquee, R. et al. Programmable RNA-guided DNA transposition by IS1111 seekRNA systems. *Nature Communications* **15**, 7311 (2024).
-4. Xiang, G. et al. Evolutionary and structural characterization of IS110 recombinases. *Nature Biotechnology* (2024).
 5. Sasnauskas, G. et al. TnpB structure reveals minimal functional core of Cas12 nuclease family (`PDB: 8H1J`). *Nature* **616**, 384–389 (2023).
 6. Abramson, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature* **630**, 493–500 (2024).
 7. van Kempen, M. et al. Fast and accurate protein structure search with Foldseek. *Nature Biotechnology* **42**, 243–246 (2024).

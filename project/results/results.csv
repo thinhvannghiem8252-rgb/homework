@@ -29,3 +29,10 @@ Layer3b_n30,Dev / Diagnostic,v7.3 Local 7B (键名对齐 0% 截断 0/0/0),Ablati
 Layer3b_n30,Dev / Diagnostic,Guarded ReAct (4 轮 6 工具自修复),Agentic System 2,30,0.8315,0.6785,0.9596,,,,0.0,0.5768,0.4155,0.7209,53.0,3.5,1.0,0.0,1.0
 val60_excl_cnn2d_n41,Strict OOS (Zero-Peeking 0/0/0),v7.3 Local 7B (键名对齐 0% 截断 0/0/0),Strict OOS (v7.3),41,0.8917,0.7778,0.9735,0.875,0.8,1.0,0.0,,,,,,1.0,0.0,0.0
 val60_excl_cnn2d_n41,Strict OOS (Zero-Peeking for Cloud ReAct),Guarded ReAct (4 轮 6 工具自修复),Agentic System 2,41,0.8647,0.7333,0.9647,0.8485,0.7778,0.9677,0.0,,,,,,1.0,0.0,1.0
+Layer3_n50,Dev / Diagnostic,Single-Turn No-Tool (无工具单轮消融),Ablation (v7.4.1),50,0.3589,0.2124,0.4936,,,,,0.1127,,,,,,,1.0
+Layer3_n50,Dev / Diagnostic,IS-RNA-Scout-7B (v7.4.1 离线主力 · 单轮 1:1 DPO),v7.4.1 Primary,50,0.9352,0.8541,1.0,0.8966,0.9333,0.9756,0.0,0.7168,0.5853,0.8259,24.0,3.0,0.98,0.0,0.0
+Layer3b_n30,Dev / Diagnostic,IS-RNA-Scout-7B (v7.4.1 离线主力 · 单轮 1:1 DPO),v7.4.1 Primary,30,0.9327,0.8271,1.0,0.9091,0.8889,1.0,0.0,0.678,0.5227,0.8071,44.0,1.5,1.0,0.0,0.0
+val60_excl_cnn2d_n41,Strict OOS (Four-Fold Zero-Leak 0/0/0/0),IS-RNA-Scout-7B (v7.4.1 离线主力 · 单轮 1:1 DPO),v7.4.1 Primary,41,0.9398,0.8296,1.0,0.9444,0.875,1.0,0.0,,,,,,1.0,0.0,0.0
+Layer3_n50,Dev / Diagnostic,IS-RNA-Scout-7B (v7.4.1 Offline-ReAct · 离线多轮),v7.4.1 Multi-Turn,50,0.8079,0.6793,0.9171,0.8571,0.6364,0.9302,0.0,0.5702,0.424,0.7035,48.0,0.0,1.0,0.0,0.0
+Layer3b_n30,Dev / Diagnostic,IS-RNA-Scout-7B (v7.4.1 Offline-ReAct · 离线多轮),v7.4.1 Multi-Turn,30,0.6635,0.4762,0.8195,0.6957,0.4615,0.8333,0.0,0.3996,0.2307,0.5687,143.0,0.5,1.0,0.0,0.0
+val60_excl_cnn2d_n41,Strict OOS (Four-Fold Zero-Leak 0/0/0/0),IS-RNA-Scout-7B (v7.4.1 Offline-ReAct · 离线多轮),v7.4.1 Multi-Turn,41,0.8301,0.6931,0.9387,0.8235,0.6667,1.0,0.0,,,,,,1.0,0.0,0.0

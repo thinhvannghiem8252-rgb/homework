@@ -166,7 +166,7 @@ flowchart TD
 
 | 数据集 / 外部资源 | 原始来源 | 规模与构成 | 在项目中的角色 |
 | :--- | :--- | :--- | :--- |
-| **文献金标准集 `L3` & `L3b`** | Durrant (*Nature* 2024)、Siddiquee (*Nat Commun* 2024)、Xiang (*Nat Biotechnol* 2024) | `L3 n=50`（含 9 例难负例 TnpB）；`L3b n=30` | 开发诊断集（Dev/Diagnostic）：消融对比与误差剖析 |
+| **文献金标准集 `L3` & `L3b`** | Durrant (*Nature* 2024)、Hiraizumi (*Nature* 2024)、Siddiquee (*Nat Commun* 2024) | `L3 n=50`（含 9 例难负例 TnpB）；`L3b n=30` | 开发诊断集（Dev/Diagnostic）：消融对比与误差剖析 |
 | **独立校准 / 严格 OOS 集 `val_60`** | 剔除全部 `210` 条 2D-CNN 训练集重叠后留存 | `val_60 n=41`（另配套 `rft_pool_300 n=151`） | 对 `NoLLM` 为 Layer 2 校准集；对离线 7B 和云端为**严格样本外盲测（OOS）** |
 | **NCBI RefSeq 187 精简基因组库** | NCBI RefSeq Assembly（Public Domain） | `187` 基因组 → `794` 候选（含 `342` 严格未见位点） | Phase 3 跨物种零窥探盲筛与 `minimap2` 空位库 |
 | **NCBI RefSeq 978 跨门完整基因组库** | `818` 细菌 + `160` 古菌完整基因组 | `316.7 万` ORF → `4,159` HMMER 命中 → `329` 独立系统 → `11` 空位双环 | 大规模外推验证与 `<30%` 暮光区结构基准 `S1K_01157` 来源 |

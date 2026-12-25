@@ -8,10 +8,10 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **NCBI RefSeq 187 基因组精简库** | Phase 3 零窥探盲筛与 `minimap2` 空位库 | NCBI RefSeq Assembly（187 个去重原核基因组） | Public Domain (NCBI) | `187` 基因组，`794` 候选（`342` 严格未见） |
 | **NCBI RefSeq 978 跨门完整基因组库** | 前置规模化扩容（方案 A+）与 `<30%` 暮光区基准来源（含 `S1K_01157`） | NCBI RefSeq Complete Genomes（`818` 细菌 + `160` 古菌） | Public Domain (NCBI) | `978` 基因组，`316.7` 万 ORF，`329` 套独立系统 |
-| **Layer 2 校准验证与严格 OOS 集** | `v7.1` 贝叶斯校准验证（对 `v7.1 NoLLM`）与 `v7.2` 0/0/0 严格 OOS 评测 | 剔除全部 `210` 条 2D-CNN 训练集重叠后的 `val_internal_60` 与 `v6_rft_pool_300` | 派生自公开 NCBI / 文献 | `val_60`（`n=41`）+ `rft_pool`（`n=151`） |
-| **IS110/IS1111 文献基准（Layer 3 / 3b）** | Dev / Diagnostic 消融评测 | Durrant et al. (*Nature* 2024)、Siddiquee et al. (*Nat Commun* 2024)、Xiang et al. (*Nat Biotechnol* 2024) | CC-BY 4.0 / 学术公开 | `50`（L3）+ `30`（L3b） |
+| **Layer 2 校准验证与严格 OOS 集** | `v7.1` 贝叶斯校准验证（对 `v7.1 NoLLM`）与 `v7.4.1` 四重零泄露严格 OOS 评测 | 剔除全部 `210` 条 2D-CNN 训练集重叠后的 `val_internal_60` 与 `v6_rft_pool_300` | 派生自公开 NCBI / 文献 | `val_60`（`n=41`）+ `rft_pool`（`n=151`） |
+| **IS110/IS1111 文献基准（Layer 3 / 3b）** | Dev / Diagnostic 消融评测 | Durrant et al. (*Nature* 2024)、Hiraizumi et al. (*Nature* 2024)、Siddiquee et al. (*Nat Commun* 2024) | CC-BY 4.0 / 学术公开 | `50`（L3）+ `30`（L3b） |
 | **已知参考转座酶蛋白库** | Phase 3 Stage 2a MMseqs2 新颖度审计 | Layer 3 (`36`) + Layer 3b (`30`) + ISfinder (`1,085`) + v5 (`150`) + `v7.1` 蒸馏池阳性 (`598`) | 学术公开 / CC-BY | `1,899` 条参考蛋白 |
-| **零泄露蒸馏清洗池** | Phase B / v7.2 教师采样与 SFT/DPO 训练 | 多源融合经 MMseqs2 零泄露过滤（v7.1 `0/0` vs L3/L3b；v7.2 `0/0/0` vs L3/L3b/`val_60`） | 派生自公开 NCBI / ISfinder | `1,158 → 779` 条（v7.2 SFT `332`） |
+| **零泄露蒸馏清洗池** | v7.4.1 教师轨迹采样与 SFT/DPO 离线蒸馏 | 多源融合经四重 MMseqs2 零泄露去污染（`0/0/0/0` vs L3/L3b/`val_60`/Phase 3 未见池，8/8 断言为 0） | 派生自公开 NCBI / ISfinder | `2,402 → 431` 独立位点（`5,252` 条教师轨迹、压缩后 `941/946` 有效轨迹、`94` 对 1:1 DPO） |
 | **Pfam Profile HMM** | Step 1 转座酶双域检索 | InterPro / Pfam (`PF01548`, `PF02371`) | CC0 1.0 | 2 套 Profile HMM |
 | **离线 Foldseek PDB 数据库** | Phase 3 与暮光区基准 3D 结构检索 | RCSB PDB（via `foldseek databases PDB`） | CC0 1.0 (RCSB PDB) | 实验 PDB 结构库（含 `8WT6`/`8WT7`/`8WT9`） |
 | **基础预训练模型** | 蛋白编码、本地决策微调与三维预测 | `facebook/esm2_t33_650M_UR50D`、`unsloth/DeepSeek-R1-Distill-Qwen-7B-bnb-4bit`、AlphaFold 3 | MIT / Apache-2.0 / AF3 Academic | 权重不入库，按官方源下载 |

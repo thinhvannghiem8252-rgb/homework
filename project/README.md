@@ -1,6 +1,6 @@
 # IS-RNA-Scout（Release v7.4.1 · BME1322 人工智能 2026 秋 Final Project）
 
-面向原核生物 IS110 Bridge RNA / IS1111 seekRNA 系统的零幻觉神经-符号多模态智能体。系统以未注释原核基因组 FASTA 为唯一输入，在单卡 `15.80 GiB` 显存约束下闭环完成多模态感知、Layer 2 样本外贝叶斯校准、四重 MMseqs2 零泄露双轨蒸馏（SFT + 1:1 同前缀 SFT-Anchored DPO）、预算可控护栏 ReAct、Test-Time Compute Scaling 评测、Stage 4 保频洗牌红队审计，以及 978/187 基因组盲筛与本地 AlphaFold 3 + 离线 Foldseek 三维结构同源确证。
+面向原核生物 IS110 Bridge RNA / IS1111 seekRNA 系统的零幻觉神经-符号多模态智能体。系统以未注释原核基因组 FASTA 为唯一输入，在单卡 `15.80 GiB` 显存约束下闭环完成多模态感知、Layer 2 样本外贝叶斯校准、四重 MMseqs2 零泄露双轨蒸馏（SFT + 1:1 同前缀 SFT-Anchored DPO）、预算可控护栏 ReAct、Test-Time Compute Scaling 评测、Stage 4 二核苷酸频率保持型序列置换对抗评测，以及 978/187 基因组盲筛与本地 AlphaFold 3 + 离线 Foldseek 三维结构同源确证。
 
 ## 1. 仓库目录结构（对照任务书 §4.2 与 §5.3）
 
@@ -15,7 +15,7 @@ project/
 ├── ai-usage.md      # AI 使用声明与 5 处核查纠错实例
 ├── environment.yml  # Conda 复现环境依赖清单（锁定 PyTorch 2.6.0+cu124、TRL 1.14.2 等）
 ├── src/             # 核心源码（多模态感知、多拷贝候选袋、贝叶斯融合、反事实护栏、ReAct 与符号校验）
-├── scripts/         # v7.1–v7.4.1 全阶段编排脚本、离线 Demo、红队评测与出版级绘图脚本
+├── scripts/         # v7.1–v7.4.1 全阶段编排脚本、离线 Demo、对抗评测与出版级绘图脚本
 ├── tests/           # 自动化单元测试套件（共 49 项测试用例，覆盖 v5/v7/v7.4 核心组件与校验器）
 ├── workbench/       # 本地桌面科研工作台（FastAPI + 3Dmol.js WebGL + 离线中文配音与实机录像）
 ├── figures/         # 全部 16 组核心原理图、架构图与实验图表（PNG + 矢量 PDF）
@@ -26,7 +26,7 @@ project/
 
 - **硬件约束**：单卡 NVIDIA A40-16Q vGPU（`15.80 GiB` VRAM），8 核 CPU
 - **软件栈**：Python 3.10、PyTorch `2.6.0+cu124`、TRL `1.14.2`、Transformers `>=4.48.0`、ViennaRNA、MMseqs2、minimap2、pyhmmer、pyrodigal、AlphaFold 3、离线 Foldseek
-- **固定随机种子**：全部数据抽样、二核苷酸洗牌与 Bootstrap（`B = 5000`）均固定 **`seed = 42`**
+- **固定随机种子**：全部数据抽样、二核苷酸置换与 Bootstrap（`B = 5000`）均固定 **`seed = 42`**
 
 ```bash
 conda env create -f environment.yml
@@ -49,5 +49,5 @@ conda activate is-rna-scout-a40
 | **7. 463 位点 Guarded ReAct 与预算帕累托** | `python scripts/v7_1/run_agentic_ablation.py --run-full-eval` | `results/agentic_ablation_summary.json`、`results/agentic_self_repair_case.md`（野生升级 `72.2% → 20%–30%`，通过率 `96.49%`） | `~45 min` |
 | **8. v7.2 / v7.3 隔离消融对照** | `python scripts/v7_2/run_v7_2_upgrade.py --stage all` & `python scripts/v7_3/run_v7_3_aligned_distill.py --stage all` | `results/v7_2_eval/`、`results/v7_3_eval/`（`Compact` 与 `SkewedDPO` 消融对照） | `~4.0 h` |
 | **9. v7.4 四重防泄露采集与观测压缩重训（最终主力）** | `python scripts/v7_4/prepare_v7_4_manifests.py` → `python scripts/run_v7_4_staged_daemon.py` → `python scripts/v7_4/rebuild_and_train_v7_4_1.py` | `results/v7_4_zero_leak_audit.json`（`8/8=0`, 431 独立位点）、`results/v7_4_daemon/`（`5,252/5,252` 零丢样；留存 `2.7% → 98.8%`；1:1 DPO `margin=+6.3754`） | `~6.5 h` |
-| **10. v7.4.1 全量基准、扩展律与 Stage 4 红队评测** | `python scripts/v7_4/eval_v7_4_full.py` | `results/v7_4_1_eval/v7_4_full_benchmark_summary.json`、`results/v7_4_1_eval/v7_4_stage4_three_way.json`（离线主力 L3 `0.9352/0.7168`, `val_60` `0.9398`, `Offline-ReAct` `0.8079`, Stage 1 `K=2` 峰值, Stage 4 诱饵 FPR `96%–100%`） | `~1.5 h` |
+| **10. v7.4.1 全量基准、扩展律与 Stage 4 序列置换对抗评测** | `python scripts/v7_4/eval_v7_4_full.py` | `results/v7_4_1_eval/v7_4_full_benchmark_summary.json`、`results/v7_4_1_eval/v7_4_stage4_three_way.json`（离线主力 L3 `0.9352/0.7168`, `val_60` `0.9398`, `Offline-ReAct` `0.8079`, Stage 1 `K=2` 峰值, Stage 4 诱饵 FPR `96%–100%`） | `~1.5 h` |
 | **11. 本地桌面科研工作台（交互式演示）** | `python workbench/desktop_app.py`（或 `uvicorn workbench.server:app`） | 交互式展示 5 阶段推理闭环、2D 折叠接触矩阵与 3Dmol.js 蛋白/RNA/RNP 联动渲染（详参 `workbench/README_LAUNCH.md`） | 实时交互 |

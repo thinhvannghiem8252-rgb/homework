@@ -105,7 +105,7 @@
 
 ## 6. 组内贡献声明
 
-所有部分均由本人独立完成（杨炳欣，学号：`2023521006`，第 1 名，贡献占比 `100%`；经任课教师同意的单人组，本人确认无误）。
+所有部分均由本人独立完成（杨炳欣，学号：`2023521006`，第 1 名，贡献占比 `100%`；涵盖核心源码与 49 项单测、数据清洗与蒸馏评测、三维结构验证、报告撰写及工作台与演示视频制作；经任课教师同意的单人组，本人确认无误）。
 
 ---
 
@@ -223,11 +223,10 @@
 1. Durrant, M. G. et al. Bridge RNAs direct programmable recombination of target and donor DNA. *Nature* **630**, 984–993 (2024).
 2. Hiraizumi, M. et al. Structural mechanism of bridge RNA-guided recombination. *Nature* **630**, 994–1002 (2024).
 3. Siddiquee, R. et al. Programmable RNA-guided DNA transposition by IS1111 seekRNA systems. *Nature Communications* **15**, 7311 (2024).
-4. Xiang, G. et al. Evolutionary and structural characterization of IS110 recombinases. *Nature Biotechnology* (2024).
-5. Sasnauskas, G. et al. TnpB structure reveals minimal functional core of Cas12 nuclease family (PDB: 8H1J). *Nature* **616**, 384–389 (2023).
-6. Abramson, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature* **630**, 493–500 (2024).
-7. van Kempen, M. et al. Fast and accurate protein structure search with Foldseek. *Nature Biotechnology* **42**, 243–246 (2024).
-8. Brown, B. et al. Large Language Monkeys: Scaling Inference Compute with Repeated Sampling. *arXiv:2407.21787* (2024).
-9. Snell, C. et al. Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters. *arXiv:2408.03314* (2024).
-10. Zhou, A. et al. Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models. *ICML* (2024).
-11. Altschul, S. F. & Erickson, B. W. Significance of nucleotide sequence alignments: a method for random sequence permutation that preserves dinucleotide and codon usage. *Mol. Biol. Evol.* **2**, 526–538 (1985).
+4. Sasnauskas, G. et al. TnpB structure reveals minimal functional core of Cas12 nuclease family (PDB: 8H1J). *Nature* **616**, 384–389 (2023).
+5. Abramson, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature* **630**, 493–500 (2024).
+6. van Kempen, M. et al. Fast and accurate protein structure search with Foldseek. *Nature Biotechnology* **42**, 243–246 (2024).
+7. Brown, B. et al. Large Language Monkeys: Scaling Inference Compute with Repeated Sampling. *arXiv:2407.21787* (2024).
+8. Snell, C. et al. Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters. *arXiv:2408.03314* (2024).
+9. Zhou, A. et al. Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models. *ICML* (2024).
+10. Altschul, S. F. & Erickson, B. W. Significance of nucleotide sequence alignments: a method for random sequence permutation that preserves dinucleotide and codon usage. *Mol. Biol. Evol.* **2**, 526–538 (1985).

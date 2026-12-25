@@ -10,7 +10,7 @@
 | Assignment 3: 血糖调控智能体：模型学习与 Q-Learning | [assignment3](assignment3) | 经验模型与价值迭代、表格 Q-Learning、算法变体实验及综合报告（tag: `assignment-three`） |
 | Assignment 4: 医学数据的分类与回归 | [assignment4](assignment4) | Cleveland 心脏病数据分类、回归、消融实验及报告（tag: `assignment-four`） |
 | Assignment 5: 从卷积到注意力：皮肤镜图像的七分类、训练复现与热图归因 | [assignment5](assignment5) | DermaMNIST 七分类（MLP / CNN / ViT）、校准与选择性预测、Grad-CAM / Attention Rollout 归因、三项消融及报告（tag: `assignment-five`） |
-| Final Project: IS-RNA-Scout v7.1 — 面向原核 IS110/IS1111 桥接 RNA 系统的神经-符号多模态智能体 | [project](project) | 项目计划书（[proposal.md](project/proposal.md)）、书面报告（[report.md](project/report.md)）、核心源码、14 组图表与验证产物 |
+| Final Project: IS-RNA-Scout v7.4.1 — 面向原核 IS110/IS1111 桥接 RNA 系统的神经-符号多模态智能体 | [project](project) | 项目计划书（[proposal.md](project/proposal.md)）、书面报告（[report.md](project/report.md)）、核心源码、49 项单测、16 组图表、results.csv 与答辩演示材料 |
 
 ## 说明
 
