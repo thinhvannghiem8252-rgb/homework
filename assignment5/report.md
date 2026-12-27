@@ -121,7 +121,7 @@ DermaMNIST 源自 HAM10000（Tschandl et al., 2018）并由 MedMNIST v2（Yang e
    \eta(s) = \begin{cases} \eta_{\max} \cdot \dfrac{s+1}{S_{\text{warm}}}, & s < S_{\text{warm}} \\[8pt] \dfrac{\eta_{\max}}{2}\left(1 + \cos\left(\pi \cdot \dfrac{s - S_{\text{warm}}}{S_{\text{total}} - S_{\text{warm}}}\right)\right), & s \ge S_{\text{warm}} \end{cases}
    $$
 
-4. **随机性与检查点机制**：固定 Python `random`、NumPy 与 PyTorch/CUDA 种子，设置 `cudnn.deterministic = True`、`cudnn.benchmark = False`；GPU 启用 `torch.amp` 自动混合精度。每 epoch 在验证集上评估 `macro-F1`，保存最优权重及完整元数据（`state_dict`, `model_name`, `model_kwargs`, `classes`, `mean`, `std`, `seed`, `best_epoch`, `best_val_macro_f1`, `params`）至 `best.pt`，并记录 6 列训练日志 `log.csv`。
+4. **随机性与检查点机制**：固定 Python `random`、NumPy 与 PyTorch/CUDA 种子，设置 `cudnn.deterministic = True`、`cudnn.benchmark = False`；GPU 启用 `torch.amp` 自动混合精度（CPU 路径则使用纯 fp32；需按 2026-12-27 官方勘误第 3 条特别说明：CUDA 设备/版本与 AMP 不仅影响训练速度，其 fp16/fp32 混合数值路径亦会造成权重末位舍入差异与个别样本翻转）。每 epoch 在验证集上评估 `macro-F1`，保存最优权重及完整元数据（`state_dict`, `model_name`, `model_kwargs`, `classes`, `mean`, `std`, `seed`, `best_epoch`, `best_val_macro_f1`, `params`）至 `best.pt`，并记录 6 列训练日志 `log.csv`。
 
 **表 4：三模型在 NVIDIA A40-16Q GPU 上的训练算力与显存实测（3 种子均值）**
 
@@ -187,11 +187,11 @@ DermaMNIST 源自 HAM10000（Tschandl et al., 2018）并由 MedMNIST v2（Yang e
 
 ## 4. 复现核对与主实验结果
 
-### 4.1 复现核对（§2.5）
+### 4.1 复现核对（§2.5，按 2026-12-27 官方勘误更新）
 
-依据讲义要求，对三个模型 × 三个种子（`0 / 1 / 2`）的测试集指标与官方 `assignment5-data/baseline_scores.json` 逐一核对（容差 $|\Delta \text{macro\_f1}| \le 0.015$ 且 $|\Delta \text{acc}| \le 0.015$），结果见表 5 与图 5。
+依据讲义 §2.5 及 2026-12-27《Assignment 5 勘误与复现说明》第 2、3 条，对三个模型 × 三个种子（`0 / 1 / 2`）的测试集指标与官方 `assignment5-data/baseline_scores.json` 逐一核对。按勘误更正后的容差标准为 **$|\Delta \text{macro\_f1}| \le 0.03$ 且 $|\Delta \text{acc}| \le 0.015$**（原讲义为 `0.015 / 0.015`；官方同时更正了数据包 README 中“CUDA 只影响速度”的误述，明确指出 GPU 自动开启 AMP 与不同设备/版本会产生合法的末位数值差异）。官方基准生成环境为 `Python 3.12 / torch 2.9.1 / torchvision 0.24.1 / numpy 2.5.4 / scikit-learn 1.9.1 / Pillow 13.0.0 / RTX 3060 + AMP`，而本实验环境为 `Python 3.12 / torch 2.6.0+cu124 / torchvision 0.21.0+cu124 / numpy 2.5.4 / scikit-learn 1.9.1 / Pillow 13.0.0 / NVIDIA A40-16Q + AMP`。核对结果见表 5 与图 5。
 
-**表 5：三模型三种子复现核对表（数据源：`runs/summary_tables.md`）**
+**表 5：三模型三种子复现核对表（数据源：`runs/summary_tables.md`，按 2026-12-27 勘误容差 `|Δmacro-F1| ≤ 0.03, |Δacc| ≤ 0.015`）**
 
 | 模型 | 种子 | 本地实测 (`macro-F1 / acc`) | 官方参考 (`macro-F1 / acc`) | 差值 (`Δmacro-F1 / Δacc`) | 核对结论 | 
 | ----- | ----- | ----- | ----- | ----- | ----- | 
@@ -205,11 +205,11 @@ DermaMNIST 源自 HAM10000（Tschandl et al., 2018）并由 MedMNIST v2（Yang e
 | **ViT** | 1 | `0.5738 / 0.7810` | `0.5591 / 0.7781` | `+0.0147 / +0.0029` | PASS | 
 | **ViT** | 2 | `0.5619 / 0.7805` | `0.5650 / 0.7830` | `-0.0031 / -0.0025` | PASS | 
 
-* **`mlp_s1` 超差溯源与对照验证**：9 组中 8 组严格落于容差内，仅 `mlp_s1` 的 `macro-F1` 偏高 `+0.0355`。在确认 `num_workers=4`、增强序列、`model.eval()` 与逐 step 调度均无误后，于同一台 A40 GPU（`torch==2.6.0+cu124`）直接运行未改动的官方脚本 `python ../assignment5-data/baselines.py --model mlp --seed 1 --data ../assignment5-data/dermamnist_28.npz --out runs/ref_mlp_s1_verify.json`，实测得 `acc = 0.7471`、`macro_f1 = 0.4699`、`bacc = 0.4335`、`auc_ovr = 0.9161`，与自研 `train.py` 四位小数完全一致（误差 `0.0000`）。这证实该偏差源于 PyTorch/CUDA 版本差异下极少数类（`df` 仅 23 例测试样本）预测翻转导致的参考脚本自身波动，严格遵守“不调参迎合参考值”原则保留原结果。
+* **`mlp_s1` 跨平台波动溯源与同机对照验证**：9 组运行中，全部 9 组的 $|\Delta \text{acc}| \le 0.0055$（远低于 `0.015` 上限），其中 8 组的 $|\Delta \text{macro\_f1}| \le 0.0147$（远低于放宽后的 `0.03` 上限），仅 `mlp_s1` 的 `macro-F1` 偏高 `+0.0355`。在确认 `num_workers=4`、增强序列、`model.eval()` 与逐 step 调度均无误后，于同一台 A40 GPU（`torch==2.6.0+cu124 + AMP`）直接运行未改动的官方脚本 `python ../assignment5-data/baselines.py --model mlp --seed 1 --data ../assignment5-data/dermamnist_28.npz --out runs/ref_mlp_s1_verify.json`，实测得 `acc = 0.7471`、`macro_f1 = 0.4699`、`bacc = 0.4335`、`auc_ovr = 0.9161`，与自研 `train.py` 四位小数完全一致（同机误差 **`0.0000`**）。结合勘误公布的官方环境（`RTX 3060 + torch 2.9.1 + AMP`）与本机环境（`NVIDIA A40-16Q + torch 2.6.0+cu124 + AMP`）差异，证实该波动纯属跨 PyTorch/GPU 架构混合精度路径下极少数类（`df` 仅 23 例测试样本）预测翻转所致，严格遵守“不调参迎合参考值”原则保留原结果。
 
-![图 5：§2.5 全部 9 组模型—种子复现核对误差图（对照 ±0.015 容差带）](figures/extra_repro_delta.png)
+![图 5：§2.5 全部 9 组模型—种子复现核对误差图（对照 2026-12-27 勘误容差带：Δmacro-F1 ±0.030、Δacc ±0.015）](figures/extra_repro_delta.png)
 
-* **参考脚本指标口径发现**：代码审查发现 `baselines.py` 第 214 行在 `"per_class_recall"` 键下误调用了 `f1_score(..., average=None)`（故参考 JSON 中该字段 7 类均值等于 `macro_f1` 而非 `bacc`）。本项目在 `train.py` 与 `infer.py` 中显式分离并同时保存真实的 `recall_score`（`per_class_recall`）与 `f1_score`（`per_class_f1`）。
+* **参考脚本指标口径发现（获 2026-12-27 官方勘误第 1 条确认）**：我们在前期代码审查中已独立发现 `baselines.py` 第 214 行在 `"per_class_recall"` 键下误调用了 `f1_score(..., average=None)`（其 7 类均值等于 `macro_f1` 而非 `bacc`）；2026-12-27 官方勘误第 1 条已正式确认该错误并将讲义 §2.4 原表更名为「逐类 F1」，同时补发了正确的逐类召回率参考表。本项目 `train.py`、`infer.py` 与 `main.py` 始终显式分离并同时计算真实的 `recall_score(..., average=None, labels=list(range(7)))`（7 类均值严格等于 `balanced accuracy`）与 `f1_score`（7 类均值严格等于 `macro-F1`），详见表 7a 与表 7b。
 
 ### 4.2 主实验六项指标总表
 
@@ -235,21 +235,35 @@ DermaMNIST 源自 HAM10000（Tschandl et al., 2018）并由 MedMNIST v2（Yang e
 
 ![图 6：三模型 3 种子训练交叉熵损失与验证集 macro-F1 曲线](figures/main_training_curves.png)
 
-表 7 与图 7、图 8 进一步拆解了逐类召回率与种子 0 混淆矩阵：
+表 7a、表 7b 与图 7、图 8 进一步拆解了逐类召回率（对照 2026-12-27 勘误更正后的官方召回率）、逐类 F1（对照更名后的讲义 §2.4 原表）与种子 0 混淆矩阵：
 
-**表 7：三模型逐类召回率（3 种子均值 ± 标准差，真实 `sklearn.metrics.recall_score`）**
+**表 7a：三模型逐类召回率（3 种子均值 ± 标准差，真实 `sklearn.metrics.recall_score`，7 类均值严格等于 `bacc`）**
 
-| 模型 | `akiec` | `bcc` | `bkl` | `df` | **`mel`** | `nv` | `vasc` | 
-| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | 
-| **MLP** | `0.333 ± 0.054` | `0.560 ± 0.017` | `0.405 ± 0.021` | `0.058 ± 0.020` | **`0.280 ± 0.013`** | `0.939 ± 0.000` | `0.414 ± 0.056` | 
-| **CNN** | `0.455 ± 0.033` | `0.644 ± 0.028` | `0.455 ± 0.004` | `0.203 ± 0.054` | **`0.483 ± 0.008`** | `0.912 ± 0.003` | `0.759 ± 0.000` | 
-| **ViT** | `0.444 ± 0.019` | `0.631 ± 0.008` | `0.477 ± 0.013` | `0.130 ± 0.035` | **`0.507 ± 0.010`** | `0.915 ± 0.003` | `0.690 ± 0.000` | 
+| 模型 | `akiec` | `bcc` | `bkl` | `df` | **`mel`** | `nv` | `vasc` | 7 类均值 (`= bacc`) |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| **MLP (本地复现)** | `0.333 ± 0.054` | `0.560 ± 0.017` | `0.405 ± 0.021` | `0.058 ± 0.020` | **`0.280 ± 0.013`** | `0.939 ± 0.000` | `0.414 ± 0.056` | `0.4269` |
+| **CNN (本地复现)** | `0.455 ± 0.033` | `0.644 ± 0.028` | `0.455 ± 0.004` | `0.203 ± 0.054` | **`0.483 ± 0.008`** | `0.912 ± 0.003` | `0.759 ± 0.000` | `0.5585` |
+| **ViT (本地复现)** | `0.444 ± 0.019` | `0.631 ± 0.008` | `0.477 ± 0.013` | `0.130 ± 0.035` | **`0.507 ± 0.010`** | `0.915 ± 0.003` | `0.690 ± 0.000` | `0.5420` |
+| *MLP (勘误官方召回)* | *0.293* | *0.534* | *0.409* | *0.072* | ***0.251*** | *0.944* | *0.356* | *0.4085* |
+| *CNN (勘误官方召回)* | *0.460* | *0.641* | *0.462* | *0.203* | ***0.490*** | *0.910* | *0.770* | *0.5623* |
+| *ViT (勘误官方召回)* | *0.409* | *0.631* | *0.474* | *0.116* | ***0.489*** | *0.917* | *0.759* | *0.5421* |
 
-![图 7：三模型 3 种子平均逐类召回率柱状对比](figures/main_per_class_recall.png)
+**表 7b：三模型逐类 F1（3 种子均值 ± 标准差，对照更名后的讲义 §2.4 原表，7 类均值严格等于 `macro-F1`）**
+
+| 模型 | `akiec` | `bcc` | `bkl` | `df` | **`mel`** | `nv` | `vasc` | 7 类均值 (`= macro-F1`) |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| **MLP (本地复现)** | `0.368 ± 0.031` | `0.546 ± 0.005` | `0.476 ± 0.011` | `0.105 ± 0.035` | **`0.344 ± 0.013`** | `0.877 ± 0.003` | `0.516 ± 0.044` | `0.4616` |
+| **CNN (本地复现)** | `0.428 ± 0.022` | `0.589 ± 0.019` | `0.513 ± 0.011` | `0.311 ± 0.068` | **`0.497 ± 0.006`** | `0.894 ± 0.001` | `0.796 ± 0.029` | `0.5753` |
+| **ViT (本地复现)** | `0.449 ± 0.020` | `0.574 ± 0.007` | `0.530 ± 0.011` | `0.207 ± 0.055` | **`0.509 ± 0.008`** | `0.898 ± 0.002` | `0.760 ± 0.007` | `0.5610` |
+| *MLP (讲义原表 F1)* | *0.340* | *0.518* | *0.480* | *0.127* | ***0.318*** | *0.876* | *0.481* | *0.4487* |
+| *CNN (讲义原表 F1)* | *0.426* | *0.582* | *0.524* | *0.310* | ***0.501*** | *0.894* | *0.793* | *0.5758* |
+| *ViT (讲义原表 F1)* | *0.430* | *0.569* | *0.530* | *0.183* | ***0.498*** | *0.897* | *0.781* | *0.5555* |
+
+![图 7：三模型 3 种子平均逐类召回率柱状对比（真实 `recall_score`）](figures/main_per_class_recall.png)
 
 ![图 8：MLP、CNN、ViT 在测试集上的混淆矩阵（种子 0）](figures/main_confusion_matrices.png)
 
-* **结构差距几乎全落在少数类**：三模型在多数类 `nv` 上召回均超 `91%`，但 MLP 在 `df`（`0.058`）、`mel`（`0.280`）与 `vasc`（`0.414`）上全面溃败。
+* **结构差距几乎全落在少数类（按真实召回率更显剧烈）**：三模型在多数类 `nv` 上召回均超 `91%`（MLP 甚至高达 `0.939`，对应勘误官方值 `0.944`），但在最少数类 `df` 上，MLP 召回低至 `0.058`（官方 `0.072`），远低于 CNN 的 `0.203`（官方 `0.203`）与 ViT 的 `0.130`（官方 `0.116`）；在 `mel` 上，去除了空间先验后召回从 CNN/ViT 的 `0.483 / 0.507`（官方 `0.490 / 0.489`）断崖式跌至 MLP 的 `0.280`（官方 `0.251`），小类差距比原 F1 口径更为显著。
 
 * **黑色素瘤漏检流向（种子 0 测试集共 223 例 `mel`）**：
 
@@ -445,9 +459,9 @@ DermaMNIST 源自 HAM10000（Tschandl et al., 2018）并由 MedMNIST v2（Yang e
 
 四道开放讨论题（结构值多少、热图能说明什么、能否进社区医院初筛、最脆弱环节与改进方向）的完整“观察—推断—后续实验”证据链见同目录 `analysis.md`。以下是四条关键实验排错日志：
 
-1. **日志 1（参考实现指标口径核查）**：核对 `baseline_scores.json` 时发现 CNN `per_class_recall_mean` 的 7 类均值（`0.5758`）等于 `macro_f1` 而非 `bacc`（`0.5623`）。*假设*：参考代码误用 F1 函数。*验证*：检查 `baselines.py` 第 214 行确认其调用了 `f1_score(..., average=None)`；本实现显式分离 `per_class_recall`（`recall_score`）与 `per_class_f1`。
+1. **日志 1（参考实现指标口径核查——后获 2026-12-27 官方勘误确认）**：核对 `baseline_scores.json` 时发现 CNN `per_class_recall_mean` 的 7 类均值（`0.5758`）等于 `macro_f1` 而非 `bacc`（`0.5623`）。*假设*：参考代码误用 F1 函数。*验证*：检查 `baselines.py` 第 214 行确认其调用了 `f1_score(..., average=None)`；本实现显式分离 `per_class_recall`（`recall_score`，7 类均值等于 `bacc`）与 `per_class_f1`（`f1_score`，7 类均值等于 `macro_f1`），该判断与 2026-12-27 官方勘误第 1 条完全一致。
 
-2. **日志 2（`mlp_s1` 复现超差对照验证）**：`mlp_s1` 实测 `macro_f1 = 0.4699`（较 JSON `0.4344` 高 `+0.0355`）。*假设*：PyTorch/CUDA 版本导致的少数类预测翻转。*验证*：同机运行 `python ../assignment5-data/baselines.py --model mlp --seed 1 --data ../assignment5-data/dermamnist_28.npz --out runs/ref_mlp_s1_verify.json`，输出 `acc = 0.7471`、`macro_f1 = 0.4699`、`bacc = 0.4335`、`auc_ovr = 0.9161`，与 `train.py` 完全一致，排除实现错误。
+2. **日志 2（`mlp_s1` 复现偏差溯源与同机对照验证）**：`mlp_s1` 实测 `macro_f1 = 0.4699`（较 `baseline_scores.json` 的 `0.4344` 高 `+0.0355`）。*假设*：跨 GPU/PyTorch 版本的 AMP 混合精度数值路径差异引发极少数类（`df` 仅 23 例）预测翻转。*验证*：同机（NVIDIA A40-16Q + `torch 2.6.0+cu124 + AMP`）直接运行 `python ../assignment5-data/baselines.py --model mlp --seed 1 --data ../assignment5-data/dermamnist_28.npz --out runs/ref_mlp_s1_verify.json`，输出 `acc = 0.7471`、`macro_f1 = 0.4699`、`bacc = 0.4335`、`auc_ovr = 0.9161`，与 `train.py` 误差 `0.0000`；随后 2026-12-27 官方勘误第 2、3 条亦证实参考值生成于 `RTX 3060 + torch 2.9.1 + AMP` 且更正了“CUDA 不影响结果”的旧说法，并将 `Δmacro-F1` 容差放宽至 `0.03`。
 
 3. **日志 3（A40 GPU 推理批大小无关性修复）**：初次自检时 `cnn_s0` 在 `batch_size=32` vs `256` 下最大概率差为 `5.69e-5`（超 `1e-6` 门控）。*假设*：Ampere GPU 默认启用 TF32（10-bit 尾数）导致不同 batch 触发不同卷积核舍入偏差。*验证*：在 `infer.py` 关闭 `allow_tf32` 并固定确定性 cuDNN 后重跑，三模型最大差降至 `3.58e-7 / 5.66e-7 / 4.47e-7`，全部通过。
 
@@ -494,3 +508,5 @@ DermaMNIST 源自 HAM10000（Tschandl et al., 2018）并由 MedMNIST v2（Yang e
 5. Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. *Proceedings of the 34th International Conference on Machine Learning (ICML)*, 1321–1330.
 
 6. Dosovitskiy, A., et al. (2021). An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. *ICLR 2021*.
+
+7. BME1322 课程组（2026-12-27）。《Assignment 5 勘误与复现说明》（更正讲义 §2.4 逐类 F1/召回口径、放宽 §2.5 `Δmacro-F1` 容差至 `0.03` 并更正数据包 README 中 CUDA/AMP 数值影响说明）。

@@ -11,10 +11,9 @@ import argparse
 import csv
 import json
 import os
-from typing import Any, Dict, List
+from typing import Any
 
 import numpy as np
-
 from data import CLASSES, run_eda
 
 
@@ -66,13 +65,13 @@ def plot_training_curves(runs_dir: str, fig_dir: str, seeds=(0, 1, 2)) -> None:
     plt.close(fig)
 
 
-def plot_confusion_and_recall(main_results: Dict[str, List[Dict[str, Any]]], fig_dir: str) -> None:
+def plot_confusion_and_recall(main_results: dict[str, list[dict[str, Any]]], fig_dir: str) -> None:
     """Plot seed-0 confusion matrices and 3-seed mean per-class recall bar chart."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    models = [m for m in ("mlp", "cnn", "vit") if m in main_results and main_results[m]]
+    models = [m for m in ("mlp", "cnn", "vit") if main_results.get(m)]
     fig, axes = plt.subplots(1, len(models), figsize=(4.5 * len(models), 4.2), dpi=180)
     if len(models) == 1:
         axes = [axes]
@@ -120,7 +119,7 @@ def plot_confusion_and_recall(main_results: Dict[str, List[Dict[str, Any]]], fig
 
 
 def write_summary_tables(
-    main_results: Dict[str, List[Dict[str, Any]]],
+    main_results: dict[str, list[dict[str, Any]]],
     baseline_scores_path: str,
     out_md: str,
 ) -> None:
@@ -132,13 +131,13 @@ def write_summary_tables(
 
     lines = ["# Auto-Generated Experiment Summary Tables\n"]
 
-    # Table 1: Reproduction verification (§2.5)
-    lines.append("## 1. Reproduction Verification Against `baseline_scores.json` (§2.5)\n")
+    # Table 1: Reproduction verification (§2.5 + 2026-12-27 official erratum: |Δmacro-F1| <= 0.03, |Δacc| <= 0.015)
+    lines.append("## 1. Reproduction Verification Against `baseline_scores.json` (§2.5, Erratum 2026-12-27)\n")
     for m in ("mlp", "cnn", "vit"):
         if m not in main_results or not main_results[m]:
             continue
         lines.append(f"### {m.upper()}\n")
-        lines.append("| Seed | Yours (macro-F1) | Ref (macro-F1) | Δmacro-F1 | Yours (acc) | Ref (acc) | Δacc | Pass (≤0.015) |")
+        lines.append("| Seed | Yours (macro-F1) | Ref (macro-F1) | Δmacro-F1 | Yours (acc) | Ref (acc) | Δacc | Pass (|ΔF1|≤0.03, |Δacc|≤0.015) |")
         lines.append("|---:|---:|---:|---:|---:|---:|---:|:---:|")
         for r in main_results[m]:
             s = str(r["seed"])
@@ -147,7 +146,7 @@ def write_summary_tables(
             ref_acc = r_ref.get("acc", float("nan"))
             df1 = r["macro_f1"] - ref_f1
             dacc = r["acc"] - ref_acc
-            ok = "PASS" if (abs(df1) <= 0.015 and abs(dacc) <= 0.015) else "FAIL"
+            ok = "PASS" if (abs(df1) <= 0.03 and abs(dacc) <= 0.015) else "FAIL"
             lines.append(
                 f"| {s} | {r['macro_f1']:.4f} | {ref_f1:.4f} | {df1:+.4f} | "
                 f"{r['acc']:.4f} | {ref_acc:.4f} | {dacc:+.4f} | {ok} |"
@@ -163,8 +162,8 @@ def write_summary_tables(
         if not runs:
             continue
         params_m = runs[0]["params"] / 1e6
-        def ms(k):
-            vals = [r[k] for r in runs]
+        def ms(k, _runs=runs):
+            vals = [r[k] for r in _runs]
             return f"{np.mean(vals):.3f} ± {np.std(vals):.3f}"
         lines.append(
             f"| {m.upper()} | {params_m:.3f}M | {ms('acc')} | {ms('bacc')} | {ms('macro_f1')} | "
@@ -189,9 +188,28 @@ def write_summary_tables(
             cells.append(f"**{val}**" if idx == 4 else val)
         lines.append(f"| {m.upper()} | " + " | ".join(cells) + " |")
     lines.append(
-        "\n> Note: Computed using true `sklearn.metrics.recall_score(..., average=None)` "
-        "(whereas `baselines.py` line 214 called `f1_score(..., average=None)` under the `per_class_recall` key).\n"
+        "\n> Note: Computed using true `sklearn.metrics.recall_score(..., average=None, labels=list(range(7)))`; "
+        "its 7-class mean equals `balanced accuracy` (confirmed by 2026-12-27 erratum clarifying that `baselines.py` line 214 called `f1_score`).\n"
     )
+
+    # Table 4: Per-class F1 (3-seed mean +/- std using f1_score, matching §2.4 renamed table)
+    if any(runs and "per_class_f1" in runs[0] for runs in main_results.values()):
+        lines.append("## 4. Per-Class F1 (3-Seed Mean ± Std, `f1_score`, Matching Renamed §2.4 Reference Table)\n")
+        lines.append("| Model | akiec | bcc | bkl | df | **mel** | nv | vasc |")
+        lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
+        for m in ("mlp", "cnn", "vit"):
+            runs = main_results.get(m, [])
+            if not runs or "per_class_f1" not in runs[0]:
+                continue
+            f1_mat = np.array([r["per_class_f1"] for r in runs], dtype=np.float64)
+            means = f1_mat.mean(axis=0)
+            stds = f1_mat.std(axis=0)
+            cells = []
+            for idx, (mu, sd) in enumerate(zip(means, stds)):
+                val = f"{mu:.3f} ± {sd:.3f}"
+                cells.append(f"**{val}**" if idx == 4 else val)
+            lines.append(f"| {m.upper()} | " + " | ".join(cells) + " |")
+        lines.append("\n> Note: Its 7-class mean equals `macro-F1`, directly comparable to `baseline_scores.json` (`per_class_recall_mean`, renamed to Per-Class F1 per 2026-12-27 erratum).\n")
 
     os.makedirs(os.path.dirname(out_md) or ".", exist_ok=True)
     with open(out_md, "w", encoding="utf-8") as f:
@@ -212,7 +230,7 @@ def run_stage_all(args) -> None:
     run_eda(args.data, args.fig_dir)
 
     # 1. Main 3 models x 3 seeds
-    main_results: Dict[str, List[Dict[str, Any]]] = {}
+    main_results: dict[str, list[dict[str, Any]]] = {}
     for m in ("mlp", "cnn", "vit"):
         main_results[m] = []
         for s in (0, 1, 2):
@@ -270,7 +288,7 @@ def run_stage_infer(args) -> None:
 
     run_eda(args.data, args.fig_dir)
 
-    main_results: Dict[str, List[Dict[str, Any]]] = {}
+    main_results: dict[str, list[dict[str, Any]]] = {}
     infer_s0 = {}
     for m in ("mlp", "cnn", "vit"):
         main_results[m] = []
